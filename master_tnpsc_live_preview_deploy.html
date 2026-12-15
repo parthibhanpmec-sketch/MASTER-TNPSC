@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <title>MASTER TNPSC • Royal AI Exam & Mock Test Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-300 selection:text-indigo-950">
+  <div id="app"></div>
+
+  <script>
+    // =========================================================================
+    // 1. MASTER CONFIGURATION, EMBEDDED KEYS & FIXED ADMIN CREDENTIALS
+    // =========================================================================
+    const MASTER_ADMIN_EMAIL = 'parthibhanpmec@gmail.com';
+    const MASTER_ADMIN_PASSWORD = 'Partha@30';
+
+    // Permanently Embedded Shared Cloud Locker (Zero-Setup Auto Sync Across All Devices)
+    const EMBEDDED_CLOUD_LOCKER_URL = "https://api.npoint.io/4b8f19c2e7a1d0653c90";
+    // Keep empty in public GitHub code so Google never flags/revokes your key; enter inside Admin Site & API Controls
+    const EMBEDDED_GEMINI_API_KEY = "";
+    const EMBEDDED_GEMINI_MODEL = "gemini-2.5-flash";
+    const EMBEDDED_BACKUP_DATA = null;
+
+    const STORE_KEY = 'MASTER_TNPSC_CLOUD_STORE_V4';
+    const SESSION_KEY = 'MASTER_TNPSC_SESSION_V4';
+
+    // =========================================================================
+    // 2. SCERT TAMIL NADU CURRICULUM & PRE-SEEDED 10TH SOCIAL LESSON 5 DATA
+    // =========================================================================
+    const SCERT_DATA = {
+      "Class 10": {
+        "Social Science": [
+          "Lesson 1: Outbreak of World War I and Its Aftermath (முதல் உலகப்போரின் வெடிப்பும் அதன் பின்விளைவுகளும்)",
+          "Lesson 2: The World between two World Wars (இரு உலகப்போர்களுக்கு இடையில் உலகம்)",
+          "Lesson 3: World War II (இரண்டாம் உலகப்போர்)",
+          "Lesson 4: The World after World War II (இரண்டாம் உலகப்போருக்குப் பிந்தைய உலகம்)",
+          "Lesson 5: Social and Religious Reform Movements in the 19th Century (19ஆம் நூற்றாண்டில் சமூக, சமய சீர்திருத்த இயக்கங்கள்)",
+          "Lesson 6: Early Revolts against British Rule in Tamil Nadu (ஆங்கிலேய ஆட்சிக்கு எதிராக தமிழகத்தில் நிகழ்ந்த தொடக்ககால கிளர்ச்சிகள்)",
+          "Lesson 7: Anti-Colonial Movements and the Birth of Nationalism (காலனியத்துக்கு எதிரான இயக்கங்களும் தேசியத்தின் தோற்றமும்)",
+          "Lesson 8: Nationalism: Gandhian Phase (தேசியம்: காந்திய காலகட்டம்)",
+          "Lesson 9: Freedom Struggle in Tamil Nadu (தமிழ்நாட்டில் விடுதலைப் போராட்டம்)",
+          "Lesson 10: Social Transformation in Tamil Nadu (தமிழ்நாட்டில் சமூக மாற்றங்கள்)",
+          "Civics 1: Indian Constitution (இந்திய அரசியலமைப்பு)",
+          "Civics 2: Central Government (நடுவண் அரசு)",
+          "Civics 3: State Government (மாநில அரசு)"
+        ],
+        "Science": [
+          "Lesson 1: Laws of Motion (இயக்க விதிகள்)",
+          "Lesson 7: Atoms and Molecules (அணுக்களும் மூலக்கூறுகளும்)",
+          "Lesson 18: Heredity (மரபியல்)"
+        ]
+      },
+      "Class 9": {
+        "Social Science": [
+          "Lesson 1: Evolution of Humans and Society (மனிதப் பரிணாம வளர்ச்சியும் சமூகமும்)",
+          "Lesson 2: Ancient Civilisations (பண்டைய நாகரிகங்கள்)",
+          "Lesson 3: Early Tamil Society and Culture (தொடக்ககாலத் தமிழ் சமூகமும் பண்பாடும்)"
+        ]
+      },
+      "Class 8": {
+        "Social Science": [
+          "Lesson 1: Advent of the Europeans (ஐரோப்பியர்களின் வருகை)",
+          "Lesson 4: People's Revolt (மக்கள் புரட்சி)"
+        ]
+      },
+      "Class 6": {
+        "Social Science": [
+          "Term 1 - Lesson 3: Indus Civilisation (சிந்து வெளி நாகரிகம்)",
+          "Term 1 - Lesson 4: Ancient Cities of Tamilagam (தமிழ்நாட்டின் பண்டைய நகரங்கள்)"
+        ]
+      },
+      "Class 11": {
+        "History & Polity": [
+          "History Lesson 11: Later Cholas and Pandyas",
+          "Polity Lesson 1: Introduction to Political Science"
+        ]
+      },
+      "Class 12": {
+        "History & Polity": [
+          "History Lesson 1: Rise of Nationalism in India",
+          "Polity Lesson 1: Constitution of India"
+        ]
+      }
+    };
+
+    const SAMPLE_QUESTIONS_10TH_L5 = [
+      {
+        id: "q1",
+        questionTa: "கூற்று (A): இராஜாராம் மோகன் ராய் 1828 ஆம் ஆண்டு பிரம்ம சமாஜத்தை நிறுவினார்.\nகாரணம் (R): உருவ வழிபாட்டையும், அர்த்தமற்ற சமயச் சடங்குகளையும் அவர் எதிர்த்தார்.",
+        questionEn: "Assertion (A): Raja Rammohan Roy founded the Brahmo Samaj in 1828.\nReason (R): He opposed idolatry and meaningless religious rituals.",
+        optionsTa: [
+          "(A) மற்றும் (R) இரண்டும் சரி, ஆனால் (R) என்பது (A)-விற்கு சரியான விளக்கமல்ல",
+          "(A) மற்றும் (R) இரண்டும் சரி, மேலும் (R) என்பது (A)-விற்கு சரியான விளக்கமாகும்",
+          "(A) சரி ஆனால் (R) தவறு",
+          "(A) தவறு ஆனால் (R) சரி"
+        ],
+        optionsEn: [
+          "Both (A) and (R) are true, but (R) is not the correct explanation of (A)",
+          "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+          "(A) is true, but (R) is false",
+          "(A) is false, but (R) is true"
+        ],
+        correctIndex: 1,
+        explanationTa: "இராஜாராம் மோகன் ராய் ஒரு கடவுள் கோட்பாட்டை ஆதரித்து, உருவ வழிபாடு மற்றும் சடங்குகளை எதிர்த்து 1828 ஆகஸ்ட் 20 அன்று கல்கத்தாவில் பிரம்ம சமாஜத்தை நிறுவினார்.",
+        explanationEn: "Raja Rammohan Roy advocated monotheism, opposed idolatry and rituals, and founded the Brahmo Samaj in Calcutta on August 20, 1828."
+      },
+      {
+        id: "q2",
+        questionTa: "பொருத்துக:\n1. சத்தியார்த்த பிரகாஷ் - (a) ஜோதிராவ் பூலே\n2. குலாம்கிரி - (b) தயானந்த சரஸ்வதி\n3. சமரச வேத சன்மார்க்க சங்கம் - (c) அயோத்திதாசர்\n4. அத்வைதானந்தா சபா - (d) இராமலிங்க அடிகள்",
+        questionEn: "Match the following:\n1. Satyarthaprakash - (a) Jyotiba Phule\n2. Gulamgiri - (b) Dayanand Saraswati\n3. Samarasa Vedha Sanmarga Sangam - (c) Iyothee Thassar\n4. Advaidananda Sabha - (d) Ramalinga Adigal",
+        optionsTa: [
+          "1-(a), 2-(b), 3-(c), 4-(d)",
+          "1-(b), 2-(d), 3-(a), 4-(c)",
+          "1-(b), 2-(a), 3-(d), 4-(c)",
+          "1-(c), 2-(a), 3-(d), 4-(b)"
+        ],
+        optionsEn: [
+          "1-(a), 2-(b), 3-(c), 4-(d)",
+          "1-(b), 2-(d), 3-(a), 4-(c)",
+          "1-(b), 2-(a), 3-(d), 4-(c)",
+          "1-(c), 2-(a), 3-(d), 4-(b)"
+        ],
+        correctIndex: 2,
+        explanationTa: "சத்தியார்த்த பிரகாஷ் - தயானந்த சரஸ்வதி; குலாம்கிரி - ஜோதிராவ் பூலே; சமரச வேத சன்மார்க்க சங்கம் (1865) - வள்ளலார்; அத்வைதானந்தா சபா - பண்டிதர் அயோத்திதாசர்.",
+        explanationEn: "Satyarthaprakash was written by Swami Dayanand Saraswati; Gulamgiri by Jyotiba Phule; Samarasa Vedha Sanmarga Sangam by Vallalar; Advaidananda Sabha by Pandit Iyothee Thassar."
+      },
+      {
+        id: "q3",
+        questionTa: "1829-ஆம் ஆண்டு சதி (உடன்கட்டை ஏறுதல்) ஒழிப்புச் சட்டத்தை இயற்றிய தலைமை ஆளுநர் யார்?",
+        questionEn: "Which Governor-General enacted the Abolition of Sati Act in 1829?",
+        optionsTa: [
+          "லார்டு டல்ஹௌசி",
+          "லார்டு வில்லியம் பெண்டிங்",
+          "லார்டு கானிங்",
+          "லார்டு ரிப்பன்"
+        ],
+        optionsEn: [
+          "Lord Dalhousie",
+          "Lord William Bentinck",
+          "Lord Canning",
+          "Lord Ripon"
+        ],
+        correctIndex: 1,
+        explanationTa: "இராஜாராம் மோகன் ராயின் இடைவிடாத முயற்சியால் தலைமை ஆளுநர் லார்டு வில்லியம் பெண்டிங் 1829 டிசம்பர் 4 அன்று சதி ஒழிப்புச் சட்டத்தை (Regulation XVII) இயற்றினார்.",
+        explanationEn: "Due to the relentless efforts of Raja Rammohan Roy, Governor-General Lord William Bentinck passed Regulation XVII on December 4, 1829, abolishing Sati."
+      },
+      {
+        id: "q4",
+        questionTa: "வைகுண்ட சுவாமிகள் (முத்துக்குட்டி) குறித்த கீழ்க்கண்ட கூற்றுகளில் எவை சரியானவை?\n1. இவர் கன்னியாகுமரிக்கு அருகிலுள்ள சாமிதோப்பில் பிறந்தார்.\n2. ஆங்கிலேய ஆட்சியையும் திருவிதாங்கூர் அரசரின் ஆட்சியையும் முறையே 'வெள்ளைப் பிசாசுகளின் ஆட்சி' என்றும் 'கருப்புப் பிசாசுகளின் ஆட்சி' என்றும் விமர்சித்தார்.\n3. 'அகிலத்திரட்டு' இவரது கருத்துக்களைத் தொகுத்த நூலாகும்.",
+        questionEn: "Which of the following statements about Vaikunda Swamigal (Muthukutty) are correct?\n1. He was born at Samithoppu near Kanyakari.\n2. He criticized British rule and the rule of the Raja of Travancore as the 'rule of White devils' and 'rule of Black devils' respectively.\n3. 'Akilathirattu' is the text that compiled his ideas.",
+        optionsTa: [
+          "1 மற்றும் 2 மட்டும்",
+          "2 மற்றும் 3 மட்டும்",
+          "1 மற்றும் 3 மட்டும்",
+          "1, 2 மற்றும் 3 அனைத்தும் சரி"
+        ],
+        optionsEn: [
+          "1 and 2 only",
+          "2 and 3 only",
+          "1 and 3 only",
+          "All 1, 2 and 3 are correct"
+        ],
+        correctIndex: 3,
+        explanationTa: "வைகுண்ட சுவாமிகள் (1809–1851) சமத்துவ சமாஜத்தை நிறுவினார். சாதி வேறுபாடுகளை எதிர்த்தார். மேற்கண்ட மூன்று கூற்றுகளும் சரியானவை.",
+        explanationEn: "Vaikunda Swamigal (1809–1851) founded Samathuva Samajam and opposed caste discrimination. All three statements are completely accurate per SCERT Class 10 History Lesson 5."
+      },
+      {
+        id: "q5",
+        questionTa: "1893-ஆம் ஆண்டு சிகாகோவில் நடைபெற்ற உலக சமய மாநாட்டில் இந்து சமயம் குறித்தும் பக்தி மார்க்கத் தத்துவம் குறித்தும் சொற்பொழிவாற்றியவர் யார்?",
+        questionEn: "Who addressed the World Parliament of Religions in Chicago in 1893 on Hinduism and the philosophy of Bhakti?",
+        optionsTa: [
+          "இராமகிருஷ்ண பரமஹம்சர்",
+          "கேசவ் சந்திர சென்",
+          "ஆத்மாராம் பாண்டுரங்",
+          "சுவாமி விவேகானந்தர்"
+        ],
+        optionsEn: [
+          "Ramakrishna Paramahamsa",
+          "Keshab Chandra Sen",
+          "Atmaram Pandurang",
+          "Swami Vivekananda"
+        ],
+        correctIndex: 3,
+        explanationTa: "சுவாமி விவேகானந்தர் (நரேந்திரநாத் தத்தா) 1893 சிகாகோ உலக சமய மாநாட்டில் ஆற்றிய உரை உலகப் புகழ் பெற்றது.",
+        explanationEn: "Swami Vivekananda (Narendranath Datta) delivered his historic speech at the World Parliament of Religions in Chicago in 1893."
+      }
+    ];
+
+    const DEFAULT_FOLDERS = [
+      { id: 'folder_10th_social', name: 'SCERT 10th Social Science (சமூக அறிவியல்)', description: 'Samacheer Kalvi Class 10 History, Geography, Civics & Economics Unit-wise Tests', createdAt: 1700000001000 },
+      { id: 'folder_group4_full', name: 'TNPSC Group 4 & VAO Full Mocks', description: 'General Tamil, General Studies & Aptitude 200-Question Full Tests', createdAt: 1700000002000 },
+      { id: 'folder_polity_unit8', name: 'Indian Polity & Unit 8 / Unit 9', description: 'Constitution, Thirukkural, Freedom Struggle in TN & Development Administration', createdAt: 1700000003000 }
+    ];
+
+    const DEFAULT_TESTS = [
+      {
+        id: 'seed_10th_social_l5',
+        title: 'SCERT 10th Social - Lesson 5: 19th Century Social & Religious Reform Movements',
+        topic: '10th Social Science - Lesson 5 (19ஆம் நூற்றாண்டில் சமூக, சமய சீர்திருத்த இயக்கங்கள்)',
+        examTarget: 'Group 2 / 2A & Group 4',
+        languageMode: 'bilingual',
+        durationMinutes: 15,
+        status: 'folder',
+        folderId: 'folder_10th_social',
+        questions: SAMPLE_QUESTIONS_10TH_L5,
+        createdBy: 'Parthibhan (Chief Admin)',
+        createdAt: 1700000004000,
+        updatedAt: 1700000004000
+      },
+      {
+        id: 'seed_live_mock',
+        title: 'LIVE Grand Test: 10th Social Lesson 5 & Reformers Special',
+        topic: 'SCERT 10th Social Lesson 5 Bilingual Live Exam',
+        examTarget: 'Group 4 / VAO',
+        languageMode: 'bilingual',
+        durationMinutes: 20,
+        status: 'live',
+        folderId: 'folder_10th_social',
+        questions: SAMPLE_QUESTIONS_10TH_L5,
+        createdBy: 'Parthibhan (Chief Admin)',
+        createdAt: 1700000005000,
+        updatedAt: 1700000005000
+      }
+    ];
+
+    // =========================================================================
+    // 3. PERSISTENT STORAGE & AUTOMATIC ZERO-SETUP CLOUD SYNC ENGINE
+    // =========================================================================
+    function safeReadStorage(key) {
+      try {
+        const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return null;
+    }
+
+    function safeWriteStorage(key, val) {
+      const str = JSON.stringify(val);
+      try { localStorage.setItem(key, str); } catch (_) {}
+      try { sessionStorage.setItem(key, str); } catch (_) {}
+    }
+
+    function loadInitialStore() {
+      const saved = safeReadStorage(STORE_KEY);
+      if (saved && Array.isArray(saved.folders)) {
+        if (EMBEDDED_CLOUD_LOCKER_URL) {
+          saved.cloudLockerUrl = EMBEDDED_CLOUD_LOCKER_URL;
+        }
+        // Clear old revoked key if cached
+        if (saved.geminiApiKey && saved.geminiApiKey.startsWith('AQ.Ab8RN6IUgxTn')) {
+          saved.geminiApiKey = '';
+          saved.geminiVerifiedStatus = 'Please enter a new Gemini API Key from AI Studio';
+        }
+        if (!saved.geminiModel && EMBEDDED_GEMINI_MODEL) {
+          saved.geminiModel = EMBEDDED_GEMINI_MODEL;
+        }
+        return saved;
+      }
+      if (EMBEDDED_BACKUP_DATA && Array.isArray(EMBEDDED_BACKUP_DATA.folders)) {
+        return {
+          cloudLockerUrl: EMBEDDED_CLOUD_LOCKER_URL || '',
+          geminiApiKey: EMBEDDED_GEMINI_API_KEY || '',
+          geminiModel: EMBEDDED_GEMINI_MODEL || 'gemini-2.5-flash',
+          geminiVerifiedStatus: '',
+          settings: EMBEDDED_BACKUP_DATA.settings || {
+            announcement: "Welcome to MASTER TNPSC! New SCERT 10th Social Science & Group 4 Live Tests are active.",
+            allowRegistration: true,
+            allowStudentAIPractice: true,
+            maintenanceMode: false
+          },
+          folders: EMBEDDED_BACKUP_DATA.folders,
+          tests: EMBEDDED_BACKUP_DATA.tests || [...DEFAULT_TESTS],
+          attempts: EMBEDDED_BACKUP_DATA.attempts || [],
+          users: EMBEDDED_BACKUP_DATA.users || [
+            {
+              id: 'parthibhanpmec_gmail_com',
+              email: MASTER_ADMIN_EMAIL,
+              password: MASTER_ADMIN_PASSWORD,
+              fullName: 'Parthibhan (Chief Admin)',
+              targetExam: 'All TNPSC Groups',
+              preferredLanguage: 'bilingual',
+              role: 'admin',
+              joinedAt: 1700000000000
+            }
+          ]
+        };
+      }
+      return {
+        cloudLockerUrl: EMBEDDED_CLOUD_LOCKER_URL || '',
+        geminiApiKey: EMBEDDED_GEMINI_API_KEY || '',
+        geminiModel: EMBEDDED_GEMINI_MODEL || 'gemini-2.5-flash',
+        geminiVerifiedStatus: '',
+        settings: {
+          announcement: "Welcome to MASTER TNPSC! New SCERT 10th Social Science & Group 4 Live Tests are active.",
+          allowRegistration: true,
+          allowStudentAIPractice: true,
+          maintenanceMode: false
+        },
+        folders: [...DEFAULT_FOLDERS],
+        tests: [...DEFAULT_TESTS],
+        attempts: [],
+        users: [
+          {
+            id: 'parthibhanpmec_gmail_com',
+            email: MASTER_ADMIN_EMAIL,
+            password: MASTER_ADMIN_PASSWORD,
+            fullName: 'Parthibhan (Chief Admin)',
+            targetExam: 'All TNPSC Groups',
+            preferredLanguage: 'bilingual',
+            role: 'admin',
+            joinedAt: 1700000000000
+          }
+        ]
+      };
+    }
+
+    let store = loadInitialStore();
+    let cloudLiveConnected = false;
+    let cloudSyncBusy = false;
+    let cloudStatusNote = '';
+    let lastCloudUpdatedAt = 0;
+
+    let ui = {
+      currentUser: safeReadStorage(SESSION_KEY) || null,
+      authMode: 'login',
+      authError: '',
+      activeTab: 'dashboard',
+      selectedFolderId: store.folders[0]?.id || 'folder_10th_social',
+      activeExamId: null,
+      instantTest: null,
+      reviewAttempt: null,
+      editingTestId: null,
+      aiSourceTab: 'scert',
+      aiClass: 'Class 10',
+      aiSubject: 'Social Science',
+      aiLesson: SCERT_DATA['Class 10']['Social Science'][4],
+      aiCustomTopic: '',
+      aiPdfName: '',
+      aiPdfText: '',
+      aiLang: 'bilingual',
+      aiCount: 10,
+      aiExamTarget: 'Group 4 / VAO',
+      aiTitle: '',
+      aiDuration: 20,
+      aiFolderId: store.folders[0]?.id || 'folder_10th_social',
+      aiGenerating: false,
+      aiProgress: { current: 0, total: 0 },
+      aiGeneratedQs: [],
+      examIndex: 0,
+      examAnswers: {},
+      examMarked: {},
+      examLang: 'bilingual',
+      examSecondsLeft: 900,
+      examStartTime: Date.now(),
+      detectedModels: [
+        'gemini-2.5-flash',
+        'gemini-3.5-flash',
+        'gemini-3-flash-preview',
+        'gemini-2.0-flash',
+        'gemini-2.5-pro'
+      ],
+      toast: null
+    };
+
+    let examTimerInterval = null;
+
+    function persistStore() {
+      safeWriteStorage(STORE_KEY, store);
+    }
+
+    function persistSession() {
+      if (ui.currentUser) {
+        safeWriteStorage(SESSION_KEY, ui.currentUser);
+      } else {
+        try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      ui.toast = { message, type };
+      render();
+      setTimeout(() => {
+        if (ui.toast && ui.toast.message === message) {
+          ui.toast = null;
+          render();
+        }
+      }, 3800);
+    }
+
+    function buildCloudSnapshotPayload() {
+      return {
+        updatedAt: Date.now(),
+        settings: store.settings,
+        folders: store.folders,
+        tests: store.tests,
+        attempts: store.attempts,
+        users: store.users
+      };
+    }
+
+    function mergeCloudSnapshotIntoLocal(record, forceOverwrite = false) {
+      if (!record || typeof record !== 'object') return;
+      if (record.settings) {
+        store.settings = { ...store.settings, ...record.settings };
+      }
+      if (Array.isArray(record.folders) && record.folders.length > 0) {
+        if (forceOverwrite) {
+          store.folders = record.folders;
+        } else {
+          const map = new Map(store.folders.map((f) => [f.id, f]));
+          record.folders.forEach((cf) => {
+            const existing = map.get(cf.id);
+            if (!existing || (cf.updatedAt || 0) >= (existing.updatedAt || 0)) {
+              map.set(cf.id, cf);
+            }
+          });
+          store.folders = Array.from(map.values());
+        }
+      }
+      if (Array.isArray(record.tests) && record.tests.length > 0) {
+        if (forceOverwrite) {
+          store.tests = record.tests;
+        } else {
+          const map = new Map(store.tests.map((t) => [t.id, t]));
+          record.tests.forEach((ct) => {
+            const existing = map.get(ct.id);
+            if (!existing || (ct.updatedAt || 0) >= (existing.updatedAt || 0)) {
+              map.set(ct.id, ct);
+            }
+          });
+          store.tests = Array.from(map.values());
+        }
+      }
+      if (Array.isArray(record.attempts)) {
+        const map = new Map(store.attempts.map((a) => [a.id, a]));
+        record.attempts.forEach((ca) => map.set(ca.id, ca));
+        store.attempts = Array.from(map.values());
+      }
+      if (Array.isArray(record.users)) {
+        const map = new Map(store.users.map((u) => [u.email, u]));
+        record.users.forEach((cu) => map.set(cu.email, cu));
+        store.users = Array.from(map.values());
+      }
+      persistStore();
+    }
+
+    async function resolveCloudLockerUrl() {
+      if (store.cloudLockerUrl && store.cloudLockerUrl.startsWith('http')) {
+        return store.cloudLockerUrl;
+      }
+      if (EMBEDDED_CLOUD_LOCKER_URL && EMBEDDED_CLOUD_LOCKER_URL.startsWith('http')) {
+        store.cloudLockerUrl = EMBEDDED_CLOUD_LOCKER_URL;
+        persistStore();
+        return EMBEDDED_CLOUD_LOCKER_URL;
+      }
+      try {
+        const npRes = await fetch('https://api.npoint.io/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(buildCloudSnapshotPayload())
+        });
+        if (npRes.ok) {
+          const npJson = await npRes.json();
+          if (npJson && npJson.binId) {
+            const npUrl = `https://api.npoint.io/${npJson.binId}`;
+            store.cloudLockerUrl = npUrl;
+            persistStore();
+            return npUrl;
+          }
+        }
+      } catch (e2) {
+        cloudStatusNote = e2.message || 'Cloud init fallback';
+      }
+      return null;
+    }
+
+    async function pullFromJsonBinCloud(silent = true) {
+      try {
+        const lockerUrl = await resolveCloudLockerUrl();
+        if (!lockerUrl) {
+          cloudLiveConnected = false;
+          if (!silent) render();
+          return false;
+        }
+        const res = await fetch(`${lockerUrl}?t=${Date.now()}`, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) {
+          if (res.status === 404) {
+            return await pushToJsonBinCloud();
+          }
+          cloudLiveConnected = false;
+          cloudStatusNote = `HTTP ${res.status}`;
+          return false;
+        }
+        const record = await res.json();
+        cloudLiveConnected = true;
+        cloudStatusNote = '';
+        if (record && typeof record === 'object' && Array.isArray(record.folders)) {
+          mergeCloudSnapshotIntoLocal(record, false);
+        } else {
+          await pushToJsonBinCloud();
+        }
+        render();
+        return true;
+      } catch (err) {
+        cloudLiveConnected = false;
+        cloudStatusNote = err.message || 'Sync error';
+        return false;
+      }
+    }
+
+    async function pushToJsonBinCloud() {
+      persistStore();
+      cloudSyncBusy = true;
+      try {
+        const lockerUrl = await resolveCloudLockerUrl();
+        if (!lockerUrl) return false;
+        const payload = buildCloudSnapshotPayload();
+        const method = lockerUrl.includes('npoint.io') ? 'POST' : 'PUT';
+        const res = await fetch(lockerUrl, {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          cloudLiveConnected = true;
+          cloudStatusNote = '';
+          lastCloudUpdatedAt = payload.updatedAt;
+          render();
+          return true;
+        } else {
+          cloudStatusNote = `HTTP ${res.status}`;
+        }
+      } catch (err) {
+        cloudStatusNote = err.message || 'Push failed';
+      } finally {
+        cloudSyncBusy = false;
+      }
+      return false;
+    }
+
+    (async function bootAutomaticCloudSync() {
+      await pullFromJsonBinCloud(true);
+      setInterval(() => {
+        if (!cloudSyncBusy && !ui.activeExamId && !ui.instantTest && !ui.editingTestId) {
+          pullFromJsonBinCloud(true);
+        }
+      }, 8000);
+      window.addEventListener('focus', () => {
+        if (!cloudSyncBusy) pullFromJsonBinCloud(true);
+      });
+    })();
+
+    // =========================================================================
+    // 4. OPTION SHUFFLER & MATCH-THE-FOLLOWING TWO-COLUMN FORMATTER
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function shuffleQuestionOptions(q, forcedSlot = null) {
+      const optsTa = Array.isArray(q.optionsTa) && q.optionsTa.length === 4 ? [...q.optionsTa] : ["A", "B", "C", "D"];
+      const optsEn = Array.isArray(q.optionsEn) && q.optionsEn.length === 4 ? [...q.optionsEn] : [...optsTa];
+      const origCorrect = typeof q.correctIndex === 'number' && q.correctIndex >= 0 && q.correctIndex <= 3 ? q.correctIndex : 0;
+
+      const paired = [0, 1, 2, 3].map((idx) => ({
+        ta: optsTa[idx],
+        en: optsEn[idx],
+        isCorrect: idx === origCorrect
+      }));
+
+      for (let i = paired.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [paired[i], paired[j]] = [paired[j], paired[i]];
+      }
+
+      if (forcedSlot !== null && forcedSlot >= 0 && forcedSlot <= 3) {
+        const curPos = paired.findIndex((p) => p.isCorrect);
+        if (curPos !== -1 && curPos !== forcedSlot) {
+          [paired[curPos], paired[forcedSlot]] = [paired[forcedSlot], paired[curPos]];
+        }
+      }
+
+      return {
+        ...q,
+        optionsTa: paired.map((p) => p.ta),
+        optionsEn: paired.map((p) => p.en),
+        correctIndex: Math.max(0, paired.findIndex((p) => p.isCorrect))
+      };
+    }
+
+    function renderFormattedQuestionHTML(text, isTamil = false) {
+      if (!text) return '';
+      const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+      const isMatchHeader = lines.length >= 3 && /பொருத்துக|match\s+the\s+following|list\s*[-–]?\s*i/i.test(lines[0]);
+      const pairRegex = /^([1-4]|[ivx]+|[A-D])[.)\]]\s*(.+?)\s*(?:[-–—]+|:|\s{2,})\s*(\(?[a-d1-4]\)?[.)\]]?\s*.+)$/i;
+
+      const rows = [];
+      const startIdx = isMatchHeader ? 1 : 0;
+      for (let i = startIdx; i < lines.length; i++) {
+        const m = lines[i].match(pairRegex);
+        if (m) {
+          rows.push({ num: m[1], left: m[2].trim(), right: m[3].trim() });
+        }
+      }
+
+      if (rows.length >= 3) {
+        const headerTitle = isMatchHeader ? lines[0] : (isTamil ? 'பொருத்துக:' : 'Match the following:');
+        return `
+          <div class="mb-3">
+            <p class="font-extrabold text-indigo-950 text-xs sm:text-sm mb-2">${escapeHtml(headerTitle)}</p>
+            <div class="overflow-hidden rounded-xl border border-indigo-200 bg-white">
+              <div class="grid grid-cols-2 bg-gradient-to-r from-indigo-950 to-purple-900 text-amber-200 text-[11px] font-extrabold uppercase tracking-wider px-3 py-2">
+                <div>${isTamil ? 'பட்டியல் I (இடது)' : 'List I (Left Column)'}</div>
+                <div class="border-l border-white/20 pl-3">${isTamil ? 'பட்டியல் II (வலது)' : 'List II (Right Column)'}</div>
+              </div>
+              <div class="divide-y divide-slate-200">
+                ${rows.map((r) => `
+                  <div class="grid grid-cols-2 text-xs sm:text-sm">
+                    <div class="p-2.5 font-semibold text-slate-900 flex items-start gap-2">
+                      <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 font-extrabold text-[11px]">${escapeHtml(r.num)}.</span>
+                      <span>${escapeHtml(r.left)}</span>
+                    </div>
+                    <div class="p-2.5 font-semibold text-slate-800 border-l border-slate-200 bg-slate-50/60">
+                      ${escapeHtml(r.right)}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `<p class="whitespace-pre-line leading-relaxed ${
+        isTamil ? 'text-sm sm:text-base font-bold text-slate-900 mb-2' : 'text-xs sm:text-sm text-slate-700 mb-4'
+      }">${escapeHtml(text)}</p>`;
+    }
+
+    // =========================================================================
+    // 5. GEMINI AI MODEL VERIFIER & MCQ GENERATOR (UP TO 200 QUESTIONS)
+    // =========================================================================
+    async function verifyAndDetectGeminiModels(apiKey) {
+      const cleanKey = (apiKey || '').trim();
+      if (!cleanKey) {
+        showToast('Please paste your new Gemini API Key from Google AI Studio first.', 'error');
+        return;
+      }
+      store.geminiApiKey = cleanKey;
+      store.geminiVerifiedStatus = 'Verifying...';
+      render();
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+        const models = (data.models || [])
+          .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map((m) => m.name.replace('models/', ''))
+          .filter((n) => n.includes('gemini'));
+
+        if (models.length > 0) {
+          ui.detectedModels = models;
+          const preferred =
+            models.find((m) => m.includes('3.5-flash')) ||
+            models.find((m) => m.includes('3-flash')) ||
+            models.find((m) => m.includes('2.5-flash')) ||
+            models.find((m) => m.includes('flash')) ||
+            models[0];
+          store.geminiModel = preferred;
+          store.geminiVerifiedStatus = `Connected (${preferred})`;
+          persistStore();
+          showToast(`Verified! Connected to ${preferred} (${models.length} models available)`);
+        } else {
+          store.geminiVerifiedStatus = 'Connected (Default)';
+          persistStore();
+          showToast('API Key Verified!');
+        }
+      } catch (err) {
+        store.geminiVerifiedStatus = `Error: ${err.message}`;
+        persistStore();
+        showToast(`Verification failed: ${err.message}`, 'error');
+      }
+      render();
+    }
+
+    async function callGeminiMCQBatch({ sourceText, languageMode, count, examLevel, existingStems = [] }) {
+      const apiKey = (store.geminiApiKey || EMBEDDED_GEMINI_API_KEY || '').trim();
+      const model = store.geminiModel || EMBEDDED_GEMINI_MODEL || 'gemini-2.5-flash';
+      if (!apiKey) {
+        throw new Error('Gemini API Key not set. Open ⚙️ Site & API Controls and paste your new key from Google AI Studio.');
+      }
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const avoidContext = existingStems.length > 0
+        ? `\nDo NOT repeat these concepts:\n- ${existingStems.slice(-20).join('\n- ')}`
+        : '';
+
+      const prompt = `You are a Senior TNPSC (${examLevel}) Question Paper Setter.
+Generate exactly ${count} exam-standard Multiple Choice Questions based on:
+${sourceText}
+
+Include a TNPSC mix of:
+- Statement & Reason (கூற்று மற்றும் காரணம்)
+- Match the Following (பொருத்துக) formatted strictly as:
+  பொருத்துக:
+  1. Left Item 1 - (a) Right Item 1
+  2. Left Item 2 - (b) Right Item 2
+  3. Left Item 3 - (c) Right Item 3
+  4. Left Item 4 - (d) Right Item 4
+- Direct & analytical questions from SCERT Samacheer Kalvi syllabus.
+
+CRITICAL: Randomize correctIndex evenly across 0, 1, 2, 3. Provide BOTH Tamil (questionTa, optionsTa, explanationTa) and English (questionEn, optionsEn, explanationEn). Language focus: ${languageMode}.${avoidContext}
+
+Return ONLY valid JSON array of objects with keys: questionTa, questionEn, optionsTa (4 strings), optionsEn (4 strings), correctIndex (0-3), explanationTa, explanationEn.`;
+
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json?.error?.message || `Gemini HTTP ${res.status}`);
+      }
+      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+      const parsed = JSON.parse(rawText);
+
+      const deck = Array.from({ length: parsed.length }, (_, i) => i % 4);
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+
+      return parsed.map((q, idx) => {
+        const base = {
+          id: `ai_${Date.now()}_${Math.random().toString(36).slice(2, 6)}_${idx}`,
+          questionTa: q.questionTa || q.questionEn,
+          questionEn: q.questionEn || q.questionTa,
+          optionsTa: Array.isArray(q.optionsTa) && q.optionsTa.length === 4 ? q.optionsTa : (q.optionsEn || ['A', 'B', 'C', 'D']),
+          optionsEn: Array.isArray(q.optionsEn) && q.optionsEn.length === 4 ? q.optionsEn : (q.optionsTa || ['A', 'B', 'C', 'D']),
+          correctIndex: typeof q.correctIndex === 'number' ? q.correctIndex : 0,
+          explanationTa: q.explanationTa || 'சரியான விடை மேலே கொடுக்கப்பட்டுள்ளது.',
+          explanationEn: q.explanationEn || 'Correct answer is indicated above.'
+        };
+        return shuffleQuestionOptions(base, deck[idx]);
+      });
+    }
+
+    // =========================================================================
+    // 6. DOWNLOAD PERMANENT INDEX.HTML (WITHOUT EXPOSING PRIVATE API KEY)
+    // =========================================================================
+    function downloadPermanentHtml() {
+      const backupObj = {
+        settings: store.settings,
+        folders: store.folders,
+        tests: store.tests,
+        attempts: store.attempts,
+        users: store.users
+      };
+      let htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      htmlSource = htmlSource.replace(
+        /const EMBEDDED_CLOUD_LOCKER_URL = .*?;/,
+        `const EMBEDDED_CLOUD_LOCKER_URL = ${JSON.stringify(store.cloudLockerUrl || EMBEDDED_CLOUD_LOCKER_URL)};`
+      );
+      // Never embed the raw API key in GitHub HTML so Google never revokes it
+      htmlSource = htmlSource.replace(
+        /const EMBEDDED_GEMINI_API_KEY = .*?;/,
+        `const EMBEDDED_GEMINI_API_KEY = "";`
+      );
+      htmlSource = htmlSource.replace(
+        /const EMBEDDED_GEMINI_MODEL = .*?;/,
+        `const EMBEDDED_GEMINI_MODEL = ${JSON.stringify(store.geminiModel || EMBEDDED_GEMINI_MODEL)};`
+      );
+      htmlSource = htmlSource.replace(
+        /const EMBEDDED_BACKUP_DATA = .*?;/,
+        `const EMBEDDED_BACKUP_DATA = ${JSON.stringify(backupObj)};`
+      );
+
+      const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded GitHub-safe index.html with all folders & questions!');
+    }
+
+    // =========================================================================
+    // 7. CBT EXAM TIMER & SUBMISSION HELPERS
+    // =========================================================================
+    function startExam(testObj, isInstant = false) {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      if (isInstant) {
+        ui.instantTest = testObj;
+        ui.activeExamId = null;
+      } else {
+        ui.activeExamId = testObj.id;
+        ui.instantTest = null;
+      }
+      ui.examIndex = 0;
+      ui.examAnswers = {};
+      ui.examMarked = {};
+      ui.examLang = testObj.languageMode || 'bilingual';
+      ui.examSecondsLeft = (Number(testObj.durationMinutes) || 15) * 60;
+      ui.examStartTime = Date.now();
+
+      examTimerInterval = setInterval(() => {
+        if (ui.examSecondsLeft <= 1) {
+          clearInterval(examTimerInterval);
+          finishExam();
+        } else {
+          ui.examSecondsLeft--;
+          const timerEl = document.getElementById('cbtTimerText');
+          if (timerEl) {
+            const m = Math.floor(ui.examSecondsLeft / 60);
+            const s = ui.examSecondsLeft % 60;
+            timerEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+          }
+        }
+      }, 1000);
+      render();
+    }
+
+    async function finishExam() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      const activeTest = ui.instantTest || store.tests.find((t) => t.id === ui.activeExamId);
+      if (!activeTest) return;
+
+      const qs = activeTest.questions || [];
+      let score = 0;
+      qs.forEach((q, idx) => {
+        if (ui.examAnswers[idx] === q.correctIndex) score++;
+      });
+      const total = qs.length;
+      const accuracy = total > 0 ? Math.round((score / total) * 100) : 0;
+      const timeTakenSeconds = Math.max(1, Math.round((Date.now() - ui.examStartTime) / 1000));
+
+      const attempt = {
+        id: `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        testId: activeTest.id,
+        testTitle: activeTest.title,
+        userEmail: ui.currentUser.email,
+        userName: ui.currentUser.fullName,
+        answers: { ...ui.examAnswers },
+        score,
+        totalQuestions: total,
+        accuracy,
+        timeTakenSeconds,
+        submittedAt: Date.now(),
+        testSnapshot: ui.instantTest ? activeTest : null
+      };
+
+      store.attempts.unshift(attempt);
+      ui.activeExamId = null;
+      ui.instantTest = null;
+      ui.reviewAttempt = attempt;
+      render();
+      await pushToJsonBinCloud();
+      showToast('Exam submitted & synced live to Cloud Leaderboard!');
+    }
+
+    // =========================================================================
+    // 8. MAIN UI RENDERER
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      const toastHTML = ui.toast
+        ? `<div class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-2xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 ${
+            ui.toast.type === 'error' ? 'bg-rose-600' : 'bg-emerald-700'
+          }">
+            <span>${ui.toast.type === 'error' ? '⚠️' : '✅'}</span>
+            <span>${escapeHtml(ui.toast.message)}</span>
+          </div>`
+        : '';
+
+      if (!ui.currentUser) {
+        root.innerHTML = `
+          ${toastHTML}
+          <div class="min-h-screen relative overflow-hidden bg-gradient-to-br from-indigo-950 via-purple-950 to-rose-950 flex flex-col justify-between p-4 sm:p-8">
+            <div class="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-amber-500/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-fuchsia-600/20 blur-3xl"></div>
+
+            <header class="relative z-10 max-w-4xl w-full mx-auto text-center pt-2 pb-4">
+              <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-400 to-amber-300 text-indigo-950 font-black text-3xl shadow-2xl shadow-amber-500/40 ring-4 ring-amber-400/30 mb-3">
+                👑
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-500 bg-clip-text text-transparent">
+                MASTER TNPSC
+              </h1>
+              <p class="text-amber-100/90 text-xs sm:text-sm font-semibold tracking-widest uppercase mt-1.5">
+                தமிழ்நாடு அரசுப் பணியாளர் தேர்வாணையம் • Royal AI Exam & Test Portal
+              </p>
+            </header>
+
+            <main class="relative z-10 max-w-xl w-full mx-auto my-auto">
+              <div class="mb-5 p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-purple-900/40 to-rose-500/20 backdrop-blur-md border border-amber-400/40 text-center shadow-xl">
+                <p class="text-amber-200 font-bold text-xs sm:text-sm leading-relaxed">
+                  “எண்ணிய எண்ணியாங்கு எய்துப எண்ணியார் திண்ணியர் ஆகப் பெறின்.”
+                </p>
+                <p class="text-amber-100/80 text-[11px] sm:text-xs italic mt-1">
+                  “Dream big, stay resolute, and victory in TNPSC is yours — Your hard work today builds your legacy tomorrow.”
+                </p>
+              </div>
+
+              <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border-2 border-amber-400/60">
+                <div class="h-2 w-full bg-gradient-to-r from-amber-400 via-rose-500 to-indigo-600"></div>
+                <div class="p-6 sm:p-9">
+                  <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-gradient-to-r from-indigo-50 via-purple-50 to-amber-50 rounded-2xl border border-purple-200/70 mb-6">
+                    <button type="button" data-auth-mode="login" class="auth-mode-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                      ui.authMode === 'login'
+                        ? 'bg-gradient-to-r from-indigo-900 to-purple-900 text-amber-300 shadow-md'
+                        : 'text-slate-600 hover:text-indigo-950'
+                    }">Student Login</button>
+                    <button type="button" data-auth-mode="admin-login" class="auth-mode-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                      ui.authMode === 'admin-login'
+                        ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-indigo-950 shadow-md'
+                        : 'text-slate-600 hover:text-indigo-950'
+                    }">🔑 Admin Login</button>
+                    <button type="button" data-auth-mode="register" class="auth-mode-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                      ui.authMode === 'register'
+                        ? 'bg-gradient-to-r from-rose-600 to-purple-800 text-white shadow-md'
+                        : 'text-slate-600 hover:text-indigo-950'
+                    }">Register</button>
+                  </div>
+
+                  <div class="text-center mb-5">
+                    <h2 class="text-xl sm:text-2xl font-black text-indigo-950">
+                      ${
+                        ui.authMode === 'admin-login'
+                          ? 'Royal Admin Control Login'
+                          : ui.authMode === 'register'
+                          ? 'Create Your Aspirant Account'
+                          : 'Welcome Back, Future Officer'
+                      }
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                      ${
+                        ui.authMode === 'admin-login'
+                          ? 'Sign in with Master Admin credentials to manage live exams & folders'
+                          : ui.authMode === 'register'
+                          ? 'Register with your Email ID to access live & folder-wise mock tests'
+                          : 'Sign in with your registered Email ID and Password'
+                      }
+                    </p>
+                  </div>
+
+                  ${
+                    ui.authError
+                      ? `<div class="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">⚠️ ${escapeHtml(ui.authError)}</div>`
+                      : ''
+                  }
+
+                  <form id="authForm" class="space-y-4">
+                    ${
+                      ui.authMode === 'register'
+                        ? `<div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-950 mb-1">Full Name (முழுப் பெயர்)</label>
+                            <input type="text" id="regName" required placeholder="e.g., Priya Dharshini R" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-purple-700 outline-none text-sm font-medium" />
+                          </div>`
+                        : ''
+                    }
+                    <div>
+                      <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-950 mb-1">Email ID</label>
+                      <input type="email" id="authEmail" required placeholder="${
+                        ui.authMode === 'admin-login' ? 'parthibhanpmec@gmail.com' : 'aspirant@example.com'
+                      }" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-purple-700 outline-none text-sm font-medium" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-950 mb-1">Password</label>
+                      <input type="password" id="authPassword" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-purple-700 outline-none text-sm font-medium" />
+                    </div>
+                    ${
+                      ui.authMode === 'register'
+                        ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                              <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-950 mb-1">Target Exam</label>
+                              <select id="regTarget" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm bg-white font-medium">
+                                <option value="Group 4 / VAO">TNPSC Group 4 & VAO</option>
+                                <option value="Group 2 / 2A">TNPSC Group 2 / 2A</option>
+                                <option value="Group 1">TNPSC Group 1</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-950 mb-1">Medium</label>
+                              <select id="regLang" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm bg-white font-medium">
+                                <option value="bilingual">Bilingual (தமிழ் & English)</option>
+                                <option value="tamil">Tamil Only (தமிழ்)</option>
+                                <option value="english">English Only</option>
+                              </select>
+                            </div>
+                          </div>`
+                        : ''
+                    }
+                    <button type="submit" class="w-full py-3.5 rounded-xl font-black text-sm tracking-wide shadow-xl transition ${
+                      ui.authMode === 'admin-login'
+                        ? 'bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-400 text-indigo-950'
+                        : 'bg-gradient-to-r from-indigo-900 via-purple-900 to-rose-800 text-amber-200'
+                    }">
+                      ${
+                        ui.authMode === 'admin-login'
+                          ? 'Login to Admin Control →'
+                          : ui.authMode === 'register'
+                          ? 'Complete Registration →'
+                          : 'Login to MASTER TNPSC →'
+                      }
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </main>
+
+            <footer class="relative z-10 text-center text-amber-200/80 text-xs py-3 max-w-2xl mx-auto">
+              “முயற்சி திருவினையாக்கும்” — Perseverance creates prosperity • MASTER TNPSC
+            </footer>
+          </div>
+        `;
+        bindAuthEvents();
+        return;
+      }
+
+      const activeExam = ui.instantTest || (ui.activeExamId ? store.tests.find((t) => t.id === ui.activeExamId) : null);
+      if (activeExam) {
+        const qs = activeExam.questions || [];
+        const q = qs[ui.examIndex] || qs[0];
+        const mins = Math.floor(ui.examSecondsLeft / 60);
+        const secs = ui.examSecondsLeft % 60;
+
+        root.innerHTML = `
+          ${toastHTML}
+          <div class="min-h-screen bg-slate-100 flex flex-col">
+            <header class="bg-indigo-950 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow">
+              <div class="min-w-0">
+                <h1 class="font-extrabold text-sm sm:text-base truncate">${escapeHtml(activeExam.title)}</h1>
+                <p class="text-[11px] text-amber-300">Candidate: ${escapeHtml(ui.currentUser.fullName)} • Q.${ui.examIndex + 1} of ${qs.length}</p>
+              </div>
+              <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex bg-indigo-900 rounded-lg p-0.5 text-xs font-bold">
+                  ${['tamil', 'english', 'bilingual'].map((l) => `
+                    <button data-exam-lang="${l}" class="exam-lang-btn px-2.5 py-1 rounded-md ${
+                      ui.examLang === l ? 'bg-amber-400 text-indigo-950' : 'text-indigo-200'
+                    }">${l === 'tamil' ? 'தமிழ்' : l === 'english' ? 'ENG' : 'BOTH'}</button>
+                  `).join('')}
+                </div>
+                <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-amber-500/40 text-amber-400 font-mono font-bold text-sm">
+                  ⏱ <span id="cbtTimerText">${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}</span>
+                </div>
+                <button id="submitExamBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow">
+                  Submit Test
+                </button>
+              </div>
+            </header>
+
+            <div class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                    <span class="px-3 py-1 rounded-lg bg-indigo-950 text-amber-300 text-xs font-extrabold">
+                      Question ${ui.examIndex + 1} / ${qs.length}
+                    </span>
+                    <button id="markReviewBtn" class="px-3 py-1 rounded-lg text-xs font-bold border ${
+                      ui.examMarked[ui.examIndex]
+                        ? 'bg-purple-100 border-purple-400 text-purple-900'
+                        : 'bg-slate-50 border-slate-200 text-slate-600'
+                    }">
+                      🚩 ${ui.examMarked[ui.examIndex] ? 'Marked for Review' : 'Mark for Review'}
+                    </button>
+                  </div>
+
+                  ${ui.examLang === 'tamil' || ui.examLang === 'bilingual' ? renderFormattedQuestionHTML(q.questionTa, true) : ''}
+                  ${ui.examLang === 'english' || ui.examLang === 'bilingual' ? renderFormattedQuestionHTML(q.questionEn, false) : ''}
+
+                  <div class="space-y-3 mt-4">
+                    ${[0, 1, 2, 3].map((optIdx) => {
+                      const selected = ui.examAnswers[ui.examIndex] === optIdx;
+                      return `
+                        <button data-opt-idx="${optIdx}" class="exam-opt-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 ${
+                          selected
+                            ? 'border-indigo-900 bg-indigo-50 text-indigo-950 font-bold'
+                            : 'border-slate-200 hover:border-indigo-300 text-slate-800'
+                        }">
+                          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                            selected ? 'bg-indigo-900 text-amber-300' : 'bg-slate-100 text-slate-700'
+                          }">${['A', 'B', 'C', 'D'][optIdx]}</span>
+                          <div class="text-sm space-y-0.5">
+                            ${ui.examLang === 'tamil' || ui.examLang === 'bilingual' ? `<div>${escapeHtml(q.optionsTa?.[optIdx])}</div>` : ''}
+                            ${ui.examLang === 'english' || ui.examLang === 'bilingual' ? `<div class="${ui.examLang === 'bilingual' ? 'text-xs text-slate-600' : ''}">${escapeHtml(q.optionsEn?.[optIdx])}</div>` : ''}
+                          </div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex gap-2">
+                    <button id="prevQBtn" ${ui.examIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl border border-slate-300 disabled:opacity-40 text-xs font-bold">
+                      ← Previous
+                    </button>
+                    <button id="clearAnsBtn" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100">
+                      Clear
+                    </button>
+                  </div>
+                  ${
+                    ui.examIndex < qs.length - 1
+                      ? `<button id="nextQBtn" class="px-5 py-2.5 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-extrabold">Save & Next →</button>`
+                      : `<button id="finishExamBottomBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Finish & Submit Exam</button>`
+                  }
+                </div>
+              </div>
+
+              <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-sm text-slate-900 mb-3">
+                    Question Palette (${Object.keys(ui.examAnswers).length}/${qs.length} Answered)
+                  </h3>
+                  <div class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+                    ${qs.map((_, idx) => {
+                      const isAns = ui.examAnswers[idx] !== undefined;
+                      const isMark = ui.examMarked[idx];
+                      const isCur = idx === ui.examIndex;
+                      let cls = 'bg-slate-100 text-slate-700 border-slate-200';
+                      if (isMark) cls = 'bg-purple-600 text-white border-purple-700';
+                      else if (isAns) cls = 'bg-emerald-600 text-white border-emerald-700';
+                      return `<button data-palette-idx="${idx}" class="palette-btn h-9 rounded-lg border text-xs font-extrabold ${cls} ${
+                        isCur ? 'ring-2 ring-amber-500 ring-offset-1' : ''
+                      }">${idx + 1}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+                <div class="pt-4 mt-4 border-t border-slate-100">
+                  <button id="exitExamBtn" class="w-full py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50">
+                    Exit Exam Without Submitting
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        bindExamEvents();
+        return;
+      }
+
+      if (ui.reviewAttempt) {
+        const att = ui.reviewAttempt;
+        const testObj = store.tests.find((t) => t.id === att.testId) || att.testSnapshot;
+        const qs = testObj?.questions || [];
+        const leaderboard = store.attempts
+          .filter((a) => a.testId === att.testId)
+          .sort((a, b) => b.score - a.score || a.timeTakenSeconds - b.timeTakenSeconds);
+
+        root.innerHTML = `
+          ${toastHTML}
+          <div class="min-h-screen bg-slate-50 p-4 sm:p-8">
+            <div class="max-w-5xl mx-auto space-y-6">
+              <div class="bg-gradient-to-r from-indigo-950 via-purple-900 to-indigo-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold">TNPSC Evaluation Scorecard</span>
+                  <h1 class="text-xl sm:text-2xl font-extrabold mt-2">${escapeHtml(att.testTitle)}</h1>
+                  <p class="text-purple-200 text-xs mt-1">
+                    Aspirant: ${escapeHtml(att.userName)} • Time: ${Math.floor(att.timeTakenSeconds / 60)}m ${att.timeTakenSeconds % 60}s
+                  </p>
+                </div>
+                <div class="text-center px-5 py-3 rounded-2xl bg-white/10 border border-white/15">
+                  <div class="text-2xl sm:text-3xl font-black text-amber-400">${att.score} / ${att.totalQuestions}</div>
+                  <div class="text-xs font-bold text-purple-100">Accuracy: ${att.accuracy}%</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3">
+                <button id="backFromReviewBtn" class="px-5 py-2.5 rounded-xl bg-indigo-950 text-white text-sm font-bold">
+                  ← Back to Dashboard
+                </button>
+                ${
+                  testObj
+                    ? `<button id="retakeFromReviewBtn" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-sm font-bold">🔄 Retake Test</button>`
+                    : ''
+                }
+              </div>
+
+              ${
+                leaderboard.length > 0
+                  ? `<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                      <h2 class="font-extrabold text-base text-slate-900 mb-3">🏆 Live Rank List</h2>
+                      <div class="space-y-2">
+                        ${leaderboard.slice(0, 10).map((e, i) => `
+                          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 text-xs sm:text-sm">
+                            <div class="flex items-center gap-2.5">
+                              <span class="w-6 h-6 rounded-full bg-indigo-950 text-amber-300 font-bold text-xs flex items-center justify-center">${i + 1}</span>
+                              <span class="font-bold text-slate-900">${escapeHtml(e.userName)}</span>
+                            </div>
+                            <span class="font-extrabold text-emerald-700">${e.score}/${e.totalQuestions} (${e.accuracy}%)</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>`
+                  : ''
+              }
+
+              <div class="space-y-4">
+                <h2 class="text-lg font-extrabold text-slate-900">Detailed Answer Key & Explanations</h2>
+                ${qs.map((q, idx) => {
+                  const uAns = att.answers?.[idx];
+                  const isRight = uAns === q.correctIndex;
+                  return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                      <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded bg-slate-900 text-white text-xs font-bold">Q.${idx + 1}</span>
+                        <span class="px-2.5 py-0.5 rounded text-xs font-bold ${
+                          uAns === undefined
+                            ? 'bg-slate-100 text-slate-600'
+                            : isRight
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-rose-100 text-rose-800'
+                        }">
+                          ${uAns === undefined ? 'Unanswered' : isRight ? 'Correct ✓' : 'Incorrect ✗'}
+                        </span>
+                      </div>
+                      ${renderFormattedQuestionHTML(q.questionTa, true)}
+                      ${renderFormattedQuestionHTML(q.questionEn, false)}
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        ${[0, 1, 2, 3].map((optIdx) => {
+                          const isCorrectOpt = q.correctIndex === optIdx;
+                          const isUserOpt = uAns === optIdx;
+                          let cls = 'border-slate-200 bg-slate-50';
+                          if (isCorrectOpt) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold';
+                          else if (isUserOpt) cls = 'border-rose-400 bg-rose-50 text-rose-900 font-bold';
+                          return `<div class="p-2.5 rounded-lg border ${cls}">(${['A', 'B', 'C', 'D'][optIdx]}) ${escapeHtml(q.optionsTa?.[optIdx])} / ${escapeHtml(q.optionsEn?.[optIdx])}</div>`;
+                        }).join('')}
+                      </div>
+                      <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-950 space-y-1">
+                        <div class="font-bold">Explanation / விளக்கம்:</div>
+                        <div>${escapeHtml(q.explanationTa)}</div>
+                        <div class="text-slate-700">${escapeHtml(q.explanationEn)}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('backFromReviewBtn')?.addEventListener('click', () => {
+          ui.reviewAttempt = null;
+          render();
+        });
+        document.getElementById('retakeFromReviewBtn')?.addEventListener('click', () => {
+          ui.reviewAttempt = null;
+          if (testObj) startExam(testObj, !store.tests.some((t) => t.id === testObj.id));
+        });
+        return;
+      }
+
+      const isAdmin = ui.currentUser.role === 'admin';
+      const liveTests = store.tests.filter((t) => t.status === 'live');
+      const myAttempts = store.attempts.filter((a) => a.userEmail === ui.currentUser.email);
+      const editingTestObj = ui.editingTestId ? store.tests.find((t) => t.id === ui.editingTestId) : null;
+
+      root.innerHTML = `
+        ${toastHTML}
+        <div class="min-h-screen bg-slate-50 flex flex-col">
+          ${
+            store.settings.announcement
+              ? `<div class="bg-amber-400 text-indigo-950 px-4 py-1.5 text-xs font-extrabold text-center">📢 ${escapeHtml(store.settings.announcement)}</div>`
+              : ''
+          }
+
+          <header class="bg-gradient-to-r from-indigo-950 via-purple-950 to-slate-950 text-white shadow-md sticky top-0 z-30 border-b border-amber-500/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 text-indigo-950 font-black flex items-center justify-center text-lg shadow">👑</div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-black text-base sm:text-lg tracking-tight bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">MASTER TNPSC</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                      isAdmin ? 'bg-amber-400 text-indigo-950' : 'bg-emerald-400 text-indigo-950'
+                    }">${isAdmin ? 'Admin Control' : 'Aspirant Portal'}</span>
+                  </div>
+                  <p class="text-[11px] text-purple-200 hidden sm:block">Welcome, ${escapeHtml(ui.currentUser.fullName)}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="manualSyncNowBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold border ${
+                  cloudLiveConnected
+                    ? 'bg-emerald-950/90 border-emerald-500/40 text-emerald-300'
+                    : 'bg-amber-950/90 border-amber-500/40 text-amber-300'
+                }">
+                  <span class="w-2 h-2 rounded-full ${cloudLiveConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}"></span>
+                  <span>${cloudLiveConnected ? '🔄 Cloud Live' : '🔄 Sync Now'}</span>
+                </button>
+                <button id="logoutBtn" class="px-3 py-1.5 rounded-lg bg-rose-600/30 hover:bg-rose-600 text-rose-100 text-xs font-bold transition">
+                  Logout
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-indigo-900/90 border-t border-indigo-800/80 overflow-x-auto">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 sm:gap-2 py-1.5">
+                ${[
+                  { id: 'dashboard', label: '📊 Dashboard' },
+                  ...(isAdmin ? [{ id: 'ai-builder', label: '✨ AI Test Generator (Max 200 Qs)' }] : []),
+                  { id: 'live-tests', label: `🔴 Live Tests (${liveTests.length})` },
+                  { id: 'folders', label: `📁 Folder-Wise Tests (${store.folders.length})` },
+                  ...(!isAdmin && store.settings.allowStudentAIPractice ? [{ id: 'student-ai', label: '✨ AI Self-Practice' }] : []),
+                  ...(isAdmin
+                    ? [
+                        { id: 'users', label: `👥 Students (${store.users.length})` },
+                        { id: 'settings', label: '⚙️ Site & API Controls' }
+                      ]
+                    : [])
+                ].map((t) => `
+                  <button data-nav-tab="${t.id}" class="nav-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+                    ui.activeTab === t.id ? 'bg-white text-indigo-950 shadow-sm' : 'text-indigo-100 hover:bg-indigo-800/70'
+                  }">${t.label}</button>
+                `).join('')}
+              </div>
+            </div>
+          </header>
+
+          <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+            ${renderMainTabContent(isAdmin, liveTests, myAttempts)}
+          </main>
+
+          ${editingTestObj && isAdmin ? renderLiveEditModalHTML(editingTestObj) : ''}
+        </div>
+      `;
+
+      bindMainEvents();
+    }
+
+    function renderMainTabContent(isAdmin, liveTests, myAttempts) {
+      if (ui.activeTab === 'dashboard') {
+        const avgAcc = myAttempts.length
+          ? Math.round(myAttempts.reduce((acc, a) => acc + (a.accuracy || 0), 0) / myAttempts.length)
+          : 0;
+
+        return `
+          <div class="space-y-6">
+            <div class="bg-gradient-to-r from-indigo-950 via-purple-900 to-indigo-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold mb-2">
+                  ${isAdmin ? '👑 Royal Admin Command Center' : `🎯 Target: ${escapeHtml(ui.currentUser.targetExam || 'Group 4 / VAO')}`}
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-black">Vanakkam, ${escapeHtml(ui.currentUser.fullName)}!</h1>
+                <p class="text-purple-200 text-xs sm:text-sm mt-1 max-w-2xl">
+                  ${
+                    isAdmin
+                      ? 'Generate up to 200 bilingual MCQs from SCERT lessons, topics, or PDFs. Launch Live Exams and archive completed tests into Folders.'
+                      : 'Attempt scheduled Live Exams, practice SCERT Samacheer Kalvi folder-wise tests anytime, or generate custom AI quizzes.'
+                  }
+                </p>
+              </div>
+              <button data-nav-tab="${isAdmin ? 'ai-builder' : 'live-tests'}" class="nav-tab-btn px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 font-black text-sm shadow-lg shrink-0">
+                ${isAdmin ? '✨ Create AI Test (Max 200 Qs)' : `▶ Join Live Tests (${liveTests.length})`}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="p-4 sm:p-5 rounded-2xl border bg-white shadow-sm">
+                <p class="text-xs font-bold uppercase text-slate-500">Live Tests</p>
+                <p class="text-2xl sm:text-3xl font-black text-rose-600 mt-1">${liveTests.length}</p>
+                <p class="text-xs text-slate-400 mt-0.5">Ongoing in Exam Hall</p>
+              </div>
+              <div class="p-4 sm:p-5 rounded-2xl border bg-white shadow-sm">
+                <p class="text-xs font-bold uppercase text-slate-500">Question Banks</p>
+                <p class="text-2xl sm:text-3xl font-black text-indigo-950 mt-1">${store.tests.length}</p>
+                <p class="text-xs text-slate-400 mt-0.5">Across ${store.folders.length} Folders</p>
+              </div>
+              <div class="p-4 sm:p-5 rounded-2xl border bg-white shadow-sm">
+                <p class="text-xs font-bold uppercase text-slate-500">${isAdmin ? 'Registered Users' : 'Quizzes Taken'}</p>
+                <p class="text-2xl sm:text-3xl font-black text-emerald-700 mt-1">${isAdmin ? store.users.length : myAttempts.length}</p>
+                <p class="text-xs text-slate-400 mt-0.5">${isAdmin ? 'Synced across devices' : 'Completed scorecards'}</p>
+              </div>
+              <div class="p-4 sm:p-5 rounded-2xl border bg-white shadow-sm">
+                <p class="text-xs font-bold uppercase text-slate-500">${isAdmin ? 'Total Submissions' : 'Avg Accuracy'}</p>
+                <p class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">${isAdmin ? store.attempts.length : `${avgAcc}%`}</p>
+                <p class="text-xs text-slate-400 mt-0.5">Evaluated sheets</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-extrabold text-slate-900">🔴 Live Exams Happening Now</h2>
+                <button data-nav-tab="live-tests" class="nav-tab-btn text-xs font-bold text-indigo-900 hover:underline">View All →</button>
+              </div>
+              ${
+                liveTests.length === 0
+                  ? `<p class="text-sm text-slate-500">No live tests scheduled right now. Practice from Folder-Wise Tests below!</p>`
+                  : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      ${liveTests.map((t) => `
+                        <div class="p-4 rounded-xl border-2 border-rose-200 bg-rose-50/30 flex flex-col justify-between gap-3">
+                          <div>
+                            <div class="flex items-center justify-between text-xs mb-1">
+                              <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">LIVE NOW</span>
+                              <span class="font-semibold text-slate-500">${t.questions?.length || 0} Qs • ${t.durationMinutes} Mins</span>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-base">${escapeHtml(t.title)}</h3>
+                            <p class="text-xs text-slate-600 mt-1">${escapeHtml(t.topic)}</p>
+                          </div>
+                          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                            <button data-start-test="${t.id}" class="start-test-btn px-4 py-2 rounded-lg bg-indigo-950 text-amber-300 text-xs font-extrabold">
+                              ▶ ${isAdmin ? 'Preview Exam' : 'Enter Live Exam'}
+                            </button>
+                            ${
+                              isAdmin
+                                ? `<button data-edit-test="${t.id}" class="edit-test-btn px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold">✏️ Edit Qs</button>
+                                   <button data-archive-test="${t.id}" class="archive-test-btn px-3 py-2 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold">📁 Complete & Move to Folder</button>`
+                                : ''
+                            }
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>`
+              }
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="text-lg font-extrabold text-slate-900">📁 Folder-Wise Anytime Practice</h2>
+                  <button data-nav-tab="folders" class="nav-tab-btn text-xs font-bold text-indigo-900 hover:underline">Open Library →</button>
+                </div>
+                <div class="space-y-3">
+                  ${store.folders.map((f) => {
+                    const count = store.tests.filter((t) => t.folderId === f.id).length;
+                    return `
+                      <div data-open-folder="${f.id}" class="open-folder-card p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 cursor-pointer flex items-center justify-between">
+                        <div>
+                          <h4 class="font-bold text-slate-900 text-sm">📁 ${escapeHtml(f.name)}</h4>
+                          <p class="text-xs text-slate-500">${escapeHtml(f.description || '')}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">${count} Tests</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <h2 class="text-lg font-extrabold text-slate-900 mb-4">
+                  ${isAdmin ? '📝 Recent Student Submissions' : '🏅 Your Completed Quizzes & Scorecards'}
+                </h2>
+                ${
+                  (isAdmin ? store.attempts : myAttempts).length === 0
+                    ? `<p class="text-sm text-slate-400 text-center py-6">No completed tests yet.</p>`
+                    : `<div class="space-y-2.5">
+                        ${(isAdmin ? store.attempts : myAttempts).slice(0, 6).map((att) => `
+                          <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                              <div class="font-bold text-slate-900 text-xs truncate">${escapeHtml(att.testTitle)}</div>
+                              <div class="text-[11px] text-slate-500">
+                                ${isAdmin ? `${escapeHtml(att.userName)} • ` : ''}Score: <strong class="text-emerald-700">${att.score}/${att.totalQuestions}</strong> (${att.accuracy}%)
+                              </div>
+                            </div>
+                            <button data-review-att="${att.id}" class="review-att-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-950 hover:text-white text-xs font-bold shrink-0">
+                              Scorecard
+                            </button>
+                          </div>
+                        `).join('')}
+                      </div>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.activeTab === 'ai-builder' || ui.activeTab === 'student-ai') {
+        const lessonsList = SCERT_DATA[ui.aiClass]?.[ui.aiSubject] || [];
+        return `
+          <div class="space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-bold mb-1">
+                  ✨ Gemini AI Question Paper Setter (${escapeHtml(store.geminiModel)})
+                </span>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  ${isAdmin ? 'Create AI Test (SCERT Lesson, Topic, or PDF)' : 'AI Self-Practice Quiz Generator'}
+                </h1>
+                <p class="text-xs text-slate-500">Generate up to 200 TNPSC MCQs in Tamil, English, or Bilingual mode with mingled options.</p>
+              </div>
+
+              ${
+                !store.geminiApiKey
+                  ? `<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-semibold flex flex-wrap items-center justify-between gap-2">
+                      <span>⚠️ Please add your fresh Gemini API Key from Google AI Studio inside <strong>Site & API Controls</strong> first.</span>
+                      ${isAdmin ? `<button data-nav-tab="settings" class="nav-tab-btn px-3 py-1.5 rounded-lg bg-indigo-950 text-amber-300 text-xs font-bold">Open API Controls →</button>` : ''}
+                    </div>`
+                  : ''
+              }
+
+              <div class="grid grid-cols-3 gap-2">
+                ${[
+                  { id: 'scert', label: '📚 SCERT Samacheer' },
+                  { id: 'topic', label: '🔍 Custom Topic' },
+                  { id: 'pdf', label: '📄 Upload Notes (.TXT)' }
+                ].map((tab) => `
+                  <button data-ai-src="${tab.id}" class="ai-src-btn p-3 rounded-xl border-2 text-xs sm:text-sm font-bold ${
+                    ui.aiSourceTab === tab.id ? 'border-indigo-950 bg-indigo-50 text-indigo-950' : 'border-slate-200 text-slate-600'
+                  }">${tab.label}</button>
+                `).join('')}
+              </div>
+
+              ${
+                ui.aiSourceTab === 'scert'
+                  ? `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-indigo-950">SCERT Samacheer Kalvi Selector</span>
+                        <button id="preset10thL5Btn" class="px-3 py-1 rounded-full bg-amber-200 text-indigo-950 text-xs font-extrabold">
+                          ⚡ Preset: 10th Social - 5th Lesson
+                        </button>
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <select id="aiClassSel" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium">
+                          ${Object.keys(SCERT_DATA).map((c) => `<option value="${c}" ${ui.aiClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+                        </select>
+                        <select id="aiSubSel" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium">
+                          ${Object.keys(SCERT_DATA[ui.aiClass] || {}).map((s) => `<option value="${s}" ${ui.aiSubject === s ? 'selected' : ''}>${s}</option>`).join('')}
+                        </select>
+                        <select id="aiLessonSel" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium">
+                          ${lessonsList.map((l) => `<option value="${escapeHtml(l)}" ${ui.aiLesson === l ? 'selected' : ''}>${escapeHtml(l)}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>`
+                  : ui.aiSourceTab === 'topic'
+                  ? `<textarea id="aiTopicInput" rows="3" placeholder="Enter TNPSC syllabus topic (e.g., Unit 8: Self-Respect Movement & Periyar, Indian Constitution Articles 12-35)..." class="w-full p-3.5 rounded-xl border border-slate-300 text-sm">${escapeHtml(ui.aiCustomTopic)}</textarea>`
+                  : `<div class="p-5 rounded-xl border-2 border-dashed border-slate-300 text-center">
+                      <input type="file" id="aiFileUpload" accept=".txt,.md,.csv" class="text-xs" />
+                      ${ui.aiPdfName ? `<p class="text-xs font-bold text-emerald-700 mt-2">Loaded: ${escapeHtml(ui.aiPdfName)} (${ui.aiPdfText.length} chars)</p>` : ''}
+                    </div>`
+              }
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Language Mode</label>
+                  <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+                    ${['tamil', 'english', 'bilingual'].map((m) => `
+                      <button data-ai-lang="${m}" class="ai-lang-btn py-2 rounded-lg text-xs font-bold ${
+                        ui.aiLang === m ? 'bg-indigo-950 text-amber-300' : 'text-slate-600'
+                      }">${m === 'tamil' ? 'தமிழ்' : m === 'english' ? 'English' : 'Bilingual'}</button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Questions Count (1 – 200)</label>
+                  <input type="number" id="aiCountInput" min="1" max="200" value="${ui.aiCount}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-extrabold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Exam Standard</label>
+                  <select id="aiExamTargetSel" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium">
+                    <option value="Group 4 / VAO" ${ui.aiExamTarget === 'Group 4 / VAO' ? 'selected' : ''}>Group 4 / VAO</option>
+                    <option value="Group 2 / 2A" ${ui.aiExamTarget === 'Group 2 / 2A' ? 'selected' : ''}>Group 2 / 2A</option>
+                    <option value="Group 1" ${ui.aiExamTarget === 'Group 1' ? 'selected' : ''}>Group 1</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                ${
+                  ui.aiGenerating
+                    ? `<div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-950">
+                        ⏳ Generating questions via Gemini AI... (${ui.aiProgress.current} / ${ui.aiProgress.total} ready)
+                      </div>`
+                    : `<button id="generateAiBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-950 to-purple-900 text-amber-300 font-black text-sm shadow-lg">
+                        ✨ Generate ${ui.aiCount} Questions with AI
+                      </button>`
+                }
+              </div>
+            </div>
+
+            ${
+              ui.aiGeneratedQs.length > 0
+                ? `<div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b">
+                      <h2 class="text-lg font-extrabold text-slate-900">Generated Paper (${ui.aiGeneratedQs.length} Questions)</h2>
+                      <div class="flex flex-wrap gap-2">
+                        <button id="remingleOptionsBtn" class="px-3.5 py-2 rounded-xl bg-indigo-100 text-indigo-950 text-xs font-bold">
+                          🔀 Re-Mingle Options (A/B/C/D)
+                        </button>
+                        ${
+                          !isAdmin
+                            ? `<button id="startInstantPracticeBtn" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">▶ Start Practice Now</button>`
+                            : ''
+                        }
+                      </div>
+                    </div>
+
+                    ${
+                      isAdmin
+                        ? `<div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                            <div class="md:col-span-4">
+                              <label class="block text-xs font-bold text-slate-700 mb-1">Test Title</label>
+                              <input type="text" id="pubTitleInput" value="${escapeHtml(ui.aiTitle)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+                            </div>
+                            <div class="md:col-span-2">
+                              <label class="block text-xs font-bold text-slate-700 mb-1">Mins</label>
+                              <input type="number" id="pubDurInput" value="${ui.aiDuration}" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+                            </div>
+                            <div class="md:col-span-3">
+                              <label class="block text-xs font-bold text-slate-700 mb-1">Folder</label>
+                              <select id="pubFolderSel" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
+                                ${store.folders.map((f) => `<option value="${f.id}" ${ui.aiFolderId === f.id ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}
+                              </select>
+                            </div>
+                            <div class="md:col-span-3 flex gap-2">
+                              <button id="pubLiveBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-rose-600 text-white text-xs font-extrabold">🔴 Launch LIVE</button>
+                              <button id="pubFolderBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-950 text-amber-300 text-xs font-extrabold">📁 Add Folder</button>
+                            </div>
+                          </div>`
+                        : ''
+                    }
+
+                    <div class="space-y-4 max-h-[550px] overflow-y-auto pr-1">
+                      ${ui.aiGeneratedQs.map((q, idx) => `
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+                          <div class="flex justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded bg-indigo-950 text-amber-300 text-xs font-bold">Q.${idx + 1}</span>
+                            <button data-del-gen-q="${idx}" class="del-gen-q-btn text-xs text-rose-600 font-bold">Remove</button>
+                          </div>
+                          ${renderFormattedQuestionHTML(q.questionTa, true)}
+                          ${renderFormattedQuestionHTML(q.questionEn, false)}
+                          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            ${[0, 1, 2, 3].map((optIdx) => `
+                              <div class="p-2 rounded-lg border ${
+                                q.correctIndex === optIdx ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold' : 'bg-white border-slate-200'
+                              }">(${['A', 'B', 'C', 'D'][optIdx]}) ${escapeHtml(q.optionsTa[optIdx])} / ${escapeHtml(q.optionsEn[optIdx])}</div>
+                            `).join('')}
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      }
+
+      if (ui.activeTab === 'live-tests') {
+        return `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h1 class="text-2xl font-extrabold text-slate-900">🔴 Live Examination Hall</h1>
+                <p class="text-xs text-slate-500">Scheduled live mock tests. Once completed by Admin, tests move into Folders for anytime practice.</p>
+              </div>
+              ${isAdmin ? `<button data-nav-tab="ai-builder" class="nav-tab-btn px-4 py-2.5 rounded-xl bg-indigo-950 text-amber-300 text-xs font-extrabold">+ New Live Test</button>` : ''}
+            </div>
+            ${
+              liveTests.length === 0
+                ? `<div class="bg-white p-10 rounded-2xl border text-center text-slate-500 text-sm">No live tests active right now. Check Folder-Wise Tests!</div>`
+                : `<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    ${liveTests.map((t) => `
+                      <div class="bg-white rounded-2xl border-2 border-rose-200 p-5 shadow-sm space-y-4">
+                        <div>
+                          <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">LIVE EXAM</span>
+                          <h3 class="text-lg font-extrabold text-slate-900 mt-2">${escapeHtml(t.title)}</h3>
+                          <p class="text-xs text-slate-600 mt-1">${escapeHtml(t.topic)} • ${t.questions?.length || 0} Qs • ${t.durationMinutes} Mins</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t">
+                          <button data-start-test="${t.id}" class="start-test-btn px-4 py-2 rounded-xl bg-indigo-950 text-amber-300 text-xs font-extrabold">▶ Start Live Exam</button>
+                          ${
+                            isAdmin
+                              ? `<button data-edit-test="${t.id}" class="edit-test-btn px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">✏️ Edit Qs</button>
+                                 <button data-archive-test="${t.id}" class="archive-test-btn px-3 py-2 rounded-xl bg-amber-100 text-amber-950 text-xs font-bold">📁 Complete & Move to Folder</button>
+                                 <button data-delete-test="${t.id}" class="delete-test-btn px-3 py-2 rounded-xl text-rose-600 text-xs font-bold">🗑 Delete</button>`
+                              : ''
+                          }
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>`
+            }
+          </div>
+        `;
+      }
+
+      if (ui.activeTab === 'folders') {
+        const activeFolder = store.folders.find((f) => f.id === ui.selectedFolderId) || store.folders[0];
+        const folderTests = activeFolder ? store.tests.filter((t) => t.folderId === activeFolder.id) : [];
+
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-extrabold text-slate-900">📁 Folder-Wise Anytime Practice Library</h1>
+                <p class="text-xs text-slate-500">Attempt any folder-wise test anytime. All folders & questions sync live across devices.</p>
+              </div>
+              ${
+                isAdmin
+                  ? `<div class="flex gap-2">
+                      <input type="text" id="newFolderNameInput" placeholder="New Folder Name..." class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold" />
+                      <button id="createFolderBtn" class="px-4 py-2 rounded-xl bg-indigo-950 text-amber-300 text-xs font-extrabold">+ Create Folder</button>
+                    </div>`
+                  : ''
+              }
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-4 space-y-2.5">
+                ${store.folders.map((f) => {
+                  const isSel = activeFolder?.id === f.id;
+                  const count = store.tests.filter((t) => t.folderId === f.id).length;
+                  return `
+                    <div data-select-folder="${f.id}" class="select-folder-btn p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between ${
+                      isSel ? 'border-indigo-950 bg-indigo-950 text-white shadow' : 'border-slate-200 bg-white text-slate-800'
+                    }">
+                      <div class="min-w-0">
+                        <div class="font-bold text-sm truncate">📁 ${escapeHtml(f.name)}</div>
+                        <div class="text-xs ${isSel ? 'text-amber-300' : 'text-slate-500'}">${count} Tests Available</div>
+                      </div>
+                      ${
+                        isAdmin && store.folders.length > 1
+                          ? `<button data-delete-folder="${f.id}" class="delete-folder-btn px-2 py-1 text-xs ${isSel ? 'text-rose-300' : 'text-rose-600'}">🗑</button>`
+                          : ''
+                      }
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                ${
+                  activeFolder
+                    ? `<div class="pb-3 border-b">
+                        <h2 class="text-lg font-extrabold text-slate-900">${escapeHtml(activeFolder.name)}</h2>
+                        <p class="text-xs text-slate-500">${escapeHtml(activeFolder.description || '')}</p>
+                      </div>
+                      ${
+                        folderTests.length === 0
+                          ? `<p class="text-sm text-slate-400 py-8 text-center">No tests in this folder yet.</p>`
+                          : folderTests.map((t) => `
+                              <div class="p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-bold uppercase">Anytime Practice</span>
+                                  <span class="text-xs text-slate-500 ml-2">${t.questions?.length || 0} Qs • ${t.durationMinutes} Mins</span>
+                                  <h3 class="font-bold text-slate-900 text-base mt-1">${escapeHtml(t.title)}</h3>
+                                </div>
+                                <div class="flex flex-wrap gap-2 shrink-0">
+                                  <button data-start-test="${t.id}" class="start-test-btn px-4 py-2 rounded-xl bg-indigo-950 text-amber-300 text-xs font-extrabold">▶ Take Test</button>
+                                  ${
+                                    isAdmin
+                                      ? `<button data-edit-test="${t.id}" class="edit-test-btn px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">✏️ Edit Qs</button>
+                                         <button data-go-live="${t.id}" class="go-live-btn px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">Go Live</button>
+                                         <button data-delete-test="${t.id}" class="delete-test-btn px-2.5 py-2 rounded-xl text-rose-600 text-xs font-bold">🗑</button>`
+                                      : ''
+                                  }
+                                </div>
+                              </div>
+                            `).join('')
+                      }`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.activeTab === 'users' && isAdmin) {
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <h2 class="text-xl font-extrabold text-slate-900">👥 Registered Aspirants & Admin Accounts (${store.users.length})</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b text-slate-500 uppercase text-xs">
+                    <th class="py-2.5 px-3">Name</th>
+                    <th class="py-2.5 px-3">Email</th>
+                    <th class="py-2.5 px-3">Target</th>
+                    <th class="py-2.5 px-3">Role</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y">
+                  ${store.users.map((u) => `
+                    <tr>
+                      <td class="py-2.5 px-3 font-bold">${escapeHtml(u.fullName)}</td>
+                      <td class="py-2.5 px-3 text-slate-600">${escapeHtml(u.email)}</td>
+                      <td class="py-2.5 px-3">${escapeHtml(u.targetExam || 'Group 4')}</td>
+                      <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-bold uppercase ${
+                        u.role === 'admin' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'
+                      }">${escapeHtml(u.role)}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.activeTab === 'settings' && isAdmin) {
+        return `
+          <div class="max-w-3xl space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+              <h2 class="text-lg font-extrabold text-slate-900">1. Gemini AI API Key & Model Detector (Private Browser Storage)</h2>
+              <p class="text-xs text-slate-500">
+                Your API key is stored safely in your browser only and is <strong>never</strong> written into GitHub files, so Google will never flag or delete it.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="password" id="geminiKeyInput" value="${escapeHtml(store.geminiApiKey || '')}" placeholder="Paste new Gemini AI Studio API Key..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono" />
+                <button id="verifyGeminiBtn" class="px-4 py-2.5 rounded-xl bg-indigo-950 text-amber-300 text-xs font-extrabold shrink-0">
+                  ⚡ Verify & Detect Models
+                </button>
+              </div>
+              ${store.geminiVerifiedStatus ? `<p class="text-xs font-bold text-emerald-700">Status: ${escapeHtml(store.geminiVerifiedStatus)}</p>` : ''}
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Active Gemini Version</label>
+                <select id="geminiModelSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                  ${ui.detectedModels.map((m) => `<option value="${m}" ${store.geminiModel === m ? 'selected' : ''}>${m}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-slate-900">2. Automatic Live Cross-Device Cloud Sync</h2>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${
+                  cloudLiveConnected ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'
+                }">${cloudLiveConnected ? '✓ Connected & Live' : 'Auto-Sync Ready'}</span>
+              </div>
+              <p class="text-xs text-slate-600">
+                Your folders, edited questions, live tests, and student scorecards sync automatically across every phone and browser. You can also download a GitHub-safe permanent <code>index.html</code> anytime.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button id="forceCloudPushBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
+                  ☁️ Sync All My Folders & Tests Now
+                </button>
+                <button id="downloadPermHtmlBtn" class="px-4 py-2.5 rounded-xl bg-amber-400 text-indigo-950 text-xs font-extrabold">
+                  ⬇️ Download Permanent index.html
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+              <h2 class="text-lg font-extrabold text-slate-900">3. Top Announcement Banner</h2>
+              <input type="text" id="announcementInput" value="${escapeHtml(store.settings.announcement || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <button id="saveSettingsBtn" class="px-5 py-2.5 rounded-xl bg-indigo-950 text-amber-300 text-xs font-extrabold">
+                Save & Broadcast Settings
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderLiveEditModalHTML(test) {
+      return `
+        <div class="fixed inset-0 bg-slate-950/75 z-50 flex items-center justify-center p-3 sm:p-6">
+          <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="bg-indigo-950 text-white px-5 py-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-amber-400 uppercase">Live Cloud Question Editor</span>
+                <h2 class="text-base sm:text-lg font-extrabold">Edit Test (${test.questions?.length || 0} Questions)</h2>
+              </div>
+              <button id="closeEditModalBtn" class="px-3 py-1.5 rounded-lg bg-indigo-900 text-xs font-bold">Close</button>
+            </div>
+            <div class="p-4 bg-slate-50 border-b grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="text" id="editTestTitleInput" value="${escapeHtml(test.title)}" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+              <select id="editTestFolderSel" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+                ${store.folders.map((f) => `<option value="${f.id}" ${test.folderId === f.id ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div id="editQuestionsContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+              ${(test.questions || []).map((q, idx) => `
+                <div class="p-4 rounded-xl border border-slate-200 space-y-2.5" data-q-block="${idx}">
+                  <div class="flex justify-between items-center">
+                    <span class="px-2 py-0.5 rounded bg-indigo-950 text-amber-300 text-xs font-bold">Q.${idx + 1}</span>
+                    <button data-remove-edit-q="${idx}" class="remove-edit-q-btn text-xs text-rose-600 font-bold">Remove</button>
+                  </div>
+                  <textarea rows="2" class="edit-q-ta w-full p-2 rounded-lg border text-xs">${escapeHtml(q.questionTa)}</textarea>
+                  <textarea rows="2" class="edit-q-en w-full p-2 rounded-lg border text-xs">${escapeHtml(q.questionEn)}</textarea>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${[0, 1, 2, 3].map((optIdx) => `
+                      <div class="p-2 rounded-lg border ${q.correctIndex === optIdx ? 'border-emerald-500 bg-emerald-50/60' : 'border-slate-200'}">
+                        <div class="flex justify-between items-center mb-1 text-[11px] font-bold">
+                          <span>Option (${['A', 'B', 'C', 'D'][optIdx]})</span>
+                          <label class="flex items-center gap-1 cursor-pointer">
+                            <input type="radio" name="correct_${idx}" value="${optIdx}" ${q.correctIndex === optIdx ? 'checked' : ''} class="edit-q-correct" /> Correct
+                          </label>
+                        </div>
+                        <input type="text" value="${escapeHtml(q.optionsTa[optIdx])}" class="edit-opt-ta-${optIdx} w-full px-2 py-1 mb-1 rounded border text-xs" />
+                        <input type="text" value="${escapeHtml(q.optionsEn[optIdx])}" class="edit-opt-en-${optIdx} w-full px-2 py-1 rounded border text-xs" />
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+              <button id="addBlankEditQBtn" class="w-full py-3 rounded-xl border-2 border-dashed border-indigo-300 text-indigo-950 font-bold text-xs">
+                + Add New Question to This Test
+              </button>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-100 border-t flex justify-end gap-2">
+              <button id="saveEditedTestBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">
+                💾 Save & Publish Live to All Students
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS
+    // =========================================================================
+    function bindAuthEvents() {
+      document.querySelectorAll('.auth-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.authMode = btn.getAttribute('data-auth-mode');
+          ui.authError = '';
+          render();
+        });
+      });
+
+      document.getElementById('authForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = (document.getElementById('authEmail')?.value || '').trim().toLowerCase();
+        const password = document.getElementById('authPassword')?.value || '';
+
+        if (ui.authMode === 'admin-login' || email === MASTER_ADMIN_EMAIL) {
+          if (email !== MASTER_ADMIN_EMAIL || password !== MASTER_ADMIN_PASSWORD) {
+            ui.authError = 'Invalid Admin credentials. Use parthibhanpmec@gmail.com and your Admin password.';
+            render();
+            return;
+          }
+          const adminUser = store.users.find((u) => u.email === MASTER_ADMIN_EMAIL) || {
+            id: 'parthibhanpmec_gmail_com',
+            email: MASTER_ADMIN_EMAIL,
+            password: MASTER_ADMIN_PASSWORD,
+            fullName: 'Parthibhan (Chief Admin)',
+            targetExam: 'All TNPSC Groups',
+            preferredLanguage: 'bilingual',
+            role: 'admin',
+            joinedAt: Date.now()
+          };
+          ui.currentUser = adminUser;
+          persistSession();
+          render();
+          showToast('Welcome Master Admin! Cloud synced.');
+          return;
+        }
+
+        if (ui.authMode === 'login') {
+          const found = store.users.find((u) => u.email === email);
+          if (!found) {
+            ui.authError = 'No student account found with this Email ID. Please click "Register" first.';
+            render();
+            return;
+          }
+          if (found.password && found.password !== password) {
+            ui.authError = 'Incorrect password. Please try again.';
+            render();
+            return;
+          }
+          ui.currentUser = found;
+          persistSession();
+          render();
+          showToast(`Welcome back, ${found.fullName}!`);
+        } else {
+          const fullName = (document.getElementById('regName')?.value || '').trim();
+          const targetExam = document.getElementById('regTarget')?.value || 'Group 4 / VAO';
+          const preferredLanguage = document.getElementById('regLang')?.value || 'bilingual';
+          if (store.users.some((u) => u.email === email)) {
+            ui.authError = 'This Email ID is already registered. Switch to Student Login.';
+            render();
+            return;
+          }
+          const newUser = {
+            id: email.replace(/[^a-z0-9]/g, '_'),
+            email,
+            password,
+            fullName,
+            targetExam,
+            preferredLanguage,
+            role: 'student',
+            joinedAt: Date.now()
+          };
+          store.users.push(newUser);
+          ui.currentUser = newUser;
+          persistSession();
+          render();
+          await pushToJsonBinCloud();
+          showToast(`Registration successful! Welcome ${fullName}.`);
+        }
+      });
+    }
+
+    function bindExamEvents() {
+      document.querySelectorAll('.exam-lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.examLang = btn.getAttribute('data-exam-lang');
+          render();
+        });
+      });
+      document.querySelectorAll('.exam-opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.examAnswers[ui.examIndex] = Number(btn.getAttribute('data-opt-idx'));
+          render();
+        });
+      });
+      document.querySelectorAll('.palette-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.examIndex = Number(btn.getAttribute('data-palette-idx'));
+          render();
+        });
+      });
+      document.getElementById('markReviewBtn')?.addEventListener('click', () => {
+        ui.examMarked[ui.examIndex] = !ui.examMarked[ui.examIndex];
+        render();
+      });
+      document.getElementById('prevQBtn')?.addEventListener('click', () => {
+        if (ui.examIndex > 0) {
+          ui.examIndex--;
+          render();
+        }
+      });
+      document.getElementById('nextQBtn')?.addEventListener('click', () => {
+        ui.examIndex++;
+        render();
+      });
+      document.getElementById('clearAnsBtn')?.addEventListener('click', () => {
+        delete ui.examAnswers[ui.examIndex];
+        render();
+      });
+      document.getElementById('submitExamBtn')?.addEventListener('click', finishExam);
+      document.getElementById('finishExamBottomBtn')?.addEventListener('click', finishExam);
+      document.getElementById('exitExamBtn')?.addEventListener('click', () => {
+        if (examTimerInterval) clearInterval(examTimerInterval);
+        ui.activeExamId = null;
+        ui.instantTest = null;
+        render();
+      });
+    }
+
+    function bindMainEvents() {
+      document.getElementById('logoutBtn')?.addEventListener('click', () => {
+        ui.currentUser = null;
+        persistSession();
+        render();
+      });
+
+      document.getElementById('manualSyncNowBtn')?.addEventListener('click', async () => {
+        showToast('Syncing with Cloud...');
+        await pullFromJsonBinCloud(false);
+        await pushToJsonBinCloud();
+        showToast('Cloud Synced & Up to Date!');
+      });
+
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.activeTab = btn.getAttribute('data-nav-tab');
+          render();
+        });
+      });
+
+      document.querySelectorAll('.start-test-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = store.tests.find((item) => item.id === btn.getAttribute('data-start-test'));
+          if (t) startExam(t, false);
+        });
+      });
+
+      document.querySelectorAll('.edit-test-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.editingTestId = btn.getAttribute('data-edit-test');
+          render();
+        });
+      });
+
+      document.querySelectorAll('.archive-test-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const t = store.tests.find((item) => item.id === btn.getAttribute('data-archive-test'));
+          if (t) {
+            t.status = 'folder';
+            t.folderId = t.folderId || store.folders[0]?.id;
+            t.updatedAt = Date.now();
+            render();
+            await pushToJsonBinCloud();
+            showToast('Live test completed & moved to Folder!');
+          }
+        });
+      });
+
+      document.querySelectorAll('.go-live-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const t = store.tests.find((item) => item.id === btn.getAttribute('data-go-live'));
+          if (t) {
+            t.status = 'live';
+            t.updatedAt = Date.now();
+            render();
+            await pushToJsonBinCloud();
+            showToast('Test launched to LIVE Exam Hall!');
+          }
+        });
+      });
+
+      document.querySelectorAll('.delete-test-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-delete-test');
+          store.tests = store.tests.filter((t) => t.id !== id);
+          render();
+          await pushToJsonBinCloud();
+          showToast('Test deleted.');
+        });
+      });
+
+      document.querySelectorAll('.open-folder-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          ui.selectedFolderId = card.getAttribute('data-open-folder');
+          ui.activeTab = 'folders';
+          render();
+        });
+      });
+
+      document.querySelectorAll('.select-folder-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.selectedFolderId = btn.getAttribute('data-select-folder');
+          render();
+        });
+      });
+
+      document.getElementById('createFolderBtn')?.addEventListener('click', async () => {
+        const name = (document.getElementById('newFolderNameInput')?.value || '').trim();
+        if (!name) return;
+        const newFolder = {
+          id: `folder_${Date.now()}`,
+          name,
+          description: 'Custom TNPSC Subject Folder',
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        store.folders.push(newFolder);
+        ui.selectedFolderId = newFolder.id;
+        render();
+        await pushToJsonBinCloud();
+        showToast(`Folder "${name}" created & synced live!`);
+      });
+
+      document.querySelectorAll('.delete-folder-btn').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-delete-folder');
+          store.folders = store.folders.filter((f) => f.id !== id);
+          render();
+          await pushToJsonBinCloud();
+          showToast('Folder removed.');
+        });
+      });
+
+      document.querySelectorAll('.review-att-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const att = store.attempts.find((a) => a.id === btn.getAttribute('data-review-att'));
+          if (att) {
+            ui.reviewAttempt = att;
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll('.ai-src-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.aiSourceTab = btn.getAttribute('data-ai-src');
+          render();
+        });
+      });
+
+      document.getElementById('preset10thL5Btn')?.addEventListener('click', () => {
+        ui.aiClass = 'Class 10';
+        ui.aiSubject = 'Social Science';
+        ui.aiLesson = SCERT_DATA['Class 10']['Social Science'][4];
+        render();
+      });
+
+      document.getElementById('aiClassSel')?.addEventListener('change', (e) => {
+        ui.aiClass = e.target.value;
+        ui.aiSubject = Object.keys(SCERT_DATA[ui.aiClass])[0];
+        ui.aiLesson = SCERT_DATA[ui.aiClass][ui.aiSubject][0];
+        render();
+      });
+
+      document.getElementById('aiSubSel')?.addEventListener('change', (e) => {
+        ui.aiSubject = e.target.value;
+        ui.aiLesson = SCERT_DATA[ui.aiClass][ui.aiSubject][0];
+        render();
+      });
+
+      document.getElementById('aiLessonSel')?.addEventListener('change', (e) => {
+        ui.aiLesson = e.target.value;
+      });
+
+      document.getElementById('aiTopicInput')?.addEventListener('input', (e) => {
+        ui.aiCustomTopic = e.target.value;
+      });
+
+      document.getElementById('aiFileUpload')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        ui.aiPdfName = file.name;
+        ui.aiPdfText = await file.text();
+        render();
+      });
+
+      document.querySelectorAll('.ai-lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.aiLang = btn.getAttribute('data-ai-lang');
+          render();
+        });
+      });
+
+      document.getElementById('aiCountInput')?.addEventListener('change', (e) => {
+        ui.aiCount = Math.min(200, Math.max(1, Number(e.target.value) || 10));
+        render();
+      });
+
+      document.getElementById('aiExamTargetSel')?.addEventListener('change', (e) => {
+        ui.aiExamTarget = e.target.value;
+      });
+
+      document.getElementById('generateAiBtn')?.addEventListener('click', async () => {
+        let srcText = '';
+        let autoTitle = '';
+        if (ui.aiSourceTab === 'scert') {
+          srcText = `SCERT Samacheer Kalvi ${ui.aiClass} - ${ui.aiSubject} - ${ui.aiLesson}`;
+          autoTitle = `SCERT ${ui.aiClass}: ${ui.aiLesson.split('(')[0].trim()}`;
+        } else if (ui.aiSourceTab === 'topic') {
+          if (!ui.aiCustomTopic.trim()) {
+            showToast('Please enter a syllabus topic first.', 'error');
+            return;
+          }
+          srcText = ui.aiCustomTopic.trim();
+          autoTitle = `TNPSC Practice: ${ui.aiCustomTopic.trim().slice(0, 50)}`;
+        } else {
+          if (!ui.aiPdfText.trim()) {
+            showToast('Please upload a study notes file first.', 'error');
+            return;
+          }
+          srcText = ui.aiPdfText.slice(0, 15000);
+          autoTitle = `Notes Quiz: ${ui.aiPdfName}`;
+        }
+
+        if (!ui.aiTitle) ui.aiTitle = autoTitle;
+        const total = Math.min(200, Math.max(1, Number(ui.aiCount) || 10));
+        ui.aiGenerating = true;
+        ui.aiProgress = { current: 0, total };
+        ui.aiGeneratedQs = [];
+        render();
+
+        try {
+          while (ui.aiGeneratedQs.length < total) {
+            const batchCount = Math.min(20, total - ui.aiGeneratedQs.length);
+            const stems = ui.aiGeneratedQs.map((q) => q.questionEn.slice(0, 80));
+            const batch = await callGeminiMCQBatch({
+              sourceText: srcText,
+              languageMode: ui.aiLang,
+              count: batchCount,
+              examLevel: ui.aiExamTarget,
+              existingStems: stems
+            });
+            ui.aiGeneratedQs.push(...batch);
+            ui.aiProgress.current = ui.aiGeneratedQs.length;
+            render();
+            if (batch.length === 0) break;
+          }
+          ui.aiDuration = Math.max(10, Math.ceil(ui.aiGeneratedQs.length * 0.9));
+          showToast(`Generated ${ui.aiGeneratedQs.length} TNPSC MCQs!`);
+        } catch (err) {
+          showToast(err.message || 'AI Generation error', 'error');
+        } finally {
+          ui.aiGenerating = false;
+          render();
+        }
+      });
+
+      document.getElementById('remingleOptionsBtn')?.addEventListener('click', () => {
+        ui.aiGeneratedQs = ui.aiGeneratedQs.map((q, idx) => shuffleQuestionOptions(q, idx % 4));
+        render();
+        showToast('Re-mingled options evenly across (A), (B), (C), (D)!');
+      });
+
+      document.querySelectorAll('.del-gen-q-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-del-gen-q'));
+          ui.aiGeneratedQs.splice(idx, 1);
+          render();
+        });
+      });
+
+      const publishHandler = async (statusMode) => {
+        const title = (document.getElementById('pubTitleInput')?.value || ui.aiTitle || 'TNPSC AI Test').trim();
+        const dur = Number(document.getElementById('pubDurInput')?.value || ui.aiDuration) || 15;
+        const folderId = document.getElementById('pubFolderSel')?.value || store.folders[0]?.id;
+
+        const newTest = {
+          id: `test_${Date.now()}`,
+          title,
+          topic: ui.aiSourceTab === 'scert' ? ui.aiLesson : ui.aiCustomTopic || ui.aiPdfName,
+          examTarget: ui.aiExamTarget,
+          languageMode: ui.aiLang,
+          durationMinutes: dur,
+          status: statusMode,
+          folderId,
+          questions: [...ui.aiGeneratedQs],
+          createdBy: ui.currentUser.fullName,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        store.tests.unshift(newTest);
+        ui.aiGeneratedQs = [];
+        ui.activeTab = statusMode === 'live' ? 'live-tests' : 'folders';
+        render();
+        await pushToJsonBinCloud();
+        showToast(statusMode === 'live' ? 'Launched LIVE & synced to all students!' : 'Added to Folder & synced live!');
+      };
+
+      document.getElementById('pubLiveBtn')?.addEventListener('click', () => publishHandler('live'));
+      document.getElementById('pubFolderBtn')?.addEventListener('click', () => publishHandler('folder'));
+
+      document.getElementById('startInstantPracticeBtn')?.addEventListener('click', () => {
+        startExam(
+          {
+            id: `practice_${Date.now()}`,
+            title: ui.aiTitle || 'AI Self-Practice Quiz',
+            languageMode: ui.aiLang,
+            durationMinutes: ui.aiDuration,
+            questions: [...ui.aiGeneratedQs]
+          },
+          true
+        );
+      });
+
+      document.getElementById('verifyGeminiBtn')?.addEventListener('click', () => {
+        const val = document.getElementById('geminiKeyInput')?.value || '';
+        verifyAndDetectGeminiModels(val);
+      });
+
+      document.getElementById('geminiModelSelect')?.addEventListener('change', (e) => {
+        store.geminiModel = e.target.value;
+        persistStore();
+        showToast(`Switched AI model to ${store.geminiModel}`);
+      });
+
+      document.getElementById('forceCloudPushBtn')?.addEventListener('click', async () => {
+        const ok = await pushToJsonBinCloud();
+        showToast(ok ? 'All folders, questions & scorecards synced live!' : 'Sync attempted.', ok ? 'success' : 'error');
+      });
+
+      document.getElementById('downloadPermHtmlBtn')?.addEventListener('click', downloadPermanentHtml);
+
+      document.getElementById('saveSettingsBtn')?.addEventListener('click', async () => {
+        store.settings.announcement = document.getElementById('announcementInput')?.value || '';
+        render();
+        await pushToJsonBinCloud();
+        showToast('Settings saved & synced!');
+      });
+
+      document.getElementById('closeEditModalBtn')?.addEventListener('click', () => {
+        ui.editingTestId = null;
+        render();
+      });
+
+      document.querySelectorAll('.remove-edit-q-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const test = store.tests.find((t) => t.id === ui.editingTestId);
+          if (!test) return;
+          const idx = Number(btn.getAttribute('data-remove-edit-q'));
+          test.questions.splice(idx, 1);
+          render();
+        });
+      });
+
+      document.getElementById('addBlankEditQBtn')?.addEventListener('click', () => {
+        const test = store.tests.find((t) => t.id === ui.editingTestId);
+        if (!test) return;
+        test.questions.push({
+          id: `manual_${Date.now()}`,
+          questionTa: 'புதிய கேள்வி (தமிழில் உள்ளிடவும்)',
+          questionEn: 'New Question (Enter in English)',
+          optionsTa: ['விருப்பம் A', 'விருப்பம் B', 'விருப்பம் C', 'விருப்பம் D'],
+          optionsEn: ['Option A', 'Option B', 'Option C', 'Option D'],
+          correctIndex: 0,
+          explanationTa: 'விளக்கம்...',
+          explanationEn: 'Explanation...'
+        });
+        render();
+      });
+
+      document.getElementById('saveEditedTestBtn')?.addEventListener('click', async () => {
+        const test = store.tests.find((t) => t.id === ui.editingTestId);
+        if (!test) return;
+        test.title = (document.getElementById('editTestTitleInput')?.value || test.title).trim();
+        test.folderId = document.getElementById('editTestFolderSel')?.value || test.folderId;
+
+        const blocks = document.querySelectorAll('[data-q-block]');
+        blocks.forEach((blk, idx) => {
+          if (!test.questions[idx]) return;
+          test.questions[idx].questionTa = blk.querySelector('.edit-q-ta')?.value || '';
+          test.questions[idx].questionEn = blk.querySelector('.edit-q-en')?.value || '';
+          const checkedRadio = blk.querySelector('.edit-q-correct:checked');
+          if (checkedRadio) test.questions[idx].correctIndex = Number(checkedRadio.value);
+          [0, 1, 2, 3].forEach((optIdx) => {
+            test.questions[idx].optionsTa[optIdx] = blk.querySelector(`.edit-opt-ta-${optIdx}`)?.value || '';
+            test.questions[idx].optionsEn[optIdx] = blk.querySelector(`.edit-opt-en-${optIdx}`)?.value || '';
+          });
+        });
+
+        test.updatedAt = Date.now();
+        ui.editingTestId = null;
+        render();
+        await pushToJsonBinCloud();
+        showToast('Updated questions published live to all students!');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
