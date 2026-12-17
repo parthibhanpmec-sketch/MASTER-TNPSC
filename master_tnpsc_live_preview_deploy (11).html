@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>MASTER TNPSC • Executive AI Exam & Mock Test Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Latha', 'Noto Sans Tamil', 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-color: #f0fdf4;
+    }
+    .font-tamil {
+      font-family: 'Latha', 'Noto Sans Tamil', 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #10b981;
+      border-radius: 9999px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+    }
+    .option-bubble {
+      border-radius: 9999px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-bubble:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.22);
+    }
+  </style>
+</head>
+<body class="bg-emerald-50/60 text-slate-900 antialiased selection:bg-yellow-300 selection:text-emerald-950">
+  <div id="app"></div>
+
+  <!-- Real-Time Google Firebase Firestore Sync Engine (projectId: master-tnpsc) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { initializeFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAuDGNuLpU72L0jNCh0P9FDVly56jC25xw",
+      authDomain: "master-tnpsc.firebaseapp.com",
+      projectId: "master-tnpsc",
+      storageBucket: "master-tnpsc.firebasestorage.app",
+      messagingSenderId: "162650833883",
+      appId: "1:162650833883:web:c68a690477fedd31b9ddfe",
+      measurementId: "G-F2J4CG92SD"
+    };
+
+    try {
+      const fbApp = initializeApp(firebaseConfig);
+      const fbAuth = getAuth(fbApp);
+      // Force Long Polling so mobile networks & iframes never throw "client is offline"
+      const fbDb = initializeFirestore(fbApp, { experimentalForceLongPolling: true });
+      const cloudDocRef = doc(fbDb, "master_tnpsc_cloud", "live_state");
+
+      window.__firebaseReady = false;
+      window.__firebaseReadyPromise = signInAnonymously(fbAuth)
+        .then(() => {
+          window.__firebaseReady = true;
+          onSnapshot(
+            cloudDocRef,
+            (snap) => {
+              if (snap.exists() && typeof window.__onFirebaseCloudUpdate === "function") {
+                window.__onFirebaseCloudUpdate(snap.data());
+              }
+            },
+            (err) => {
+              console.warn("Firebase live listener notice:", err?.message || err);
+              if (typeof window.__onFirebaseError === "function") {
+                window.__onFirebaseError(err?.message || "Firestore permission error");
+              }
+            }
+          );
+          return true;
+        })
+        .catch((err) => {
+          console.warn("Firebase Auth notice:", err?.message || err);
+          if (typeof window.__onFirebaseError === "function") {
+            window.__onFirebaseError(err?.message || "Auth notice");
+          }
+          return false;
+        });
+
+      window.__firebasePushState = async (payload) => {
+        if (!window.__firebaseReady) {
+          await window.__firebaseReadyPromise;
+        }
+        await setDoc(cloudDocRef, payload, { merge: true });
+        return true;
+      };
+
+      window.__firebasePullState = async () => {
+        if (!window.__firebaseReady) {
+          await window.__firebaseReadyPromise;
+        }
+        const snap = await getDoc(cloudDocRef);
+        return snap.exists() ? snap.data() : null;
+      };
+    } catch (err) {
+      console.warn("Firebase init notice:", err?.message || err);
+    }
+  </script>
+
+  <script>
+    // =========================================================================
+    // 1. CORE CONSTANTS, CURRICULUM DATA & APPLICATION STATE
+    // =========================================================================
+    const MASTER_ADMIN_EMAIL = 'parthibhanpmec@gmail.com';
+    const MASTER_ADMIN_PASSWORD = 'Partha@30';
+    const GEMINI_KEY_STORAGE = 'master_tnpsc_gemini_api_key';
+    const GEMINI_MODEL_STORAGE = 'master_tnpsc_gemini_model';
+    const SESSION_STORAGE_KEY = 'master_tnpsc_saved_session';
+    const savedLocalGeminiKey = (() => { try { return localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (_) { return ''; } })();
+    const savedLocalGeminiModel = (() => { try { return localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-3-flash-preview'; } catch (_) { return 'gemini-3-flash-preview'; } })();
+    const savedLocalSession = (() => { try { const raw = localStorage.getItem(SESSION_STORAGE_KEY); return raw ? JSON.parse(raw) : null; } catch (_) { return null; } })();
+
+    const SCERT_DATA = {
+      'Class 10': {
+        'Social Science': [
+          'Lesson 1: Outbreak of World War I and Its Aftermath',
+          'Lesson 2: The World between Two World Wars',
+          'Lesson 3: World War II',
+          'Lesson 4: The World after World War II',
+          'Lesson 5: Social and Religious Reform Movements in the 19th Century',
+          'Lesson 6: Early Revolts against British Rule in Tamil Nadu',
+          'Lesson 7: Anti-Colonial Movements and the Birth of Nationalism',
+          'Lesson 8: Nationalism: Gandhian Phase',
+          'Lesson 9: Freedom Struggle in Tamil Nadu',
+          'Lesson 10: Social Transformation in Tamil Nadu',
+          'Geography 1: India - Location, Relief and Drainage',
+          'Geography 2: Climate and Natural Vegetation of India',
+          'Geography 3: India - Agriculture',
+          'Geography 4: India - Resources and Industries',
+          'Geography 5: India - Population, Transport, Communication & Trade',
+          'Geography 6: Physical Geography of Tamil Nadu',
+          'Geography 7: Human Geography of Tamil Nadu',
+          'Civics 1: Indian Constitution',
+          'Civics 2: Central Government',
+          'Civics 3: State Government',
+          'Civics 4: India’s Foreign Policy',
+          'Civics 5: India’s International Relations',
+          'Economics 1: Gross Domestic Product and its Growth',
+          'Economics 2: Globalization and Trade',
+          'Economics 3: Food Security and Nutrition',
+          'Economics 4: Government and Taxes',
+          'Economics 5: Industrial Clusters in Tamil Nadu'
+        ],
+        'Science': [
+          'Lesson 1: Laws of Motion',
+          'Lesson 2: Optics',
+          'Lesson 3: Thermal Physics',
+          'Lesson 4: Electricity',
+          'Lesson 5: Acoustics',
+          'Lesson 6: Nuclear Physics',
+          'Lesson 7: Atoms and Molecules',
+          'Lesson 8: Periodic Classification of Elements',
+          'Lesson 9: Solutions',
+          'Lesson 10: Types of Chemical Reactions',
+          'Lesson 11: Carbon and its Compounds',
+          'Lesson 12: Plant Anatomy and Plant Physiology',
+          'Lesson 18: Heredity',
+          'Lesson 19: Origin and Evolution of Life'
+        ]
+      },
+      'Class 9': {
+        'Social Science': [
+          'Lesson 1: Evolution of Humans and Society - Prehistoric Period',
+          'Lesson 2: Ancient Civilisations',
+          'Lesson 3: Early Tamil Society and Culture',
+          'Lesson 4: Intellectual Awakening and Socio-Political Changes',
+          'Lesson 5: The Classical World',
+          'Lesson 6: The Middle Ages',
+          'Lesson 7: State and Society in Medieval India',
+          'Lesson 8: The Beginning of the Modern Age',
+          'Lesson 9: The Age of Revolutions',
+          'Lesson 10: Industrial Revolution',
+          'Civics 1: Forms of Government and Democracy',
+          'Civics 2: Election, Political Parties and Pressure Groups',
+          'Civics 3: Human Rights',
+          'Civics 4: Forms of Government',
+          'Civics 5: Local Self Government'
+        ]
+      },
+      'Class 8': {
+        'Social Science': [
+          'Lesson 1: Advent of the Europeans',
+          'Lesson 2: From Trade to Territory',
+          'Lesson 3: Rural Life and Society',
+          'Lesson 4: People’s Revolt',
+          'Lesson 5: Educational Development in India',
+          'Lesson 6: Development of Industries in India',
+          'Lesson 7: Urban Changes during the British Period',
+          'Lesson 8: Status of Women in India through the Ages',
+          'Civics 1: How the State Government Works',
+          'Civics 2: Citizens and Citizenship',
+          'Civics 3: Understanding Secularism'
+        ]
+      },
+      'Class 7': {
+        'Social Science': [
+          'Term 1 - Lesson 1: Sources of Medieval India',
+          'Term 1 - Lesson 2: Emergence of New Kingdoms in North India',
+          'Term 1 - Lesson 3: Emergence of New Kingdoms in South India: Later Cholas and Pandyas',
+          'Term 1 - Lesson 4: The Delhi Sultanate',
+          'Term 2 - Lesson 1: Vijayanagar and Bahmani Kingdoms',
+          'Term 2 - Lesson 2: The Mughal Empire',
+          'Term 2 - Lesson 3: Rise of Marathas and Peshwas'
+        ]
+      },
+      'Class 6': {
+        'Social Science': [
+          'Term 1 - Lesson 1: What is History?',
+          'Term 1 - Lesson 2: Human Evolution',
+          'Term 1 - Lesson 3: Indus Civilisation',
+          'Term 1 - Lesson 4: Ancient Cities of Tamilagam',
+          'Term 2 - Lesson 1: Vedic Culture in North India and Megalithic Culture in South India',
+          'Term 2 - Lesson 2: Great Thinkers and New Faiths',
+          'Term 3 - Lesson 1: Society and Culture in Ancient Tamizhagam: The Sangam Age',
+          'Term 3 - Lesson 3: The Age of Empires: Guptas and Vardhanas',
+          'Term 3 - Lesson 4: South Indian Kingdoms'
+        ]
+      },
+      'Class 11': {
+        'History & Polity': [
+          'History Lesson 1: Early India: From the Beginnings to the Indus Civilisation',
+          'History Lesson 2: Early India: The Chalcolithic, Megalithic, Iron Age and Vedic Cultures',
+          'History Lesson 5: Evolution of Society in South India',
+          'History Lesson 11: Later Cholas and Pandyas',
+          'History Lesson 12: Bahmani and Vijayanagar Kingdoms',
+          'History Lesson 14: The Mughal Empire',
+          'History Lesson 18: Early Resistance to British Rule',
+          'Polity Lesson 1: Introduction to Political Science',
+          'Polity Lesson 3: Basic Concepts of Political Science',
+          'Polity Lesson 12: Local Governments'
+        ]
+      },
+      'Class 12': {
+        'History & Polity': [
+          'History Lesson 1: Rise of Nationalism in India',
+          'History Lesson 2: Rise of Extremism and Swadeshi Movement',
+          'History Lesson 3: Impact of World War I on Indian Freedom Movement',
+          'History Lesson 4: Advent of Gandhi and Mass Mobilisation',
+          'History Lesson 5: Period of Radicalism in Anti-imperialist Struggles',
+          'History Lesson 6: Communalism in Nationalist Politics',
+          'History Lesson 7: Last Phase of Indian National Movement',
+          'Polity Lesson 1: Constitution of India',
+          'Polity Lesson 2: Legislature',
+          'Polity Lesson 3: Executive',
+          'Polity Lesson 4: Indian Judiciary',
+          'Polity Lesson 5: Federalism in India',
+          'Polity Lesson 6: Administrative Machinery in India'
+        ]
+      },
+      'TNPSC Unit 8 & 9': {
+        'TN History & Admin': [
+          'Unit 8: Thirukkural (திருக்குறள் - Secular Literature & Everyday Life)',
+          'Unit 8: Role of Tamil Nadu in Freedom Struggle & Early Agitations',
+          'Unit 8: Evolution of 19th & 20th Century Socio-Political Movements in TN',
+          'Unit 8: Justice Party, Self-Respect Movement & Periyar E.V.R.',
+          'Unit 8: Archaeological Discoveries in TN (Keezhadi, Adichanallur, Sivagalai)',
+          'Unit 9: Human Development Indicators in Tamil Nadu',
+          'Unit 9: Social Reform Movements & Social Justice / Reservation Policy',
+          'Unit 9: Education & Health Systems in Tamil Nadu',
+          'Unit 9: e-Governance & Welfare Schemes in Tamil Nadu'
+        ]
+      }
+    };
+
+    const SAMPLE_QUESTIONS_10TH_L5 = [
+      {
+        id: 'q1',
+        questionTa: '1829-ஆம் ஆண்டு சதி (உடன்கட்டை ஏறுதல்) ஒழிப்புச் சட்டத்தை இயற்றிய தலைமை ஆளுநர் யார்?',
+        questionEn: 'Which Governor-General enacted the Abolition of Sati Act in 1829?',
+        optionsTa: ['லார்டு டல்ஹௌசி', 'லார்டு வில்லியம் பெண்டிங்', 'லார்டு கானிங்', 'லார்டு ரிப்பன்'],
+        optionsEn: ['Lord Dalhousie', 'Lord William Bentinck', 'Lord Canning', 'Lord Ripon'],
+        correctIndex: 1,
+        explanationTa: 'இராஜாராம் மோகன் ராயின் முயற்சியால் 1829 டிசம்பர் 4 அன்று லார்டு வில்லியம் பெண்டிங் சதி ஒழிப்புச் சட்டத்தை இயற்றினார்.',
+        explanationEn: 'Lord William Bentinck passed Regulation XVII on December 4, 1829, abolishing Sati.'
+      }
+    ];
+
+    const DEFAULT_FOLDERS = [
+      { id: 'folder_indian_polity', name: 'Indian Polity (இந்திய அரசியலமைப்பு)', description: 'TNPSC Topic-wise 100-Question Tests • Starts from Making of Indian Constitution', createdAt: 1700000000500 },
+      { id: 'folder_tnpsc_economy', name: 'Indian Economy (இந்தியப் பொருளாதாரம்)', description: 'TNPSC Official Syllabus • Planning, RBI, GST, Fiscal Policy & TN Economy (100 Qs/Topic)', createdAt: 1700000000600 },
+      { id: 'folder_tnpsc_geography', name: 'Geography (புவியியல்)', description: 'TNPSC Official Syllabus • Location, Monsoon, Rivers, Soils, Minerals & TN Geography (100 Qs/Topic)', createdAt: 1700000000650 },
+      { id: 'folder_tnpsc_unit8', name: 'Unit 8: TN History & Heritage (தமிழ்நாடு வரலாறு)', description: 'Thirukkural, Sangam Age, Early Revolts, Justice Party & Dravidian Movement (100 Qs/Topic)', createdAt: 1700000000700 },
+      { id: 'folder_tnpsc_inm', name: 'INM & Indian History (தேசிய இயக்கம் & வரலாறு)', description: 'Indus to Mughals, 1857 Revolt, INC, Gandhian Phase & Freedom Struggle (100 Qs/Topic)', createdAt: 1700000000800 },
+      { id: 'folder_tnpsc_science', name: 'General Science (பொது அறிவியல்)', description: 'Physics, Chemistry, Botany, Zoology, Human Physiology & Environment (100 Qs/Topic)', createdAt: 1700000000900 },
+      { id: 'folder_10th_social', name: 'SCERT 10th Social Science (சமூக அறிவியல்)', description: 'Samacheer Kalvi Class 10 Unit-wise Mock Tests', createdAt: 1700000001000 },
+      { id: 'folder_group4_full', name: 'TNPSC Group 4 & VAO Full Mocks', description: 'General Tamil, General Studies & Aptitude', createdAt: 1700000002000 },
+      { id: 'folder_polity_unit8', name: 'Indian Polity & Unit 8 / Unit 9', description: 'Constitution, Thirukkural & Freedom Struggle', createdAt: 1700000003000 }
+    ];
+
+    const INDIAN_POLITY_TOPICS = [
+      '1. Making of the Indian Constitution (இந்திய அரசியலமைப்பு உருவாக்கம்)',
+      '2. Salient Features & Preamble (சிறப்பியல்புகள் மற்றும் முகவுரை)',
+      '3. Union and Its Territory & Citizenship (ஒன்றியமும் அதன் நிலப்பரப்பும், குடியுரிமை)',
+      '4. Fundamental Rights (அடிப்படை உரிமைகள்)',
+      '5. Directive Principles of State Policy & Fundamental Duties (DPSP & அடிப்படைக் கடமைகள்)',
+      '6. Union Executive: President, PM & Council of Ministers (மத்திய நிர்வாகம்)',
+      '7. Parliament of India (இந்திய நாடாளுமன்றம்)',
+      '8. State Executive & State Legislature (மாநில நிர்வாகம் மற்றும் சட்டமன்றம்)',
+      '9. Supreme Court & High Courts (இந்திய நீதித்துறை)',
+      '10. Centre-State Relations & Federalism (மத்திய-மாநில உறவுகள்)',
+      '11. Constitutional Amendments & Emergency Provisions (அரசியலமைப்புத் திருத்தங்கள்)',
+      '12. Panchayati Raj & Municipalities (உள்ளாட்சி அமைப்புகள்)',
+      '13. Constitutional & Non-Constitutional Bodies (EC, UPSC, CAG, Finance Commission)'
+    ];
+
+    const TNPSC_SYLLABUS_BANKS = {
+      folder_indian_polity: {
+        label: '📚 TNPSC Indian Polity Topic-wise 100-Question Generator',
+        context: 'TNPSC Indian Polity. Refer M. Laxmikanth, Samacheer Kalvi Class 10/11/12 Polity & TNPSC PYQs.',
+        prefix: 'Indian Polity',
+        topics: INDIAN_POLITY_TOPICS
+      },
+      folder_tnpsc_economy: {
+        label: '💹 TNPSC Indian Economy Topic-wise 100-Question Generator',
+        context: 'TNPSC Indian Economy. Refer Samacheer Kalvi Class 10/11/12 Economics, Ramesh Singh & TNPSC PYQs.',
+        prefix: 'Indian Economy',
+        topics: [
+          '1. Nature of Indian Economy & National Income (GDP, GNP, NNP)',
+          '2. Five-Year Plans & NITI Aayog (ஐந்தாண்டு திட்டங்கள் & நிதி ஆயோக்)',
+          '3. Sources of Revenue, RBI, Monetary Policy & Banking (இந்திய ரிசர்வ் வங்கி)',
+          '4. Fiscal Policy, Union Budget & Finance Commission (நிதிக் கொள்கை & நிதி ஆணையம்)',
+          '5. GST & Taxation Structure in India (சரக்கு மற்றும் சேவை வரி)',
+          '6. Resource Sharing between Union & State Governments',
+          '7. Employment Generation, Poverty Alleviation & Land Reforms (வேலைவாய்ப்பு & வறுமை ஒழிப்பு)',
+          '8. Agriculture, Green Revolution & Application of Science in Agriculture (வேளாண்மை)',
+          '9. Industrial Growth, MSME & Public Sector Enterprises (தொழில்துறை வளர்ச்சி)',
+          '10. Rural Welfare Oriented Programmes & Social Sector Problems (கிராம நலத் திட்டங்கள்)',
+          '11. Population, Education, Health & Human Development Index (மக்கள்தொகை & HDI)',
+          '12. Industrial Clusters & Economy of Tamil Nadu (தமிழ்நாட்டின் பொருளாதாரம்)'
+        ]
+      },
+      folder_tnpsc_geography: {
+        label: '🌍 TNPSC Geography Topic-wise 100-Question Generator',
+        context: 'TNPSC Geography of India & Tamil Nadu. Refer Samacheer Kalvi Class 6-12 Geography & TNPSC PYQs.',
+        prefix: 'Geography',
+        topics: [
+          '1. Location, Physical Features & Physiographic Divisions of India (இந்தியாவின் அமைவிடம்)',
+          '2. Monsoon, Rainfall, Weather & Climate of India (பருவமழை & காலநிலை)',
+          '3. Water Resources & Rivers in India (இந்திய ஆறுகள் & நீர்வளம்)',
+          '4. Soil, Minerals & Natural Resources (மண் வகைகள் & கனிம வளங்கள்)',
+          '5. Forest, Wildlife & Biodiversity in India (காடுகள் & வனஉயிர்கள்)',
+          '6. Agricultural Pattern, Irrigation & Crops (வேளாண்மை & நீர்ப்பாசனம்)',
+          '7. Transport, Communication & Trade in India (போக்குவரத்து & தொடர்பு)',
+          '8. Social Geography: Population Density & Distribution (மக்கள்தொகை)',
+          '9. Racial, Linguistic Groups & Major Tribes (பழங்குடியினர் & மொழிக்குழுக்கள்)',
+          '10. Natural Calamity & Disaster Management (இயற்கை பேரிடர் மேலாண்மை)',
+          '11. Environmental Pollution, Climate Change & Green Energy (சுற்றுச்சூழல் & காலநிலை மாற்றம்)',
+          '12. Physical & Human Geography of Tamil Nadu (தமிழ்நாடு புவியியல்)'
+        ]
+      },
+      folder_tnpsc_unit8: {
+        label: '🏛️ TNPSC Unit 8 (TN History & Heritage) 100-Question Generator',
+        context: 'TNPSC Unit 8 History, Culture, Heritage and Socio-Political Movements in Tamil Nadu. Refer Samacheer Kalvi & TNPSC PYQs.',
+        prefix: 'Unit 8',
+        topics: [
+          '1. History of Tamil Society & Sangam Literature (சங்க காலம் & தமிழ் சமூகம்)',
+          '2. Archaeological Discoveries in Tamil Nadu (கீழடி, ஆதிச்சநல்லூர், சிவகளை)',
+          '3. Thirukkural: Significance as a Secular Literature & Everyday Life (திருக்குறள்)',
+          '4. Thirukkural: Political, Social & Philosophical Relevance (திருக்குறள் - அரசியல் & தத்துவம்)',
+          '5. Role of Tamil Nadu in Freedom Struggle: Early Agitations (பூலித்தேவன், கட்டபொம்மன், மருது பாண்டியர்)',
+          '6. Vellore Revolt 1806 & Role of Women in Freedom Struggle (வேலூர் புரட்சி & பெண்கள் பங்கு)',
+          '7. 19th & 20th Century Socio-Political Movements in Tamil Nadu (வைகுண்ட சுவாமிகள், வள்ளலார், அயோத்திதாசர்)',
+          '8. Justice Party & Non-Brahmin Movement (நீதிக்கட்சி)',
+          '9. Self-Respect Movement & Periyar E.V.R. (சுயமரியாதை இயக்கம் & பெரியார்)',
+          '10. Growth of Rationalism & Dravidian Movement (பகுத்தறிவு இயக்கம் & திராவிட இயக்கம்)',
+          '11. Contribution of Thanthai Periyar & Perarignar Anna (பெரியார் & அண்ணா)',
+          '12. Pure Tamil Movement & Tamil Renaissance (தனித்தமிழ் இயக்கம் & தமிழ் மறுமலர்ச்சி)'
+        ]
+      },
+      folder_tnpsc_inm: {
+        label: '🇮🇳 TNPSC INM & Indian History 100-Question Generator',
+        context: 'TNPSC Indian History & Indian National Movement (INM). Refer Samacheer Kalvi Class 6-12 History, Spectrum & TNPSC PYQs.',
+        prefix: 'INM & History',
+        topics: [
+          '1. Indus Valley Civilization & Vedic Age (சிந்து வெளி நாகரிகம்)',
+          '2. Buddhism, Jainism, Guptas & Vardhanas (குப்தர்கள் & புத்த/சமண சமயம்)',
+          '3. Delhi Sultanate & Mughal Empire (டெல்லி சுல்தானியம் & முகலாயப் பேரரசு)',
+          '4. Marathas, Vijayanagar & Bahmani Kingdoms (மராத்தியர் & விஜயநகர பேரரசு)',
+          '5. South Indian History: Pallavas, Cholas & Pandyas (தென்னிந்திய வரலாறு)',
+          '6. Advent of Europeans & Revolt of 1857 (ஐரோப்பியர் வருகை & 1857 புரட்சி)',
+          '7. Indian National Congress & Emergence of National Leaders (இந்திய தேசிய காங்கிரஸ்)',
+          '8. Swadeshi Movement, Extremism & Revolutionary Movements (சுதேசி இயக்கம்)',
+          '9. Gandhian Era: Non-Cooperation & Civil Disobedience (காந்திய சகாப்தம்)',
+          '10. Quit India Movement, INA & Subhas Chandra Bose (வெள்ளையனே வெளியேறு இயக்கம்)',
+          '11. Communalism, Partition & Independence of India (பிரிவினை & விடுதலை)',
+          '12. Socio-Religious Reform Movements in 19th Century India (சமூக சமய சீர்திருத்தங்கள்)'
+        ]
+      },
+      folder_tnpsc_science: {
+        label: '🔬 TNPSC General Science Topic-wise 100-Question Generator',
+        context: 'TNPSC General Science (Physics, Chemistry, Biology). Refer Samacheer Kalvi Class 6-10 Science & TNPSC PYQs.',
+        prefix: 'General Science',
+        topics: [
+          '1. Mechanics, Laws of Motion, Force & Energy (இயக்க விதிகள் & ஆற்றல்)',
+          '2. Light, Sound, Electricity & Magnetism (ஒளி, ஒலி, மின்னியல் & காந்தவியல்)',
+          '3. Heat, Nuclear Physics & Modern Scientific Instruments (வெப்பம் & அணுக்கரு இயற்பியல்)',
+          '4. Elements, Compounds, Acids, Bases & Salts (அமிலம், காரம் & உப்புகள்)',
+          '5. Periodic Classification, Metals, Non-Metals & Metallurgy (தனிம வரிசை அட்டவணை)',
+          '6. Fertilizers, Pesticides, Oxidation-Reduction & Carbon Compounds (உரங்கள் & கார்பன் சேர்மங்கள்)',
+          '7. Cell Biology, Plant & Animal Classification (செல் உயிரியல் & வகைப்பாட்டியல்)',
+          '8. Human Blood Circulation, Digestive & Nervous Systems (மனித உடலியல்)',
+          '9. Genetics, Heredity & Evolution (மரபியல் & பரிணாமம்)',
+          '10. Nutrition, Vitamins, Deficiency & Communicable Diseases (ஊட்டச்சத்து & நோய்கள்)',
+          '11. Ecology, Biodiversity & Environmental Conservation (சூழலியல் & பல்லுயிர்)',
+          '12. Space Science, ISRO Missions & Recent Inventions (விண்வெளி அறிவியல் & ISRO)'
+        ]
+      }
+    };
+
+    const DEFAULT_TESTS = [
+      {
+        id: 'seed_polity_making',
+        title: 'Indian Polity - Topic 1: Making of the Indian Constitution (100 Qs Blueprint)',
+        topic: 'Making of the Indian Constitution (இந்திய அரசியலமைப்பு உருவாக்கம்)',
+        examTarget: 'Group 1 / 2 / 4',
+        languageMode: 'bilingual',
+        durationMinutes: 90,
+        status: 'folder',
+        folderId: 'folder_indian_polity',
+        questions: [
+          {
+            id: 'pol_q1',
+            questionTa: 'இந்திய அரசியலமைப்பு நிர்ணய சபையின் முதல் கூட்டம் நடைபெற்ற தேதி எது?',
+            questionEn: 'On which date was the first meeting of the Constituent Assembly of India held?',
+            optionsTa: ['நவம்பர் 26, 1946', 'டிசம்பர் 9, 1946', 'டிசம்பர் 11, 1946', 'ஜனவரி 24, 1947'],
+            optionsEn: ['November 26, 1946', 'December 9, 1946', 'December 11, 1946', 'January 24, 1947'],
+            correctIndex: 1,
+            explanationTa: 'இந்திய அரசியலமைப்பு நிர்ணய சபையின் முதல் கூட்டம் 1946 டிசம்பர் 9 அன்று நடைபெற்றது. டாக்டர் சச்சிதானந்த சின்ஹா தற்காலிகத் தலைவராகத் தேர்ந்தெடுக்கப்பட்டார்.',
+            explanationEn: 'The Constituent Assembly held its first meeting on December 9, 1946, with Dr. Sachchidananda Sinha as the temporary President.'
+          },
+          {
+            id: 'pol_q2',
+            questionTa: 'இந்திய அரசியலமைப்பு வரைவுக் குழுவின் (Drafting Committee) தலைவர் யார்?',
+            questionEn: 'Who was the Chairman of the Drafting Committee of the Indian Constitution?',
+            optionsTa: ['டாக்டர் இராஜேந்திர பிரசாத்', 'ஜவஹர்லால் நேரு', 'டாக்டர் பி.ஆர். அம்பேத்கர்', 'சர்தார் வல்லபாய் படேல்'],
+            optionsEn: ['Dr. Rajendra Prasad', 'Jawaharlal Nehru', 'Dr. B.R. Ambedkar', 'Sardar Vallabhbhai Patel'],
+            correctIndex: 2,
+            explanationTa: '1947 ஆகஸ்ட் 29 அன்று அமைக்கப்பட்ட 7 உறுப்பினர்கள் கொண்ட வரைவுக் குழுவின் தலைவராக டாக்டர் பி.ஆர். அம்பேத்கர் நியமிக்கப்பட்டார்.',
+            explanationEn: 'Dr. B.R. Ambedkar was appointed Chairman of the 7-member Drafting Committee set up on August 29, 1947.'
+          },
+          {
+            id: 'pol_q3',
+            questionTa: 'இந்திய அரசியலமைப்பில் "குறிக்கோள் தீர்மானத்தை" (Objectives Resolution) முன்மொழிந்தவர் யார்?',
+            questionEn: 'Who moved the historic "Objectives Resolution" in the Constituent Assembly?',
+            optionsTa: ['மகாத்மா காந்தி', 'ஜவஹர்லால் நேரு', 'டாக்டர் பி.ஆர். அம்பேத்கர்', 'பி.என். ராவ்'],
+            optionsEn: ['Mahatma Gandhi', 'Jawaharlal Nehru', 'Dr. B.R. Ambedkar', 'B.N. Rau'],
+            correctIndex: 1,
+            explanationTa: '1946 டிசம்பர் 13 அன்று ஜவஹர்லால் நேரு குறிக்கோள் தீர்மானத்தை முன்மொழிந்தார். இதுவே பின்னர் இந்திய அரசியலமைப்பின் முகவுரையாக மாறியது.',
+            explanationEn: 'Jawaharlal Nehru moved the Objectives Resolution on December 13, 1946, which later became the basis of the Preamble.'
+          }
+        ],
+        createdBy: 'TNPSC Academic Board',
+        createdAt: 1700000003500
+      },
+      {
+        id: 'seed_10th_social_l5',
+        title: 'SCERT 10th Social - Lesson 5: Social & Religious Reform Movements',
+        topic: '10th Social Science - Lesson 5',
+        examTarget: 'Group 4 / VAO',
+        languageMode: 'bilingual',
+        durationMinutes: 15,
+        status: 'folder',
+        folderId: 'folder_10th_social',
+        questions: SAMPLE_QUESTIONS_10TH_L5,
+        createdBy: 'TNPSC Academic Board',
+        createdAt: 1700000004000
+      }
+    ];
+
+    let cloudLiveConnected = false;
+    let examTimerInterval = null;
+
+    const store = {
+      folders: [...DEFAULT_FOLDERS],
+      tests: [...DEFAULT_TESTS],
+      users: [],
+      attempts: [],
+      settings: {
+        announcement: 'Welcome to MASTER TNPSC! Practice Admin-Curated SCERT Samacheer Kalvi & Group 4 Bilingual Mock Tests.'
+      },
+      geminiApiKey: savedLocalGeminiKey,
+      geminiModel: savedLocalGeminiModel,
+      geminiVerifiedStatus: savedLocalGeminiKey ? '✓ Saved Gemini API Key loaded from browser.' : '',
+      detectedModels: [
+        'gemini-3.5-flash',
+        'gemini-3.5-pro',
+        'gemini-3-flash-preview',
+        'gemini-2.5-pro',
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash'
+      ]
+    };
+
+    const ui = {
+      currentUser: savedLocalSession,
+      authMode: 'login',
+      authError: '',
+      activeTab: 'dashboard',
+      selectedFolderId: 'folder_indian_polity',
+      activeExamId: null,
+      instantTest: null,
+      examIndex: 0,
+      examAnswers: {},
+      examMarked: {},
+      examSecondsLeft: 0,
+      examLang: 'bilingual',
+      examFontSize: 'base',
+      examStartTime: 0,
+      pausedExams: {},
+      reviewAttempt: null,
+      reviewFilter: 'all',
+      editingTestId: null,
+      aiSourceTab: 'scert',
+      aiClass: 'Class 10',
+      aiSubject: 'Social Science',
+      aiLesson: SCERT_DATA['Class 10']['Social Science'][1],
+      aiCustomTopic: '',
+      aiPdfName: '',
+      aiPdfText: '',
+      aiLang: 'bilingual',
+      aiCount: 10,
+      aiDifficulty: 'moderate',
+      aiExamTarget: 'Group 4 / VAO',
+      aiTitle: '',
+      aiDuration: 15,
+      aiGenerating: false,
+      aiProgress: { current: 0, total: 0 },
+      aiGeneratedQs: [],
+      toast: null
+    };
+
+    // =========================================================================
+    // 2. UTILITY & HISTORY NAVIGATION HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      ui.toast = { message, type };
+      render();
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        ui.toast = null;
+        render();
+      }, 3800);
+    }
+
+    function persistStore() {
+      // Cloud-only mode: data is synced directly via Firebase Firestore
+    }
+
+    function persistSession() {
+      try {
+        if (ui.currentUser) {
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(ui.currentUser));
+        } else {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+        }
+      } catch (_) {}
+    }
+
+    function navigateRoute(updates = {}, pushHistory = true) {
+      Object.assign(ui, updates);
+      if (pushHistory && typeof window.history?.pushState === 'function') {
+        try {
+          window.history.pushState({ tab: ui.activeTab }, '', '');
+        } catch (_) {}
+      }
+      render();
+    }
+
+    function ensureBaseHistoryGuard() {
+      try {
+        window.history.replaceState({ tab: ui.activeTab || 'dashboard' }, '', '');
+      } catch (_) {}
+      window.addEventListener('popstate', () => {
+        if (ui.activeExamId || ui.instantTest) {
+          pauseCurrentExam();
+          return;
+        }
+        if (ui.reviewAttempt) {
+          ui.reviewAttempt = null;
+          render();
+          return;
+        }
+        if (ui.activeTab !== 'dashboard') {
+          ui.activeTab = 'dashboard';
+          render();
+        }
+      });
+    }
+
+    function parseMatchColumns(text) {
+      if (!text) return null;
+      const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+      if (lines.length < 3) return null;
+      const isMatchHeader = /பொருத்துக|match\s+the\s+following|list\s*[-–]?\s*i/i.test(lines[0]);
+      const pairRegex = /^([1-4]|[ivx]+|[A-D])[.)\]]\s*(.+?)\s*(?:[-–—]+|:|\s{2,})\s*(\(?[a-d1-4]\)?[.)\]]?\s*.+)$/i;
+      const rows = [];
+      const headerLine = isMatchHeader ? lines[0] : null;
+      const startIdx = isMatchHeader ? 1 : 0;
+      for (let i = startIdx; i < lines.length; i++) {
+        const m = lines[i].match(pairRegex);
+        if (m) rows.push({ leftNum: m[1], leftText: m[2].trim(), rightText: m[3].trim() });
+      }
+      if (rows.length >= 3) {
+        return {
+          header: headerLine || (/[அ-ஹ]/.test(text) ? 'பொருத்துக:' : 'Match the following:'),
+          rows
+        };
+      }
+      return null;
+    }
+
+    function formatQuestionHTML(text, isTamil = false, compact = false) {
+      if (!text) return '';
+      const matchData = parseMatchColumns(text);
+      if (matchData) {
+        const hdrCls = isTamil ? 'text-emerald-950 text-xs sm:text-sm font-tamil' : 'text-slate-800 text-xs';
+        return `
+          <div class="mb-3">
+            <p class="font-extrabold mb-2 ${hdrCls}">${escapeHtml(matchData.header)}</p>
+            <div class="overflow-hidden rounded-2xl border-2 border-emerald-400 bg-white shadow-md">
+              <div class="grid grid-cols-2 bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-900 text-yellow-200 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-3.5 py-2.5">
+                <div class="flex items-center gap-1.5"><span>📌</span> ${isTamil ? 'பட்டியல் I (இடது)' : 'List I (Left Column)'}</div>
+                <div class="border-l border-yellow-300/40 pl-3 flex items-center gap-1.5"><span>🎯</span> ${isTamil ? 'பட்டியல் II (வலது)' : 'List II (Right Column)'}</div>
+              </div>
+              <div class="divide-y divide-emerald-100">
+                ${matchData.rows
+                  .map(
+                    (row, rIdx) => `<div class="grid grid-cols-2 text-xs sm:text-sm ${rIdx % 2 === 0 ? 'bg-emerald-50/40' : 'bg-yellow-50/40'}">
+                      <div class="p-2.5 sm:p-3 font-bold text-emerald-950 font-tamil flex items-start gap-2">
+                        <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-emerald-700 to-teal-700 text-yellow-200 font-black text-[11px] shrink-0 shadow-sm">${escapeHtml(row.leftNum)}</span>
+                        <span>${escapeHtml(row.leftText)}</span>
+                      </div>
+                      <div class="p-2.5 sm:p-3 font-bold text-teal-950 font-tamil border-l-2 border-emerald-200 bg-white/60">${escapeHtml(row.rightText)}</div>
+                    </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      const cls = compact
+        ? isTamil ? 'text-xs sm:text-sm font-bold text-slate-900 mb-1 font-tamil' : 'text-xs text-slate-600 mb-2'
+        : isTamil ? 'text-base sm:text-lg font-bold text-slate-900 mb-2 font-tamil' : 'text-sm sm:text-base text-slate-700 mb-4';
+      return `<p class="whitespace-pre-line leading-relaxed ${cls}">${escapeHtml(text)}</p>`;
+    }
+
+    function exportQuestionsToFormattedTxt(questions, title = 'MASTER_TNPSC_TEST') {
+      if (!Array.isArray(questions) || questions.length === 0) {
+        showToast('No questions available to download yet.', 'error');
+        return;
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      const blocks = questions.map((q, i) => {
+        const lines = [];
+        const qTa = (q.questionTa || '').trim();
+        const qEn = (q.questionEn || '').trim();
+        lines.push(`Q${i + 1}. ${qTa || qEn}`);
+        if (qTa && qEn && qTa !== qEn) lines.push(`[en:] ${qEn}`);
+        [0, 1, 2, 3].forEach((idx) => {
+          const isRight = q.correctIndex === idx;
+          const optTa = (q.optionsTa?.[idx] || '').trim();
+          const optEn = (q.optionsEn?.[idx] || '').trim();
+          lines.push(`${letters[idx]}) ${optTa || optEn}${isRight ? ' ✅' : ''}`);
+          if (optTa && optEn && optTa !== optEn) lines.push(`[en:] ${optEn}`);
+        });
+        const exTa = (q.explanationTa || '').trim();
+        const exEn = (q.explanationEn || '').trim();
+        lines.push(`Ex: ${exTa || exEn || 'சரியான விடை மேலே குறிக்கப்பட்டுள்ளது.'}`);
+        if (exTa && exEn && exTa !== exEn) lines.push(`[en:] ${exEn}`);
+        return lines.join('\n');
+      });
+      const blob = new Blob([blocks.join('\n\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${String(title).replace(/[^a-z0-9_-]/gi, '_')}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${questions.length} questions as .TXT!`);
+    }
+
+    function shuffleQuestionOptions(q, forcedSlot = null) {
+      const optsTa = Array.isArray(q.optionsTa) && q.optionsTa.length === 4 ? [...q.optionsTa] : ['A', 'B', 'C', 'D'];
+      const optsEn = Array.isArray(q.optionsEn) && q.optionsEn.length === 4 ? [...q.optionsEn] : [...optsTa];
+      const origCorrect = typeof q.correctIndex === 'number' ? q.correctIndex : 0;
+      const paired = [0, 1, 2, 3].map((idx) => ({ ta: optsTa[idx], en: optsEn[idx], isCorrect: idx === origCorrect }));
+      for (let i = paired.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [paired[i], paired[j]] = [paired[j], paired[i]];
+      }
+      if (forcedSlot !== null && forcedSlot >= 0 && forcedSlot <= 3) {
+        const cur = paired.findIndex((p) => p.isCorrect);
+        if (cur !== -1 && cur !== forcedSlot) {
+          [paired[cur], paired[forcedSlot]] = [paired[forcedSlot], paired[cur]];
+        }
+      }
+      return {
+        ...q,
+        optionsTa: paired.map((p) => p.ta),
+        optionsEn: paired.map((p) => p.en),
+        correctIndex: Math.max(0, paired.findIndex((p) => p.isCorrect))
+      };
+    }
+
+    // =========================================================================
+    // 3. FIREBASE REAL-TIME CLOUD SYNC BRIDGE
+    // =========================================================================
+    window.__onFirebaseCloudUpdate = (data) => {
+      if (!data) return;
+      if (Array.isArray(data.folders)) {
+        const mergedFolders = [...data.folders];
+        const protectedIds = [
+          'folder_indian_polity',
+          'folder_tnpsc_economy',
+          'folder_tnpsc_geography',
+          'folder_tnpsc_unit8',
+          'folder_tnpsc_inm',
+          'folder_tnpsc_science'
+        ];
+        protectedIds.forEach((pid) => {
+          if (!mergedFolders.some((f) => f.id === pid)) {
+            const def = DEFAULT_FOLDERS.find((d) => d.id === pid);
+            if (def) mergedFolders.unshift(def);
+          }
+        });
+        store.folders = mergedFolders;
+      }
+      if (Array.isArray(data.tests)) {
+        const hasPolitySeed = data.tests.some((t) => t.id === 'seed_polity_making');
+        store.tests = hasPolitySeed
+          ? data.tests
+          : [DEFAULT_TESTS[0], ...data.tests];
+      }
+      if (Array.isArray(data.users)) store.users = data.users;
+      if (Array.isArray(data.attempts)) store.attempts = data.attempts;
+      if (data.settings) {
+        store.settings = { ...store.settings, ...data.settings };
+        // Auto-load saved Admin Gemini API Key ONLY for Admin login across any browser
+        if (ui.currentUser?.role === 'admin' && data.settings.adminGeminiApiKey && !store.geminiApiKey) {
+          store.geminiApiKey = data.settings.adminGeminiApiKey;
+          if (data.settings.adminGeminiModel) store.geminiModel = data.settings.adminGeminiModel;
+          store.geminiVerifiedStatus = '✓ Admin Gemini API Key auto-loaded from Cloud.';
+        }
+      }
+      cloudLiveConnected = true;
+      if (!ui.activeExamId && !ui.instantTest && !ui.editingTestId) render();
+    };
+
+    window.__onFirebaseError = (msg) => {
+      cloudLiveConnected = false;
+      console.warn('Firebase notice:', msg);
+    };
+
+    async function pushToJsonBinCloud() {
+      if (typeof window.__firebasePushState !== 'function') return false;
+      try {
+        await window.__firebasePushState({
+          folders: store.folders,
+          tests: store.tests,
+          users: store.users,
+          attempts: store.attempts,
+          settings: store.settings,
+          updatedAt: Date.now()
+        });
+        cloudLiveConnected = true;
+        return true;
+      } catch (err) {
+        console.warn('Cloud push notice:', err?.message || err);
+        return false;
+      }
+    }
+
+    async function pullFromJsonBinCloud(showFeedback = false) {
+      if (typeof window.__firebasePullState !== 'function') return false;
+      try {
+        const data = await window.__firebasePullState();
+        if (data) {
+          window.__onFirebaseCloudUpdate(data);
+          if (showFeedback) showToast('Synced with Firebase Cloud!');
+          return true;
+        }
+        return false;
+      } catch (err) {
+        if (showFeedback) showToast('Could not reach cloud. Check Firestore rules.', 'error');
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 4. EXAM ENGINE (START, PAUSE, RESUME, FINISH)
+    // =========================================================================
+    function startExam(testObj, isInstant = false) {
+      if (!testObj) return;
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      ui.activeExamId = isInstant ? null : testObj.id;
+      ui.instantTest = isInstant ? testObj : null;
+      ui.examIndex = 0;
+      ui.examAnswers = {};
+      ui.examMarked = {};
+      ui.examLang = testObj.languageMode || 'bilingual';
+      ui.examSecondsLeft = (Number(testObj.durationMinutes) || 15) * 60;
+      ui.examStartTime = Date.now();
+      startExamTimer();
+      render();
+    }
+
+    function startExamTimer() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examTimerInterval = setInterval(() => {
+        ui.examSecondsLeft -= 1;
+        if (ui.examSecondsLeft <= 0) {
+          clearInterval(examTimerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function pauseCurrentExam() {
+      const testObj = ui.instantTest || store.tests.find((t) => t.id === ui.activeExamId);
+      if (!testObj) return;
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      ui.pausedExams[testObj.id] = {
+        testId: testObj.id,
+        title: testObj.title,
+        examIndex: ui.examIndex,
+        examAnswers: { ...ui.examAnswers },
+        examMarked: { ...ui.examMarked },
+        examSecondsLeft: ui.examSecondsLeft,
+        isInstant: Boolean(ui.instantTest),
+        testSnapshot: ui.instantTest || null
+      };
+      ui.activeExamId = null;
+      ui.instantTest = null;
+      showToast('Exam paused! Resume anytime from Overview.');
+    }
+
+    function resumePausedExam(testId) {
+      const paused = ui.pausedExams[testId];
+      if (!paused) return;
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      ui.activeExamId = paused.isInstant ? null : paused.testId;
+      ui.instantTest = paused.isInstant ? paused.testSnapshot : null;
+      ui.examIndex = paused.examIndex || 0;
+      ui.examAnswers = { ...(paused.examAnswers || {}) };
+      ui.examMarked = { ...(paused.examMarked || {}) };
+      ui.examSecondsLeft = paused.examSecondsLeft || 600;
+      delete ui.pausedExams[testId];
+      startExamTimer();
+      render();
+    }
+
+    async function finishExam() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      const testObj = ui.instantTest || store.tests.find((t) => t.id === ui.activeExamId);
+      if (!testObj) return;
+      const questions = testObj.questions || [];
+      let score = 0;
+      questions.forEach((q, i) => {
+        if (ui.examAnswers[i] === q.correctIndex) score++;
+      });
+      const attempt = {
+        id: `att_${Date.now()}`,
+        testId: testObj.id,
+        testTitle: testObj.title,
+        userEmail: ui.currentUser?.email || 'student',
+        userName: ui.currentUser?.fullName || 'Aspirant',
+        answers: { ...ui.examAnswers },
+        score,
+        totalQuestions: questions.length,
+        accuracy: questions.length > 0 ? Math.round((score / questions.length) * 100) : 0,
+        timeTakenSeconds: Math.max(1, Math.round((Date.now() - (ui.examStartTime || Date.now())) / 1000)),
+        submittedAt: Date.now()
+      };
+      store.attempts.unshift(attempt);
+      ui.activeExamId = null;
+      ui.instantTest = null;
+      ui.reviewAttempt = attempt;
+      ui.reviewFilter = 'all';
+      render();
+      await pushToJsonBinCloud();
+      showToast('Exam submitted!');
+    }
+
+    // =========================================================================
+    // 5. GEMINI AI HELPERS (VERIFY, TEST ALL & FAST BATCH GENERATION)
+    // =========================================================================
+    async function verifyAndDetectGeminiModels(apiKey) {
+      const cleanKey = (apiKey || '').trim();
+      if (!cleanKey) {
+        showToast('Please paste a valid Google AI Studio API Key.', 'error');
+        return;
+      }
+      store.geminiApiKey = cleanKey;
+      try { localStorage.setItem(GEMINI_KEY_STORAGE, cleanKey); } catch (_) {}
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${cleanKey}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const models = (data.models || [])
+          .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+          .map((m) => m.name.replace('models/', ''))
+          .filter((name) => /gemini/i.test(name));
+        // Prioritize latest/high-level Gemini models (3.x > 2.5 > 2.0, Pro/Flash first)
+        models.sort((a, b) => {
+          const score = (n) => {
+            let s = 0;
+            if (/gemini-4/i.test(n)) s += 400;
+            else if (/gemini-3\.5/i.test(n)) s += 350;
+            else if (/gemini-3/i.test(n)) s += 300;
+            else if (/gemini-2\.5/i.test(n)) s += 250;
+            else if (/gemini-2\.0/i.test(n)) s += 200;
+            if (/pro/i.test(n)) s += 30;
+            if (/flash/i.test(n)) s += 20;
+            if (/lite/i.test(n)) s -= 10;
+            if (/preview|exp/i.test(n)) s -= 5;
+            return s;
+          };
+          return score(b) - score(a);
+        });
+        if (models.length > 0) {
+          store.detectedModels = models;
+          if (!models.includes(store.geminiModel)) store.geminiModel = models[0];
+          try { localStorage.setItem(GEMINI_MODEL_STORAGE, store.geminiModel); } catch (_) {}
+        }
+        store.geminiVerifiedStatus = `✓ Verified & Saved in Browser! ${store.detectedModels.length} Gemini models detected (top: ${store.detectedModels[0]}).`;
+        showToast('Gemini API Key verified & latest models loaded!');
+        if (ui.currentUser?.role === 'admin') {
+          store.settings.adminGeminiApiKey = cleanKey;
+          store.settings.adminGeminiModel = store.geminiModel;
+          await pushToJsonBinCloud();
+          store.geminiVerifiedStatus = `✓ Verified & Synced to Cloud for Admin Login on any browser! (${store.detectedModels.length} models)`;
+        }
+      } catch (err) {
+        store.geminiVerifiedStatus = `✗ Verification failed: ${err.message}`;
+        showToast(`API Key error: ${err.message}`, 'error');
+      }
+      render();
+    }
+
+    async function testRunSelectedGeminiModel() {
+      if (!store.geminiApiKey) return showToast('Enter Gemini API Key first.', 'error');
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${store.geminiModel}:generateContent?key=${store.geminiApiKey}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with OK' }] }] })
+          }
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        store.geminiVerifiedStatus = `✓ Model "${store.geminiModel}" is working live!`;
+        showToast(`Model ${store.geminiModel} passed!`);
+      } catch (err) {
+        store.geminiVerifiedStatus = `✗ Model "${store.geminiModel}" failed: ${err.message}`;
+        showToast(err.message, 'error');
+      }
+      render();
+    }
+
+    async function testAllGeminiModels() {
+      if (!store.geminiApiKey) return showToast('Enter Gemini API Key first.', 'error');
+      const working = [];
+      for (const m of store.detectedModels || []) {
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${store.geminiApiKey}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: 'OK' }] }] })
+            }
+          );
+          if (res.ok) working.push(m);
+        } catch (_) {}
+      }
+      if (working.length > 0) {
+        store.detectedModels = working;
+        if (!working.includes(store.geminiModel)) {
+          store.geminiModel = working[0];
+          try { localStorage.setItem(GEMINI_MODEL_STORAGE, store.geminiModel); } catch (_) {}
+        }
+        store.geminiVerifiedStatus = `✓ ${working.length} working models found: ${working.join(', ')}`;
+        showToast(`${working.length} working Gemini models verified!`);
+      } else {
+        store.geminiVerifiedStatus = '✗ No models responded. Check your API key or quota.';
+        showToast('No models responded.', 'error');
+      }
+      render();
+    }
+
+    async function callGeminiMCQBatch({ sourceText, languageMode, count, examLevel, difficulty = 'moderate', existingStems = [] }) {
+      const cleanKey = (store.geminiApiKey || '').trim();
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${store.geminiModel}:generateContent?key=${cleanKey}`;
+      const avoid = existingStems && existingStems.length > 0
+        ? `\nDO NOT repeat or rephrase any of these previously generated questions:\n- ${existingStems.slice(-60).join('\n- ')}`
+        : '';
+      const difficultyRules = {
+        easy: 'Difficulty: EASY. Focus on direct, foundational factual questions from Samacheer Kalvi.',
+        moderate: 'Difficulty: MODERATE. Mix direct facts with conceptual and chronological questions.',
+        hard: 'Difficulty: HARD. Include Statement & Reason (கூற்று மற்றும் காரணம்) and Multi-Statement questions.',
+        ultra_hard: 'Difficulty: ULTRA HARD. Heavily include Wrong Pairs, Match the Following, Assertion-Reason, and Multi-Statement Count questions.'
+      }[difficulty] || 'Difficulty: MODERATE.';
+      const prompt = `ROLE: Expert quiz extractor/generator for competitive exams (TNPSC).
+CONFIG:
+- Exam: ${examLevel}
+- PYQ Mode: Mixed (tag verifiable PYQs as [TNPSC Year] at the END of the Q line; never tag options)
+- Questions: ${count}
+- Options: 4
+- Difficulty: ${difficulty}
+- Language: ${languageMode}
+- Type: Mixed (Direct, Statement, Assertion-Reason, Match the Following, Wrong Pairs, Chronological, Multi-Statement-Count, Codes-Based)
+${difficultyRules}
+RULES:
+- Never reference the source; every question must stand alone.
+- Uniform option length & tone, zero giveaways, >=2 close distractors, balanced correct answers across A/B/C/D.
+- Match the Following MUST be formatted strictly as:
+பொருத்துக:
+1. Left Item 1 - (a) Right Item 1
+2. Left Item 2 - (b) Right Item 2
+3. Left Item 3 - (c) Right Item 3
+4. Left Item 4 - (d) Right Item 4
+(In English use: Match the following:\n1. Left Item 1 - (a) Right Item 1\n...)
+Source Topic/Material:
+${sourceText}${avoid}
+Return ONLY a valid JSON array where each item has: questionTa, questionEn, optionsTa (4 strings), optionsEn (4 strings), correctIndex (0-3), explanationTa, explanationEn.`;
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }]
+        })
+      });
+      if (!res.ok) {
+        let errDetail = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error?.message) errDetail += `: ${errJson.error.message}`;
+        } catch (_) {}
+        throw new Error(errDetail);
+      }
+      const data = await res.json();
+      let rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+      rawText = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+      const startIdx = rawText.indexOf('[');
+      const endIdx = rawText.lastIndexOf(']');
+      if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+        rawText = rawText.slice(startIdx, endIdx + 1);
+      }
+      let parsed;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch (parseErr) {
+        throw new Error('Model returned invalid JSON. Try switching to gemini-2.5-flash or reducing batch count.');
+      }
+      return (Array.isArray(parsed) ? parsed : []).map((q, i) => shuffleQuestionOptions({
+        id: `ai_${Date.now()}_${i}`,
+        questionTa: q.questionTa || q.questionEn || '',
+        questionEn: q.questionEn || q.questionTa || '',
+        optionsTa: Array.isArray(q.optionsTa) && q.optionsTa.length === 4 ? q.optionsTa : ['A', 'B', 'C', 'D'],
+        optionsEn: Array.isArray(q.optionsEn) && q.optionsEn.length === 4 ? q.optionsEn : ['A', 'B', 'C', 'D'],
+        correctIndex: typeof q.correctIndex === 'number' ? q.correctIndex : 0,
+        explanationTa: q.explanationTa || '',
+        explanationEn: q.explanationEn || ''
+      }, i % 4));
+    }
+
+    // Direct Copy-Paste Extractor for Uploaded .TXT / .PDF Question Papers (100 / 150 / 200+ Qs)
+    function parseUploadedQuestionPaper(rawText) {
+      if (!rawText || !rawText.trim()) return [];
+      const normalized = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+      const blocks = normalized
+        .split(/\n(?=(?:Q\s*\d+[.)]|\d+[.)]\s))/i)
+        .map((b) => b.trim())
+        .filter(Boolean);
+
+      const extracted = [];
+      for (const block of blocks) {
+        const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 3) continue;
+
+        let qLines = [];
+        let qEnLines = [];
+        const optsTa = ['', '', '', ''];
+        const optsEn = ['', '', '', ''];
+        let exTa = [];
+        let exEn = [];
+        let correctIndex = 0;
+        let lastOptIdx = -1;
+        let mode = 'q';
+
+        for (const line of lines) {
+          if (/^(?:Ex|Explanation|Ans|Answer|விளக்கம்)\s*[:\-]/i.test(line)) {
+            mode = 'ex';
+            const cleaned = line.replace(/^(?:Ex|Explanation|Ans|Answer|விளக்கம்)\s*[:\-]\s*/i, '').trim();
+            if (cleaned) exTa.push(cleaned);
+            continue;
+          }
+          const optMatch = line.match(/^\(?([A-Da-d])\)?[.)\]]\s*(.+)$/);
+          if (optMatch) {
+            const idx = optMatch[1].toUpperCase().charCodeAt(0) - 65;
+            if (idx >= 0 && idx <= 3) {
+              mode = 'opt';
+              lastOptIdx = idx;
+              let optText = optMatch[2].trim();
+              if (optText.includes('✅') || /\[correct\]|\(correct\)/i.test(optText)) {
+                correctIndex = idx;
+                optText = optText.replace(/✅|\[correct\]|\(correct\)/gi, '').trim();
+              }
+              optsTa[idx] = optText;
+              continue;
+            }
+          }
+          if (/^\[en:\]/i.test(line)) {
+            const enText = line.replace(/^\[en:\]\s*/i, '').trim();
+            if (mode === 'q') qEnLines.push(enText);
+            else if (mode === 'opt' && lastOptIdx >= 0) optsEn[lastOptIdx] = enText;
+            else if (mode === 'ex') exEn.push(enText);
+            continue;
+          }
+          if (mode === 'q') {
+            qLines.push(line.replace(/^(?:Q\s*\d+[.)]|\d+[.)])\s*/i, '').trim());
+          } else if (mode === 'ex') {
+            exTa.push(line);
+          }
+        }
+
+        const filledOpts = optsTa.filter(Boolean).length;
+        if (qLines.length > 0 && filledOpts >= 4) {
+          const qTaStr = qLines.join('\n').trim();
+          const qEnStr = qEnLines.join('\n').trim() || qTaStr;
+          extracted.push({
+            id: `imp_${Date.now()}_${extracted.length}`,
+            questionTa: qTaStr,
+            questionEn: qEnStr,
+            optionsTa: optsTa.map((o) => o || ''),
+            optionsEn: optsEn.map((o, i) => o || optsTa[i] || ''),
+            correctIndex,
+            explanationTa: exTa.join('\n').trim(),
+            explanationEn: exEn.join('\n').trim() || exTa.join('\n').trim()
+          });
+        }
+      }
+      return extracted;
+    }
+
+    // Translates extracted Tamil-only questions into English while keeping original Tamil untouched
+    async function translateTamilQuestionsToEnglish(questions) {
+      const cleanKey = (store.geminiApiKey || '').trim();
+      if (!cleanKey || !Array.isArray(questions) || questions.length === 0) return questions;
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${store.geminiModel}:generateContent?key=${cleanKey}`;
+      const batchSize = 15;
+      const updated = [...questions];
+
+      for (let i = 0; i < updated.length; i += batchSize) {
+        const slice = updated.slice(i, i + batchSize);
+        const needsTranslation = slice.some((q) => !q.questionEn || q.questionEn === q.questionTa);
+        if (!needsTranslation) continue;
+
+        const payloadItems = slice.map((q, idx) => ({
+          idx: i + idx,
+          questionTa: q.questionTa,
+          optionsTa: q.optionsTa,
+          explanationTa: q.explanationTa || ''
+        }));
+
+        const prompt = `Translate the following Tamil TNPSC quiz questions, options, and explanations into accurate formal competitive-exam English.
+Return ONLY a valid JSON array with objects containing: idx (number), questionEn (string), optionsEn (array of 4 strings), explanationEn (string).
+Keep Match the Following formatting intact. Do NOT change the meaning or order of options.
+Input:
+${JSON.stringify(payloadItems)}`;
+
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          let rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+          rawText = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+          const startIdx = rawText.indexOf('[');
+          const endIdx = rawText.lastIndexOf(']');
+          if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+            rawText = rawText.slice(startIdx, endIdx + 1);
+          }
+          const translated = JSON.parse(rawText);
+          if (Array.isArray(translated)) {
+            translated.forEach((t) => {
+              if (typeof t.idx === 'number' && updated[t.idx]) {
+                if (t.questionEn) updated[t.idx].questionEn = t.questionEn;
+                if (Array.isArray(t.optionsEn) && t.optionsEn.length === 4) {
+                  updated[t.idx].optionsEn = t.optionsEn;
+                }
+                if (t.explanationEn) updated[t.idx].explanationEn = t.explanationEn;
+              }
+            });
+          }
+        } catch (err) {
+          console.warn('Translation batch notice:', err?.message || err);
+        }
+        ui.aiProgress = { current: Math.min(updated.length, i + batchSize), total: updated.length };
+        render();
+      }
+      return updated;
+    }
+
+    // =========================================================================
+    // 7. EXECUTIVE UI RENDERER (PROFESSIONAL LIGHT GREEN & YELLOW THEME)
+    // =========================================================================
+    function renderMasterLogoSVG(sizeClass = 'w-16 h-16') {
+      return `
+        <svg viewBox="0 0 120 120" class="${sizeClass} drop-shadow-lg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MASTER TNPSC Logo">
+          <defs>
+            <linearGradient id="mtGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="50%" stop-color="#facc15" />
+              <stop offset="100%" stop-color="#eab308" />
+            </linearGradient>
+            <linearGradient id="mtGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#065f46" />
+              <stop offset="100%" stop-color="#047857" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="url(#mtGreen)" stroke="url(#mtGold)" stroke-width="5" />
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" />
+          <path d="M36 42 L44 26 L60 36 L76 26 L84 42 Z" fill="url(#mtGold)" />
+          <path d="M60 44 L80 51 L80 68 C80 82 69 91 60 95 C51 91 40 82 40 68 L40 51 Z" fill="#fef08a" opacity="0.16" stroke="url(#mtGold)" stroke-width="2.5" />
+          <text x="60" y="69" text-anchor="middle" fill="#fef08a" font-family="Inter, sans-serif" font-weight="900" font-size="22" letter-spacing="1">MT</text>
+          <text x="60" y="84" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-weight="800" font-size="9" letter-spacing="1.5">TNPSC</text>
+        </svg>
+      `;
+    }
+
+    function renderAuthScreenHTML() {
+      const isReg = ui.authMode === 'register';
+      return `
+        <div class="min-h-screen flex flex-col justify-between bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-900 p-4 sm:p-8 text-slate-900">
+          <header class="max-w-3xl w-full mx-auto text-center pt-4 pb-3">
+            <div class="inline-flex items-center justify-center mb-3">
+              ${renderMasterLogoSVG('w-20 h-20 sm:w-24 sm:h-24')}
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-yellow-200 drop-shadow">MASTER TNPSC</h1>
+            <p class="text-emerald-100 text-xs sm:text-sm font-semibold tracking-wider uppercase mt-1">
+              தமிழ்நாடு அரசுப் பணியாளர் தேர்வாணையம் • Official Syllabus & AI Mock Portal
+            </p>
+          </header>
+
+          <main class="max-w-xl w-full mx-auto my-auto space-y-5">
+            <div class="max-w-md w-full mx-auto bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-yellow-300 overflow-hidden">
+              <div class="h-2 bg-gradient-to-r from-emerald-600 via-yellow-400 to-green-600"></div>
+              <div class="p-6 sm:p-8">
+                <div class="grid grid-cols-2 gap-1.5 p-1 bg-emerald-50 rounded-2xl border border-emerald-200 mb-6">
+                  <button type="button" data-auth-mode="login" class="auth-mode-btn py-2.5 rounded-xl text-xs font-extrabold transition ${!isReg ? 'bg-emerald-700 text-yellow-200 shadow' : 'text-emerald-900 hover:bg-emerald-100'}">
+                    Sign In (Student / Admin)
+                  </button>
+                  <button type="button" data-auth-mode="register" class="auth-mode-btn py-2.5 rounded-xl text-xs font-extrabold transition ${isReg ? 'bg-emerald-700 text-yellow-200 shadow' : 'text-emerald-900 hover:bg-emerald-100'}">
+                    New Student Register
+                  </button>
+                </div>
+
+                <form id="authForm" class="space-y-4">
+                  ${isReg ? `
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                      <input type="text" id="regName" required placeholder="e.g., Karthik S" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none" />
+                    </div>
+                  ` : ''}
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Email ID</label>
+                    <input type="email" id="authEmail" required autocomplete="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input type="password" id="authPassword" required autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none" />
+                  </div>
+                  ${isReg ? `
+                    <div class="grid grid-cols-2 gap-2">
+                      <select id="regTarget" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                        <option value="Group 4 / VAO">Group 4 / VAO</option>
+                        <option value="Group 2 / 2A">Group 2 / 2A</option>
+                        <option value="Group 1">Group 1</option>
+                      </select>
+                      <select id="regLang" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                        <option value="bilingual">Bilingual</option>
+                        <option value="tamil">Tamil</option>
+                        <option value="english">English</option>
+                      </select>
+                    </div>
+                  ` : ''}
+                  ${ui.authError ? `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">${escapeHtml(ui.authError)}</div>` : ''}
+                  <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-yellow-200 font-extrabold text-sm shadow-md transition">
+                    ${isReg ? 'Create Student Account' : 'Sign In to Portal'}
+                  </button>
+                </form>
+              </div>
+            </div>
+          </main>
+          <footer class="text-center text-emerald-200/80 text-[11px] font-semibold pb-2">
+            © ${new Date().getFullYear()} MASTER TNPSC • Real-Time Cloud Exam Portal
+          </footer>
+        </div>
+      `;
+    }
+
+    function renderMainTabContent() {
+      const isAdmin = ui.currentUser?.role === 'admin';
+      const activeFolder = store.folders.find((f) => f.id === ui.selectedFolderId) || store.folders[0];
+      const folderTests = store.tests.filter((t) => t.folderId === activeFolder?.id && t.status !== 'live');
+      const liveTests = store.tests.filter((t) => t.status === 'live');
+      const pausedList = Object.values(ui.pausedExams || {});
+
+      if (ui.activeTab === 'dashboard') {
+        return `
+          <div class="space-y-6">
+            ${store.settings.announcement ? `<div class="p-3.5 rounded-2xl bg-yellow-100 border border-yellow-300 text-emerald-950 text-xs sm:text-sm font-bold flex items-center gap-2"><span>📢</span><span>${escapeHtml(store.settings.announcement)}</span></div>` : ''}
+            ${
+              pausedList.length > 0
+                ? `<div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-2">
+                    <h2 class="text-xs font-extrabold uppercase text-amber-900">⏸ Paused Exams (Resume Anytime)</h2>
+                    ${pausedList.map((p) => `<div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-amber-200">
+                      <div>
+                        <div class="font-bold text-sm text-slate-900">${escapeHtml(p.title)}</div>
+                        <div class="text-[11px] text-slate-500">Answered ${Object.keys(p.examAnswers || {}).length} • ${Math.floor((p.examSecondsLeft || 0) / 60)}m left</div>
+                      </div>
+                      <button data-resume-test="${p.testId}" class="resume-test-btn px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">▶ Resume</button>
+                    </div>`).join('')}
+                  </div>`
+                : ''
+            }
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+                <div class="text-xs font-bold text-slate-500">Total Folders</div>
+                <div class="text-2xl font-black text-emerald-800 mt-1">${store.folders.length}</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+                <div class="text-xs font-bold text-slate-500">Total Tests</div>
+                <div class="text-2xl font-black text-emerald-800 mt-1">${store.tests.length}</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+                <div class="text-xs font-bold text-slate-500">Live Exams</div>
+                <div class="text-2xl font-black text-rose-600 mt-1">${liveTests.length}</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+                <div class="text-xs font-bold text-slate-500">Attempts</div>
+                <div class="text-2xl font-black text-slate-900 mt-1">${store.attempts.length}</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${store.folders.map((f) => {
+                const count = store.tests.filter((t) => t.folderId === f.id).length;
+                return `<button type="button" data-open-folder="${f.id}" class="open-folder-card text-left bg-white hover:border-emerald-500 rounded-2xl border border-slate-200 p-4 shadow-2xs transition">
+                  <div class="font-extrabold text-sm text-emerald-950">📁 ${escapeHtml(f.name)}</div>
+                  <p class="text-[11px] text-slate-500 mt-1 line-clamp-2">${escapeHtml(f.description || '')}</p>
+                  <div class="mt-2.5 text-[11px] font-bold text-emerald-700">${count} Test(s) →</div>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.activeTab === 'live-tests') {
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+            <h1 class="text-xl font-black text-slate-900">🔴 Live Exams (${liveTests.length})</h1>
+            ${
+              liveTests.length === 0
+                ? '<p class="text-xs text-slate-500 py-6 text-center">No live exams right now.</p>'
+                : liveTests.map((t) => `<div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div class="font-bold text-sm text-slate-900">${escapeHtml(t.title)}</div>
+                      <div class="text-xs text-slate-600">${t.questions?.length || 0} Qs • ${t.durationMinutes} Mins</div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      <button data-start-test="${t.id}" class="start-test-btn px-4 py-2 rounded-xl bg-emerald-700 text-yellow-200 text-xs font-extrabold">▶ Enter Exam</button>
+                      ${isAdmin ? `<button data-archive-test="${t.id}" class="archive-test-btn px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">📁 Move to Folder</button>` : ''}
+                    </div>
+                  </div>`).join('')
+            }
+          </div>
+        `;
+      }
+
+      if (ui.activeTab === 'folders') {
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3">
+              <h2 class="font-extrabold text-sm text-slate-900">📁 Folder Library (${store.folders.length})</h2>
+              ${isAdmin ? `
+                <div class="flex gap-2">
+                  <input type="text" id="newFolderNameInput" placeholder="New folder name..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                  <button id="createFolderBtn" class="px-3 py-2 rounded-xl bg-emerald-700 text-yellow-200 text-xs font-extrabold">+ Add</button>
+                </div>
+              ` : ''}
+              <div class="space-y-1.5 max-h-[60vh] overflow-y-auto">
+                ${store.folders.map((f) => {
+                  const sel = f.id === activeFolder?.id;
+                  return `<button type="button" data-select-folder="${f.id}" class="select-folder-btn w-full text-left px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-between gap-2 ${sel ? 'bg-emerald-700 text-yellow-200 border-emerald-700' : 'bg-white text-slate-800 border-slate-200 hover:bg-emerald-50'}">
+                    <span class="truncate">📁 ${escapeHtml(f.name)}</span>
+                    ${isAdmin ? `<span data-delete-folder="${f.id}" class="delete-folder-btn text-[10px] opacity-75 hover:opacity-100">✕</span>` : ''}
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
+              <div>
+                <h2 class="font-black text-lg text-slate-900">${escapeHtml(activeFolder?.name || 'Select a Folder')}</h2>
+                <p class="text-xs text-slate-500">${escapeHtml(activeFolder?.description || '')}</p>
+              </div>
+              <div class="space-y-3">
+                ${
+                  isAdmin && activeFolder && TNPSC_SYLLABUS_BANKS[activeFolder.id]
+                    ? (() => {
+                        const bank = TNPSC_SYLLABUS_BANKS[activeFolder.id];
+                        return `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+                          <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-emerald-950">${escapeHtml(bank.label)}</span>
+                            <button type="button" data-autobuild-folder="${activeFolder.id}" class="autobuild-bank-btn px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-yellow-200 text-[11px] font-black shadow transition">
+                              ⚡ Auto-Build All ${bank.topics.length} Topics (100 Qs Each)
+                            </button>
+                          </div>
+                          <p class="text-[11px] font-semibold text-emerald-800">Click any single topic to open it in AI Studio for 100 Qs, or click <strong>Auto-Build All ${bank.topics.length} Topics</strong> to generate and save every 100-question test into this folder automatically.</p>
+                          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
+                            ${bank.topics.map(
+                              (topic) => `<button type="button" data-bank-folder="${activeFolder.id}" data-bank-topic="${escapeHtml(topic)}" class="gen-bank-topic-btn text-left px-3 py-2 rounded-lg bg-white hover:bg-emerald-700 hover:text-yellow-200 border border-emerald-200 text-xs font-bold text-emerald-950 transition flex items-center justify-between gap-2">
+                                <span class="truncate">${escapeHtml(topic)}</span>
+                                <span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-yellow-300 text-emerald-950 font-black">100 Qs</span>
+                              </button>`
+                            ).join('')}
+                          </div>
+                        </div>`;
+                      })()
+                    : ''
+                }
+                ${
+                  folderTests.length === 0
+                    ? '<p class="text-xs text-slate-500 py-6 text-center">No tests in this folder yet.</p>'
+                    : folderTests
+                        .map(
+                          (t) => `<div class="p-4 rounded-xl border border-slate-200 hover:border-slate-400 transition flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                              <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase">Anytime Test</span>
+                                <span class="text-xs text-slate-500 font-semibold">${t.questions?.length || 0} Qs • ${t.durationMinutes} Mins</span>
+                              </div>
+                              <div class="font-bold text-sm text-slate-900">${escapeHtml(t.title)}</div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                              <button data-start-test="${t.id}" class="start-test-btn px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-yellow-200 text-xs font-extrabold">▶ Start Test</button>
+                              ${
+                                isAdmin
+                                  ? `<button data-edit-test="${t.id}" class="edit-test-btn px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">✏️ Rename / Edit Qs</button>
+                                     <select data-move-test="${t.id}" class="move-test-folder-sel px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700" title="Move test to another folder">
+                                       ${store.folders
+                                         .map(
+                                           (f) =>
+                                             `<option value="${f.id}" ${t.folderId === f.id ? 'selected' : ''}>📁 ${escapeHtml(f.name.slice(0, 24))}</option>`
+                                         )
+                                         .join('')}
+                                     </select>
+                                     <button data-go-live="${t.id}" class="go-live-btn px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">🔴 Go Live</button>
+                                     <button data-delete-test="${t.id}" class="delete-test-btn px-3 py-2 rounded-xl text-rose-600 text-xs font-bold">Delete</button>`
+                                  : ''
+                              }
+                            </div>
+                          </div>`
+                        )
+                        .join('')
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.activeTab === 'ai-builder') {
+        return `
+          <div class="space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-2xs space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase">
+                    ${isAdmin ? 'Admin AI Studio' : 'Student AI Self-Practice'} • Active Model: ${escapeHtml(store.geminiModel)}
+                  </span>
+                  <h1 class="text-xl font-black text-slate-900 mt-1">✨ Gemini AI TNPSC MCQ Generator (Up to 200 Qs)</h1>
+                </div>
+                ${
+                  isAdmin
+                    ? `<button data-nav-tab="settings" class="nav-tab-btn px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                        Change Gemini Version
+                      </button>`
+                    : ''
+                }
+              </div>
+
+              ${
+                !isAdmin
+                  ? `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="block text-xs font-extrabold text-emerald-950">🔑 My Private Gemini API Key (Stored Only in Your Browser)</label>
+                        <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-400 text-[10px] font-bold">${escapeHtml(store.geminiModel)}</span>
+                      </div>
+                      <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="password" id="studentGeminiKeyInput" value="${escapeHtml(store.geminiApiKey || '')}" placeholder="Paste your Google AI Studio API Key..." class="flex-1 px-3.5 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-mono" />
+                        <button id="saveStudentGeminiKeyBtn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-yellow-200 text-xs font-extrabold shrink-0">
+                          ${store.geminiApiKey ? '🔄 Update & Verify Key' : '⚡ Save & Verify Key'}
+                        </button>
+                        ${
+                          store.geminiApiKey
+                            ? `<button id="deleteStudentGeminiKeyBtn" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shrink-0">
+                                🗑️ Delete Key
+                              </button>`
+                            : ''
+                        }
+                      </div>
+                      ${store.geminiVerifiedStatus ? `<p class="text-[11px] font-bold text-emerald-800">${escapeHtml(store.geminiVerifiedStatus)}</p>` : ''}
+                      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-1">
+                        <select id="studentGeminiModelSelect" class="sm:col-span-2 px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-bold">
+                          ${(store.detectedModels || ['gemini-3.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash'])
+                            .map((m) => `<option value="${escapeHtml(m)}" ${store.geminiModel === m ? 'selected' : ''}>${escapeHtml(m)}</option>`)
+                            .join('')}
+                        </select>
+                        <button id="studentRunSelectedModelBtn" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-yellow-200 text-xs font-extrabold">
+                          ▶ Test Model
+                        </button>
+                        <button id="studentTestAllModelsBtn" class="px-3 py-2 rounded-xl border border-emerald-400 bg-white hover:bg-emerald-100 text-emerald-950 text-xs font-bold">
+                          🧪 Test All Models
+                        </button>
+                      </div>
+                    </div>`
+                  : ''
+              }
+
+              <div class="grid grid-cols-3 gap-2">
+                ${[
+                  { id: 'scert', label: 'SCERT Book Lesson' },
+                  { id: 'topic', label: 'Custom Syllabus Topic' },
+                  { id: 'pdf', label: 'Upload Notes (.TXT)' }
+                ]
+                  .map(
+                    (s) => `<button data-ai-src="${s.id}" class="ai-src-btn py-2.5 rounded-xl border-2 text-xs font-extrabold transition ${
+                      ui.aiSourceTab === s.id ? 'border-slate-900 bg-slate-900 text-amber-400' : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                    }">${s.label}</button>`
+                  )
+                  .join('')}
+              </div>
+
+              ${
+                ui.aiSourceTab === 'scert'
+                  ? `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                      <select id="aiClassSel" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                        ${Object.keys(SCERT_DATA)
+                          .map((c) => `<option value="${c}" ${ui.aiClass === c ? 'selected' : ''}>${c}</option>`)
+                          .join('')}
+                      </select>
+                      <select id="aiSubSel" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                        ${Object.keys(SCERT_DATA[ui.aiClass])
+                          .map((sub) => `<option value="${sub}" ${ui.aiSubject === sub ? 'selected' : ''}>${sub}</option>`)
+                          .join('')}
+                      </select>
+                      <select id="aiLessonSel" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                        ${SCERT_DATA[ui.aiClass][ui.aiSubject]
+                          .map((l) => `<option value="${escapeHtml(l)}" ${ui.aiLesson === l ? 'selected' : ''}>${escapeHtml(l)}</option>`)
+                          .join('')}
+                      </select>
+                    </div>`
+                  : ui.aiSourceTab === 'topic'
+                  ? `<textarea id="aiTopicInput" rows="3" placeholder="Enter TNPSC Syllabus Topic (e.g., Indian Constitution Fundamental Rights, Unit 8 Thirukkural)..." class="w-full p-3.5 rounded-xl border border-slate-300 text-sm">${escapeHtml(
+                      ui.aiCustomTopic
+                    )}</textarea>`
+                  : `<div class="p-5 border-2 border-dashed border-slate-300 rounded-xl text-center bg-slate-50">
+                      <input type="file" id="aiFileUpload" accept=".pdf,.txt,.md,.csv,.doc,.docx,text/*" class="hidden" />
+                      <label for="aiFileUpload" class="cursor-pointer inline-flex flex-col items-center gap-1.5">
+                        <span class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-yellow-200 text-xs font-extrabold shadow">📄 Upload PDF / TXT / Notes File</span>
+                        <span class="text-[11px] text-slate-500">${ui.aiPdfName ? `Loaded: ${escapeHtml(ui.aiPdfName)} (${ui.aiPdfText.length} chars)` : 'Accepts PDF, TXT, MD, CSV, DOC, DOCX or any text notes'}</span>
+                      </label>
+                    </div>`
+              }
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="flex gap-1 bg-slate-100 p-1 rounded-xl">
+                  ${['tamil', 'english', 'bilingual']
+                    .map(
+                      (l) => `<button data-ai-lang="${l}" class="ai-lang-btn flex-1 py-2 rounded-lg text-xs font-bold uppercase ${
+                        ui.aiLang === l ? 'bg-slate-900 text-amber-400' : 'text-slate-600'
+                      }">${l}</button>`
+                    )
+                    .join('')}
+                </div>
+                <select id="aiDifficultySel" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                  <option value="easy" ${ui.aiDifficulty === 'easy' ? 'selected' : ''}>🟢 Easy Mode (Direct Facts)</option>
+                  <option value="moderate" ${ui.aiDifficulty === 'moderate' ? 'selected' : ''}>🟡 Moderate Mode (Standard)</option>
+                  <option value="hard" ${ui.aiDifficulty === 'hard' ? 'selected' : ''}>🟠 Hard Mode (Statements & A/R)</option>
+                  <option value="ultra_hard" ${ui.aiDifficulty === 'ultra_hard' ? 'selected' : ''}>🔴 Ultra Hard (Wrong Pairs / Match)</option>
+                </select>
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50">
+                  <span class="text-xs font-bold text-slate-700">Count (1-200):</span>
+                  <input type="number" id="aiCountInput" min="1" max="200" value="${ui.aiCount}" class="w-16 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-extrabold text-right" />
+                </div>
+                <select id="aiExamTargetSel" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                  <option value="Group 4 / VAO" ${ui.aiExamTarget === 'Group 4 / VAO' ? 'selected' : ''}>Group 4 / VAO</option>
+                  <option value="Group 2 / 2A" ${ui.aiExamTarget === 'Group 2 / 2A' ? 'selected' : ''}>Group 2 / 2A</option>
+                  <option value="Group 1" ${ui.aiExamTarget === 'Group 1' ? 'selected' : ''}>Group 1</option>
+                </select>
+              </div>
+
+              <button id="generateAiBtn" ${ui.aiGenerating ? 'disabled' : ''} class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold text-xs sm:text-sm shadow-md transition">
+                ${
+                  ui.aiGenerating
+                    ? `Generating (${ui.aiProgress.current}/${ui.aiProgress.total})...`
+                    : `✨ Generate ${ui.aiCount} Questions with ${escapeHtml(store.geminiModel)}`
+                }
+              </button>
+            </div>
+
+            ${
+              ui.aiGeneratedQs.length > 0
+                ? `<div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h2 class="font-extrabold text-base text-slate-900">Generated Paper (${ui.aiGeneratedQs.length} Questions)</h2>
+                      <div class="flex flex-wrap gap-2">
+                        <button id="shuffleQuestionsBtn" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-950 text-xs font-bold">🔀 Shuffle Questions</button>
+                        <button id="remingleOptionsBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold">🔀 Re-Mingle Options</button>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                      <input type="text" id="pubTitleInput" value="${escapeHtml(ui.aiTitle)}" placeholder="Test Title" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+                      <input type="number" id="pubDurInput" value="${ui.aiDuration}" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+                      ${
+                        isAdmin
+                          ? `<select id="pubFolderSel" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold">
+                              ${store.folders.map((f) => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('')}
+                            </select>
+                            <button id="pubLiveBtn" class="sm:col-span-2 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">🔴 Host LIVE Now</button>
+                            <button id="pubFolderBtn" class="sm:col-span-2 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-extrabold">📁 Save to Folder</button>`
+                          : `<button id="startInstantPracticeBtn" class="sm:col-span-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-yellow-200 text-xs font-extrabold shadow">▶ Start Practice Test Now (${ui.aiGeneratedQs.length} Questions)</button>`
+                      }
+                    </div>
+                    <div class="space-y-3 max-h-96 overflow-y-auto">
+                      ${ui.aiGeneratedQs
+                        .map(
+                          (q, i) => `<div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 text-xs space-y-2">
+                            <div class="flex justify-between font-bold text-emerald-950">
+                              <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-yellow-200">Q.${i + 1}</span>
+                              <button data-del-gen-q="${i}" class="del-gen-q-btn text-rose-600">Remove</button>
+                            </div>
+                            ${formatQuestionHTML(q.questionTa, true, true)}
+                            ${formatQuestionHTML(q.questionEn, false, true)}
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              ${[0, 1, 2, 3].map((optIdx) => `<div class="option-bubble px-3.5 py-2 border-2 text-xs ${q.correctIndex === optIdx ? 'border-emerald-600 bg-yellow-200 text-emerald-950 font-bold' : 'border-emerald-200 bg-white text-slate-800'}">(${['A', 'B', 'C', 'D'][optIdx]}) ${escapeHtml(q.optionsTa?.[optIdx])}</div>`).join('')}
+                            </div>
+                          </div>`
+                        )
+                        .join('')}
+                    </div>
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      }
+
+      if (ui.activeTab === 'users' && isAdmin) {
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+            <div>
+              <h1 class="text-xl font-black text-slate-900">Registered Student Accounts (${store.users.length})</h1>
+              <p class="text-xs text-slate-500">View all registered aspirants and their test activity.</p>
+            </div>
+            ${
+              store.users.length === 0
+                ? '<p class="text-xs text-slate-500 py-6">No students registered yet.</p>'
+                : `<div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                      <thead>
+                        <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                          <th class="py-2.5 px-3">Student Name</th>
+                          <th class="py-2.5 px-3">Email ID</th>
+                          <th class="py-2.5 px-3">Target</th>
+                          <th class="py-2.5 px-3">Tests Taken</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-100">
+                        ${store.users
+                          .map((u) => {
+                            const count = store.attempts.filter((a) => a.userEmail === u.email).length;
+                            return `<tr>
+                              <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(u.fullName)}</td>
+                              <td class="py-2.5 px-3 text-slate-600">${escapeHtml(u.email)}</td>
+                              <td class="py-2.5 px-3">${escapeHtml(u.targetExam || 'Group 4')}</td>
+                              <td class="py-2.5 px-3 font-bold text-emerald-700">${count}</td>
+                            </tr>`;
+                          })
+                          .join('')}
+                      </tbody>
+                    </table>
+                  </div>`
+            }
+          </div>
+        `;
+      }
+
+      if (ui.activeTab === 'settings' && isAdmin) {
+        return `
+          <div class="max-w-3xl space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-slate-900">1. Gemini AI Version Selector & Live Runner</h2>
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-400 text-xs font-bold">${escapeHtml(store.geminiModel)}</span>
+              </div>
+              <p class="text-xs text-slate-600">
+                Paste your Google AI Studio API Key (stored privately in your browser so GitHub never flags it), detect available models, select your preferred version, and test-run it.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="password" id="geminiKeyInput" value="${escapeHtml(store.geminiApiKey || '')}" placeholder="Paste Google AI Studio Key..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono" />
+                <button id="verifyGeminiBtn" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-extrabold">
+                  ${store.geminiApiKey ? '🔄 Update & Verify Key' : '⚡ Save & Verify Key'}
+                </button>
+                ${
+                  store.geminiApiKey
+                    ? `<button id="deleteGeminiKeyBtn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">
+                        🗑️ Delete Key
+                      </button>`
+                    : ''
+                }
+              </div>
+              ${
+                store.geminiVerifiedStatus
+                  ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">${escapeHtml(store.geminiVerifiedStatus)}</div>`
+                  : ''
+              }
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                <select id="geminiModelSelect" class="sm:col-span-2 px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                  ${(store.detectedModels || ['gemini-3-flash-preview', 'gemini-2.5-flash'])
+                    .map((m) => `<option value="${escapeHtml(m)}" ${store.geminiModel === m ? 'selected' : ''}>${escapeHtml(m)}</option>`)
+                    .join('')}
+                </select>
+                <button id="runSelectedModelBtn" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-yellow-200 text-xs font-extrabold">
+                  ▶ Test Model
+                </button>
+              </div>
+              <button id="testAllModelsBtn" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700">
+                🧪 Test All Models
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-3">
+              <h2 class="text-lg font-extrabold text-slate-900">2. Site Announcement Banner</h2>
+              <input type="text" id="announcementInput" value="${escapeHtml(store.settings.announcement || '')}" placeholder="Enter top announcement banner text..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              <button id="saveSettingsBtn" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-yellow-200 text-xs font-extrabold">
+                💾 Save & Broadcast Announcement
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderExamPlayerHTML(testObj) {
+      const questions = testObj.questions || [];
+      if (questions.length === 0) {
+        return `<div class="min-h-screen flex flex-col items-center justify-center p-6">
+          <p class="text-slate-600 mb-4 font-bold">This test has no questions yet.</p>
+          <button id="exitExamBtn" class="px-5 py-2.5 rounded-xl bg-slate-900 text-amber-400 text-xs font-extrabold">← Back to Portal</button>
+        </div>`;
+      }
+      const currentQ = questions[ui.examIndex] || questions[0];
+      const mins = Math.floor(Math.max(0, ui.examSecondsLeft) / 60);
+      const secs = Math.max(0, ui.examSecondsLeft) % 60;
+      const fontCls = ui.examFontSize === 'lg' ? 'text-base sm:text-lg' : 'text-sm';
+
+      return `
+        <div class="min-h-screen bg-slate-100 flex flex-col">
+          <header class="bg-slate-950 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow sticky top-0 z-20">
+            <div class="min-w-0">
+              <h1 class="font-extrabold text-sm sm:text-base truncate">${escapeHtml(testObj.title)}</h1>
+              <p class="text-[11px] text-slate-400">Q.${ui.examIndex + 1} of ${questions.length}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex bg-slate-800 rounded-lg p-0.5 text-xs font-bold">
+                ${['tamil', 'english', 'bilingual']
+                  .map(
+                    (l) => `<button data-exam-lang="${l}" class="exam-lang-btn px-2.5 py-1 rounded-md uppercase ${
+                      ui.examLang === l ? 'bg-amber-400 text-slate-950' : 'text-slate-300'
+                    }">${l}</button>`
+                  )
+                  .join('')}
+              </div>
+              <button id="toggleFontSizeBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold">A±</button>
+              <button id="toggleFullscreenBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold">⛶</button>
+              <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-amber-400/50 text-amber-400 font-mono font-bold text-sm">
+                ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}
+              </div>
+              <button id="pauseExamBtn" class="px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">⏸ Pause</button>
+              <button id="submitExamBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Submit</button>
+            </div>
+          </header>
+
+          <div class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-2xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                  <span class="px-3 py-1 rounded-full bg-emerald-700 text-yellow-200 text-xs font-extrabold">Question ${ui.examIndex + 1} / ${questions.length}</span>
+                  <button id="markReviewBtn" class="px-3 py-1 rounded-lg border text-xs font-bold ${
+                    ui.examMarked[ui.examIndex] ? 'bg-purple-100 border-purple-400 text-purple-900' : 'bg-slate-50 border-slate-200 text-slate-600'
+                  }">${ui.examMarked[ui.examIndex] ? '⚑ Marked' : '⚐ Mark for Review'}</button>
+                </div>
+
+                ${ui.examLang === 'tamil' || ui.examLang === 'bilingual' ? formatQuestionHTML(currentQ.questionTa, true, false) : ''}
+                ${ui.examLang === 'english' || ui.examLang === 'bilingual' ? formatQuestionHTML(currentQ.questionEn, false, false) : ''}
+
+                <div class="space-y-3 mt-4">
+                  ${[0, 1, 2, 3]
+                    .map((optIdx) => {
+                      const sel = ui.examAnswers[ui.examIndex] === optIdx;
+                      return `<button data-opt-idx="${optIdx}" class="exam-opt-btn option-bubble w-full text-left p-3.5 sm:p-4 border-2 flex items-start gap-3 ${
+                        sel ? 'border-emerald-700 bg-emerald-50 text-emerald-950 font-bold' : 'border-slate-200 hover:border-emerald-300 text-slate-800'
+                      }">
+                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                          sel ? 'bg-emerald-700 text-yellow-200' : 'bg-slate-100 text-slate-700'
+                        }">${['A', 'B', 'C', 'D'][optIdx]}</span>
+                        <div class="${fontCls} space-y-0.5">
+                          ${ui.examLang === 'tamil' || ui.examLang === 'bilingual' ? `<div>${escapeHtml(currentQ.optionsTa?.[optIdx])}</div>` : ''}
+                          ${ui.examLang === 'english' || ui.examLang === 'bilingual' ? `<div class="${ui.examLang === 'bilingual' ? 'text-xs text-slate-600' : ''}">${escapeHtml(currentQ.optionsEn?.[optIdx])}</div>` : ''}
+                        </div>
+                      </button>`;
+                    })
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="pt-5 mt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-2">
+                  <button id="prevQBtn" ${ui.examIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl border border-slate-300 disabled:opacity-40 text-xs font-bold">← Previous</button>
+                  <button id="clearAnsBtn" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100">Clear</button>
+                </div>
+                ${
+                  ui.examIndex < questions.length - 1
+                    ? `<button id="nextQBtn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-extrabold">Save & Next →</button>`
+                    : `<button id="finishExamBottomBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Finish & Submit Exam</button>`
+                }
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between">
+              <div>
+                <h3 class="font-extrabold text-sm text-slate-900 mb-3">Question Palette (${Object.keys(ui.examAnswers).length}/${questions.length} Answered)</h3>
+                <div class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-96 overflow-y-auto pr-1">
+                  ${questions
+                    .map((_, idx) => {
+                      const ans = ui.examAnswers[idx] !== undefined;
+                      const mk = ui.examMarked[idx];
+                      const cur = idx === ui.examIndex;
+                      let cls = 'bg-slate-100 text-slate-700 border-slate-200';
+                      if (mk) cls = 'bg-purple-600 text-white border-purple-700';
+                      else if (ans) cls = 'bg-emerald-600 text-white border-emerald-700';
+                      return `<button data-palette-idx="${idx}" class="palette-btn h-9 rounded-lg border text-xs font-extrabold ${cls} ${
+                        cur ? 'ring-2 ring-amber-500 ring-offset-1' : ''
+                      }">${idx + 1}</button>`;
+                    })
+                    .join('')}
+                </div>
+              </div>
+              <button id="exitExamBtn" class="mt-4 w-full py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50">
+                Exit Exam Without Submitting
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScorecardHTML(attempt) {
+      const testObj = store.tests.find((t) => t.id === attempt.testId);
+      const questions = testObj?.questions || [];
+      const leaderboard = store.attempts
+        .filter((a) => a.testId === attempt.testId)
+        .sort((a, b) => b.score - a.score || a.timeTakenSeconds - b.timeTakenSeconds);
+
+      return `
+        <div class="min-h-screen bg-slate-50 p-4 sm:p-8">
+          <div class="max-w-5xl mx-auto space-y-6">
+            <div class="bg-slate-950 text-white rounded-2xl p-6 sm:p-8 shadow-lg flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold">TNPSC Official Scorecard</span>
+                <h1 class="text-xl sm:text-2xl font-black mt-2">${escapeHtml(attempt.testTitle)}</h1>
+                <p class="text-slate-400 text-xs mt-1">Aspirant: ${escapeHtml(attempt.userName)} • Time: ${Math.floor(attempt.timeTakenSeconds / 60)}m ${attempt.timeTakenSeconds % 60}s</p>
+              </div>
+              <div class="px-6 py-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-center">
+                <div class="text-3xl font-black text-amber-400">${attempt.score} / ${attempt.totalQuestions}</div>
+                <div class="text-xs font-bold text-slate-300">Accuracy: ${attempt.accuracy}%</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button id="backFromReviewBtn" class="px-5 py-2.5 rounded-xl bg-slate-900 text-amber-400 text-xs sm:text-sm font-extrabold">← Back to Portal</button>
+              ${testObj ? `<button id="retakeFromReviewBtn" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold">↻ Retake Test</button>` : ''}
+            </div>
+
+            ${
+              leaderboard.length > 0
+                ? `<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+                    <h2 class="font-extrabold text-base text-slate-900 mb-3">🏆 Live Rank List</h2>
+                    <div class="space-y-2">
+                      ${leaderboard
+                        .slice(0, 10)
+                        .map(
+                          (entry, idx) => `<div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 text-xs sm:text-sm">
+                            <div class="flex items-center gap-2.5">
+                              <span class="w-6 h-6 rounded-full bg-slate-900 text-amber-400 font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+                              <span class="font-bold text-slate-900">${escapeHtml(entry.userName)}</span>
+                            </div>
+                            <span class="font-extrabold text-emerald-700">${entry.score}/${entry.totalQuestions} (${entry.accuracy}%)</span>
+                          </div>`
+                        )
+                        .join('')}
+                    </div>
+                  </div>`
+                : ''
+            }
+
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg font-extrabold text-slate-900">Detailed Answer Key & Explanations</h2>
+                <div class="flex flex-wrap gap-1.5 bg-slate-200/80 p-1 rounded-full text-xs font-bold">
+                  ${[
+                    { id: 'all', label: `All (${questions.length})` },
+                    { id: 'right', label: `✓ Right (${questions.filter((q, i) => attempt.answers?.[i] === q.correctIndex).length})` },
+                    { id: 'wrong', label: `✗ Wrong (${questions.filter((q, i) => attempt.answers?.[i] !== undefined && attempt.answers?.[i] !== q.correctIndex).length})` },
+                    { id: 'skipped', label: `○ Unanswered (${questions.filter((_, i) => attempt.answers?.[i] === undefined).length})` }
+                  ]
+                    .map(
+                      (f) => `<button data-review-filter="${f.id}" class="review-filter-btn px-3 py-1 rounded-full transition ${
+                        (ui.reviewFilter || 'all') === f.id ? 'bg-emerald-700 text-yellow-200 shadow-sm' : 'text-slate-700 hover:bg-white'
+                      }">${f.label}</button>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+              ${questions
+                .map((q, idx) => {
+                  const userAns = attempt.answers?.[idx];
+                  const isCorrect = userAns === q.correctIndex;
+                  const rf = ui.reviewFilter || 'all';
+                  if (rf === 'right' && !isCorrect) return '';
+                  if (rf === 'wrong' && (userAns === undefined || isCorrect)) return '';
+                  if (rf === 'skipped' && userAns !== undefined) return '';
+                  return `<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3">
+                    <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-yellow-200 text-xs font-bold">Q.${idx + 1}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                        userAns === undefined ? 'bg-slate-100 text-slate-600' : isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                      }">${userAns === undefined ? 'Unanswered' : isCorrect ? 'Correct ✓' : 'Incorrect ✗'}</span>
+                    </div>
+                    ${formatQuestionHTML(q.questionTa, true, true)}
+                    ${formatQuestionHTML(q.questionEn, false, true)}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                      ${[0, 1, 2, 3]
+                        .map((optIdx) => {
+                          const right = q.correctIndex === optIdx;
+                          const chosen = userAns === optIdx;
+                          let cls = 'border-emerald-200 bg-white';
+                          if (right) cls = 'border-emerald-600 bg-emerald-100 text-emerald-950 font-bold';
+                          else if (chosen) cls = 'border-rose-400 bg-rose-50 text-rose-900 font-bold';
+                          return `<div class="option-bubble px-4 py-2.5 border-2 ${cls}">(${['A', 'B', 'C', 'D'][optIdx]}) ${escapeHtml(q.optionsTa?.[optIdx])} / ${escapeHtml(q.optionsEn?.[optIdx])}</div>`;
+                        })
+                        .join('')}
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-100 text-xs text-slate-800 space-y-1">
+                      <div class="font-bold">Explanation / விளக்கம்:</div>
+                      <div>${escapeHtml(q.explanationTa)}</div>
+                      <div class="text-slate-600">${escapeHtml(q.explanationEn)}</div>
+                    </div>
+                  </div>`;
+                })
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLiveEditModalHTML(test) {
+      return `
+        <div class="fixed inset-0 bg-slate-950/75 z-50 flex items-center justify-center p-3 sm:p-6">
+          <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="bg-indigo-950 text-white px-5 py-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-amber-400 uppercase">Live Cloud Question Editor</span>
+                <h2 class="text-base sm:text-lg font-extrabold">Edit Test (${test.questions?.length || 0} Questions)</h2>
+              </div>
+              <button id="closeEditModalBtn" class="px-3 py-1.5 rounded-lg bg-indigo-900 text-xs font-bold">Close</button>
+            </div>
+            <div class="p-4 bg-slate-50 border-b grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="text" id="editTestTitleInput" value="${escapeHtml(test.title)}" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+              <select id="editTestFolderSel" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+                ${store.folders.map((f) => `<option value="${f.id}" ${test.folderId === f.id ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div id="editQuestionsContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+              ${(test.questions || []).map((q, idx) => `
+                <div class="p-4 rounded-xl border border-slate-200 space-y-2.5" data-q-block="${idx}">
+                  <div class="flex justify-between items-center">
+                    <span class="px-2 py-0.5 rounded bg-indigo-950 text-amber-300 text-xs font-bold">Q.${idx + 1}</span>
+                    <button data-remove-edit-q="${idx}" class="remove-edit-q-btn text-xs text-rose-600 font-bold">Remove</button>
+                  </div>
+                  <textarea rows="2" class="edit-q-ta w-full p-2 rounded-lg border text-xs">${escapeHtml(q.questionTa)}</textarea>
+                  <textarea rows="2" class="edit-q-en w-full p-2 rounded-lg border text-xs">${escapeHtml(q.questionEn)}</textarea>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${[0, 1, 2, 3].map((optIdx) => `
+                      <div class="p-2 rounded-lg border ${q.correctIndex === optIdx ? 'border-emerald-500 bg-emerald-50/60' : 'border-slate-200'}">
+                        <div class="flex justify-between items-center mb-1 text-[11px] font-bold">
+                          <span>Option (${['A', 'B', 'C', 'D'][optIdx]})</span>
+                          <label class="flex items-center gap-1 cursor-pointer">
+                            <input type="radio" name="correct_${idx}" value="${optIdx}" ${q.correctIndex === optIdx ? 'checked' : ''} class="edit-q-correct" /> Correct
+                          </label>
+                        </div>
+                        <input type="text" value="${escapeHtml(q.optionsTa[optIdx])}" class="edit-opt-ta-${optIdx} w-full px-2 py-1 mb-1 rounded border text-xs" />
+                        <input type="text" value="${escapeHtml(q.optionsEn[optIdx])}" class="edit-opt-en-${optIdx} w-full px-2 py-1 rounded border text-xs" />
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+              <button id="addBlankEditQBtn" class="w-full py-3 rounded-xl border-2 border-dashed border-indigo-300 text-indigo-950 font-bold text-xs">
+                + Add New Question to This Test
+              </button>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-100 border-t flex justify-end gap-2">
+              <button id="saveEditedTestBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">
+                💾 Save & Publish Live to All Students
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS
+    // =========================================================================
+    function render() {
+      const appEl = document.getElementById('app');
+      if (!appEl) return;
+
+      const toastHTML = ui.toast
+        ? `<div class="fixed bottom-5 right-5 z-[100] max-w-sm px-4 py-3 rounded-2xl shadow-2xl border text-xs sm:text-sm font-extrabold flex items-center gap-2 ${
+            ui.toast.type === 'error'
+              ? 'bg-rose-600 text-white border-rose-400'
+              : 'bg-slate-900 text-yellow-200 border-emerald-400'
+          }">
+            <span>${ui.toast.type === 'error' ? '⚠️' : '●'}</span>
+            <span>${escapeHtml(ui.toast.message)}</span>
+          </div>`
+        : '';
+
+      if (!ui.currentUser) {
+        appEl.innerHTML = renderAuthScreenHTML() + toastHTML;
+        bindAuthEvents();
+        return;
+      }
+
+      const activeTest = ui.instantTest || store.tests.find((t) => t.id === ui.activeExamId);
+      if (activeTest) {
+        appEl.innerHTML = renderExamPlayerHTML(activeTest) + toastHTML;
+        bindExamEvents();
+        return;
+      }
+
+      if (ui.reviewAttempt) {
+        appEl.innerHTML = renderScorecardHTML(ui.reviewAttempt) + toastHTML;
+        document.getElementById('backFromReviewBtn')?.addEventListener('click', () => {
+          ui.reviewAttempt = null;
+          render();
+        });
+        document.getElementById('retakeFromReviewBtn')?.addEventListener('click', () => {
+          const testObj = store.tests.find((t) => t.id === ui.reviewAttempt?.testId);
+          ui.reviewAttempt = null;
+          if (testObj) startExam(testObj, false);
+          else render();
+        });
+        document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            ui.reviewFilter = btn.getAttribute('data-review-filter') || 'all';
+            render();
+          });
+        });
+        return;
+      }
+
+      const isAdmin = ui.currentUser.role === 'admin';
+      const liveCount = store.tests.filter((t) => t.status === 'live').length;
+      const editTestObj = ui.editingTestId ? store.tests.find((t) => t.id === ui.editingTestId) : null;
+
+      appEl.innerHTML = `
+        <div class="min-h-screen flex flex-col bg-emerald-50/60">
+          <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-green-900 text-white shadow-lg sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                ${
+                  ui.activeTab !== 'dashboard'
+                    ? `<button id="headerBackBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-950 text-yellow-200 text-xs font-extrabold border border-emerald-600">← Back</button>`
+                    : ''
+                }
+                ${renderMasterLogoSVG('w-10 h-10 shrink-0')}
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-black text-base sm:text-lg tracking-tight text-yellow-200">MASTER TNPSC</span>
+                    <span class="px-2 py-0.5 rounded-md bg-yellow-300 text-emerald-950 text-[10px] font-black uppercase">${isAdmin ? 'ADMIN CONSOLE' : 'STUDENT PORTAL'}</span>
+                  </div>
+                  <p class="text-[11px] text-emerald-100 truncate">${escapeHtml(ui.currentUser.fullName)} • ${escapeHtml(ui.currentUser.email)}</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="headerDownloadTxtBtn" class="px-3 py-1.5 rounded-xl bg-yellow-300 hover:bg-yellow-200 text-emerald-950 text-xs font-black shadow">⬇ Download .TXT</button>
+                <button id="manualSyncNowBtn" class="px-3 py-1.5 rounded-xl border text-xs font-extrabold ${
+                  cloudLiveConnected
+                    ? 'bg-emerald-950/60 border-emerald-400 text-emerald-200'
+                    : 'bg-amber-500/20 border-amber-300 text-amber-200'
+                }">${cloudLiveConnected ? '● Cloud Synced' : '↻ Sync Cloud'}</button>
+                <button id="logoutBtn" class="px-3 py-1.5 rounded-xl bg-emerald-950/60 hover:bg-rose-600 border border-emerald-600 text-xs font-bold transition">Sign Out</button>
+              </div>
+            </div>
+            <nav class="bg-emerald-950/70 border-t border-emerald-700/60">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 overflow-x-auto py-2">
+                ${[
+                  { id: 'dashboard', label: 'Overview' },
+                  { id: 'live-tests', label: `🔴 Live Exams (${liveCount})` },
+                  { id: 'folders', label: `📁 Folder Library (${store.folders.length})` },
+                  { id: 'ai-builder', label: isAdmin ? '✨ AI Generator' : '✨ AI Self-Practice' },
+                  ...(isAdmin
+                    ? [
+                        { id: 'users', label: `👥 Students (${store.users.length})` },
+                        { id: 'settings', label: '⚙️ Site & Gemini API' }
+                      ]
+                    : [])
+                ]
+                  .map(
+                    (tab) => `<button type="button" data-nav-tab="${tab.id}" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+                      ui.activeTab === tab.id
+                        ? 'bg-yellow-300 text-emerald-950 shadow'
+                        : 'text-emerald-100 hover:bg-emerald-800/80'
+                    }">${tab.label}</button>`
+                  )
+                  .join('')}
+              </div>
+            </nav>
+          </header>
+
+          <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+            ${renderMainTabContent()}
+          </main>
+        </div>
+        ${editTestObj ? renderLiveEditModalHTML(editTestObj) : ''}
+        ${toastHTML}
+      `;
+
+      bindMainEvents();
+    }
+
+    function bindAuthEvents() {
+      document.querySelectorAll('.auth-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.authMode = btn.getAttribute('data-auth-mode');
+          ui.authError = '';
+          render();
+        });
+      });
+
+      document.getElementById('authForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        ui.authError = '';
+        const email = (document.getElementById('authEmail')?.value || '').trim().toLowerCase();
+        const password = document.getElementById('authPassword')?.value || '';
+        if (!email || !password) {
+          ui.authError = 'Please enter both Email ID and Password.';
+          render();
+          return;
+        }
+
+        if (email === MASTER_ADMIN_EMAIL) {
+          if (password !== MASTER_ADMIN_PASSWORD) {
+            ui.authError = 'Incorrect Admin password.';
+            render();
+            return;
+          }
+          const adminUser = store.users.find((u) => u.email === MASTER_ADMIN_EMAIL) || {
+            id: 'parthibhanpmec_gmail_com',
+            email: MASTER_ADMIN_EMAIL,
+            password: MASTER_ADMIN_PASSWORD,
+            fullName: 'Parthibhan (Chief Admin)',
+            targetExam: 'All TNPSC Groups',
+            preferredLanguage: 'bilingual',
+            role: 'admin',
+            joinedAt: Date.now()
+          };
+          navigateRoute({ currentUser: adminUser, activeTab: 'dashboard' }, true);
+          persistSession();
+          if (store.settings?.adminGeminiApiKey) {
+            store.geminiApiKey = store.settings.adminGeminiApiKey;
+            if (store.settings.adminGeminiModel) store.geminiModel = store.settings.adminGeminiModel;
+            store.geminiVerifiedStatus = '✓ Admin Gemini API Key auto-loaded from Cloud.';
+          }
+          showToast('Welcome Master Admin! Cloud synced.');
+          return;
+        }
+
+        if (ui.authMode === 'login') {
+          const found = store.users.find((u) => u.email === email);
+          if (!found) {
+            ui.authError = 'No student account found with this Email ID. Please click "Register" first.';
+            render();
+            return;
+          }
+          if (found.password && found.password !== password) {
+            ui.authError = 'Incorrect password. Please try again.';
+            render();
+            return;
+          }
+          navigateRoute({ currentUser: found, activeTab: 'dashboard' }, true);
+          persistSession();
+          showToast(`Welcome back, ${found.fullName}!`);
+        } else {
+          const fullName = (document.getElementById('regName')?.value || '').trim();
+          const targetExam = document.getElementById('regTarget')?.value || 'Group 4 / VAO';
+          const preferredLanguage = document.getElementById('regLang')?.value || 'bilingual';
+          if (store.users.some((u) => u.email === email)) {
+            ui.authError = 'This Email ID is already registered. Switch to Student Login.';
+            render();
+            return;
+          }
+          const newUser = {
+            id: email.replace(/[^a-z0-9]/g, '_'),
+            email,
+            password,
+            fullName: fullName || 'TNPSC Aspirant',
+            targetExam,
+            preferredLanguage,
+            role: 'student',
+            joinedAt: Date.now()
+          };
+          store.users.push(newUser);
+          navigateRoute({ currentUser: newUser, activeTab: 'dashboard' }, true);
+          persistSession();
+          await pushToJsonBinCloud();
+          showToast(`Account created! Welcome, ${newUser.fullName}!`);
+        }
+      });
+    }
+
+    function bindExamEvents() {
+      document.querySelectorAll('.exam-lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.examLang = btn.getAttribute('data-exam-lang');
+          render();
+        });
+      });
+      document.querySelectorAll('.exam-opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.examAnswers[ui.examIndex] = Number(btn.getAttribute('data-opt-idx'));
+          render();
+        });
+      });
+      document.querySelectorAll('.palette-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.examIndex = Number(btn.getAttribute('data-palette-idx'));
+          render();
+        });
+      });
+      document.getElementById('markReviewBtn')?.addEventListener('click', () => {
+        ui.examMarked[ui.examIndex] = !ui.examMarked[ui.examIndex];
+        render();
+      });
+      document.getElementById('prevQBtn')?.addEventListener('click', () => {
+        if (ui.examIndex > 0) {
+          ui.examIndex--;
+          render();
+        }
+      });
+      document.getElementById('nextQBtn')?.addEventListener('click', () => {
+        ui.examIndex++;
+        render();
+      });
+      document.getElementById('clearAnsBtn')?.addEventListener('click', () => {
+        delete ui.examAnswers[ui.examIndex];
+        render();
+      });
+      document.getElementById('pauseExamBtn')?.addEventListener('click', pauseCurrentExam);
+      document.getElementById('submitExamBtn')?.addEventListener('click', finishExam);
+      document.getElementById('finishExamBottomBtn')?.addEventListener('click', finishExam);
+      document.getElementById('exitExamBtn')?.addEventListener('click', () => {
+        if (examTimerInterval) clearInterval(examTimerInterval);
+        ui.activeExamId = null;
+        ui.instantTest = null;
+        render();
+      });
+      document.getElementById('toggleFontSizeBtn')?.addEventListener('click', () => {
+        ui.examFontSize = ui.examFontSize === 'lg' ? 'base' : 'lg';
+        render();
+      });
+      document.getElementById('toggleFullscreenBtn')?.addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement) {
+            const req = document.documentElement.requestFullscreen?.();
+            if (req && typeof req.catch === 'function') {
+              req.catch(() => {
+                showToast('Fullscreen is not available in preview mode. Open on live site for fullscreen.', 'error');
+              });
+            }
+          } else {
+            const ex = document.exitFullscreen?.();
+            if (ex && typeof ex.catch === 'function') {
+              ex.catch(() => {});
+            }
+          }
+        } catch (_) {
+          showToast('Fullscreen is not available in preview mode.', 'error');
+        }
+      });
+    }
+
+    function bindMainEvents() {
+      // Back button in header
+      document.getElementById('headerBackBtn')?.addEventListener('click', () => {
+        navigateRoute({ activeTab: 'dashboard' }, true);
+      });
+
+      // Header Download .TXT button (Always visible at top)
+      document.getElementById('headerDownloadTxtBtn')?.addEventListener('click', () => {
+        if (ui.aiGeneratedQs.length > 0) {
+          exportQuestionsToFormattedTxt(ui.aiGeneratedQs, ui.aiTitle || 'MASTER_TNPSC_AI_TEST');
+          return;
+        }
+        const activeTest = ui.instantTest || store.tests.find((t) => t.id === ui.activeExamId) || store.tests[0];
+        if (activeTest && activeTest.questions?.length > 0) {
+          exportQuestionsToFormattedTxt(activeTest.questions, activeTest.title || 'MASTER_TNPSC_TEST');
+        } else {
+          showToast('Generate or select a test first to download .TXT.', 'error');
+        }
+      });
+
+      // Manual Sync button in Header
+      document.getElementById('manualSyncNowBtn')?.addEventListener('click', async () => {
+        showToast('Saving your changes to Cloud...');
+        await pushToJsonBinCloud();
+        await pullFromJsonBinCloud(true);
+        render();
+      });
+
+      // Logout button
+      document.getElementById('logoutBtn')?.addEventListener('click', () => {
+        if (examTimerInterval) clearInterval(examTimerInterval);
+        ui.currentUser = null;
+        ui.activeExamId = null;
+        ui.instantTest = null;
+        ui.reviewAttempt = null;
+        ui.editingTestId = null;
+        ui.activeTab = 'dashboard';
+        persistSession();
+        render();
+      });
+
+      // Navigation tabs
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-nav-tab');
+          if (tab) navigateRoute({ activeTab: tab }, true);
+        });
+      });
+
+      // Open folder card from Dashboard
+      document.querySelectorAll('.open-folder-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const fId = card.getAttribute('data-open-folder');
+          navigateRoute({ selectedFolderId: fId, activeTab: 'folders' }, true);
+        });
+      });
+
+      // Select folder in Folder Library
+      document.querySelectorAll('.select-folder-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          if (e.target.closest('.delete-folder-btn')) return;
+          const fId = btn.getAttribute('data-select-folder');
+          navigateRoute({ selectedFolderId: fId }, false);
+        });
+      });
+
+      // Create Folder
+      document.getElementById('createFolderBtn')?.addEventListener('click', async () => {
+        const input = document.getElementById('newFolderNameInput');
+        const name = (input?.value || '').trim();
+        if (!name) {
+          showToast('Please enter a folder name.', 'error');
+          return;
+        }
+        const newFolder = {
+          id: `folder_${Date.now()}`,
+          name,
+          description: 'Admin-created mock test folder',
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        store.folders.push(newFolder);
+        ui.selectedFolderId = newFolder.id;
+        persistStore();
+        render();
+        await pushToJsonBinCloud();
+        showToast(`Folder "${name}" created!`);
+      });
+
+      // Delete Folder
+      document.querySelectorAll('.delete-folder-btn').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const fId = btn.getAttribute('data-delete-folder');
+          store.folders = store.folders.filter((f) => f.id !== fId);
+          if (ui.selectedFolderId === fId) {
+            ui.selectedFolderId = store.folders[0]?.id || null;
+          }
+          persistStore();
+          render();
+          await pushToJsonBinCloud();
+          showToast('Folder deleted.');
+        });
+      });
+
+      // Resume paused exam
+      document.querySelectorAll('.resume-test-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          resumePausedExam(btn.getAttribute('data-resume-test'));
+        });
+      });
+
+      // Start test
+      document.querySelectorAll('.start-test-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const testId = btn.getAttribute('data-start-test');
+          const testObj = store.tests.find((t) => t.id === testId);
+          if (testObj) startExam(testObj, false);
+        });
+      });
+
+      // Review Scorecard
+      document.querySelectorAll('.review-att-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const attId = btn.getAttribute('data-review-att');
+          const att = store.attempts.find((a) => a.id === attId);
+          if (att) navigateRoute({ reviewAttempt: att }, true);
+        });
+      });
+
+      // Edit test modal open
+      document.querySelectorAll('.edit-test-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.editingTestId = btn.getAttribute('data-edit-test');
+          render();
+        });
+      });
+
+      // Archive live test to folder
+      document.querySelectorAll('.archive-test-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const testId = btn.getAttribute('data-archive-test');
+          const test = store.tests.find((t) => t.id === testId);
+          if (test) {
+            test.status = 'folder';
+            test.updatedAt = Date.now();
+            persistStore();
+            render();
+            await pushToJsonBinCloud();
+            showToast('Test moved to Folder Library!');
+          }
+        });
+      });
+
+      // Go Live
+      document.querySelectorAll('.go-live-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const testId = btn.getAttribute('data-go-live');
+          const test = store.tests.find((t) => t.id === testId);
+          if (test) {
+            test.status = 'live';
+            test.updatedAt = Date.now();
+            persistStore();
+            render();
+            await pushToJsonBinCloud();
+            showToast('Test launched LIVE!');
+          }
+        });
+      });
+
+      // Move test to another folder directly from Folder Library
+      document.querySelectorAll('.move-test-folder-sel').forEach((sel) => {
+        sel.addEventListener('change', async (e) => {
+          const testId = sel.getAttribute('data-move-test');
+          const newFolderId = e.target.value;
+          const test = store.tests.find((t) => t.id === testId);
+          if (test && newFolderId && test.folderId !== newFolderId) {
+            test.folderId = newFolderId;
+            test.status = 'folder';
+            test.updatedAt = Date.now();
+            persistStore();
+            render();
+            await pushToJsonBinCloud();
+            showToast('Test moved to selected folder!');
+          }
+        });
+      });
+
+      // One-Click Any TNPSC Syllabus Bank Topic -> AI Studio (100 Questions)
+      document.querySelectorAll('.gen-bank-topic-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const folderId = btn.getAttribute('data-bank-folder') || 'folder_indian_polity';
+          const topic = btn.getAttribute('data-bank-topic') || '';
+          const bank = TNPSC_SYLLABUS_BANKS[folderId];
+          if (!bank) return;
+          ui.aiSourceTab = 'topic';
+          ui.aiCustomTopic = `${bank.prefix} - ${topic} (${bank.context})`;
+          ui.aiCount = 100;
+          ui.aiLang = 'bilingual';
+          ui.aiTitle = `${bank.prefix}: ${topic}`;
+          ui.aiDuration = 90;
+          navigateRoute({ activeTab: 'ai-builder' }, true);
+          showToast(`Loaded "${topic}" for 100 Qs! Click Generate.`);
+        });
+      });
+
+      // Auto-Build All Topics (100 Qs each) for any TNPSC Syllabus Bank Folder
+      document.querySelectorAll('.autobuild-bank-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const folderId = btn.getAttribute('data-autobuild-folder') || 'folder_indian_polity';
+          const bank = TNPSC_SYLLABUS_BANKS[folderId];
+          if (!bank) return;
+          if (!store.geminiApiKey || !store.geminiApiKey.trim()) {
+            showToast('Please enter and save your Gemini API Key in Site & Gemini API first.', 'error');
+            navigateRoute({ activeTab: 'settings' }, true);
+            return;
+          }
+          btn.disabled = true;
+          showToast(`Starting Auto-Build for all ${bank.topics.length} ${bank.prefix} topics (100 Qs each)...`);
+          let builtCount = 0;
+
+          for (let tIdx = 0; tIdx < bank.topics.length; tIdx++) {
+            const topic = bank.topics[tIdx];
+            const testTitle = `${bank.prefix} - ${topic}`;
+            const exists = store.tests.some(
+              (t) => t.folderId === folderId && t.title === testTitle && (t.questions?.length || 0) >= 90
+            );
+            if (exists) continue;
+
+            btn.textContent = `Building ${tIdx + 1}/${bank.topics.length}: ${topic.slice(0, 18)}...`;
+            let qs = [];
+            let emptyTries = 0;
+            while (qs.length < 100 && emptyTries < 2) {
+              const need = Math.min(10, 100 - qs.length);
+              try {
+                const batch = await callGeminiMCQBatch({
+                  sourceText: `${bank.prefix} - ${topic}. ${bank.context}`,
+                  languageMode: 'bilingual',
+                  count: need,
+                  examLevel: 'Group 1 / 2 / 4',
+                  difficulty: 'hard',
+                  existingStems: qs.map((q) => (q.questionEn || q.questionTa || '').slice(0, 75))
+                });
+                if (Array.isArray(batch) && batch.length > 0) {
+                  qs = [...qs, ...batch.slice(0, 100 - qs.length)];
+                  emptyTries = 0;
+                } else {
+                  emptyTries++;
+                }
+              } catch (err) {
+                emptyTries++;
+                await new Promise((r) => setTimeout(r, 1500));
+              }
+            }
+
+            if (qs.length > 0) {
+              const newTest = {
+                id: `${folderId}_auto_${Date.now()}_${tIdx}`,
+                title: testTitle,
+                topic,
+                examTarget: 'Group 1 / 2 / 4',
+                languageMode: 'bilingual',
+                durationMinutes: 90,
+                status: 'folder',
+                folderId,
+                questions: qs,
+                createdBy: ui.currentUser?.fullName || 'Master Admin',
+                createdAt: Date.now(),
+                updatedAt: Date.now()
+              };
+              store.tests.unshift(newTest);
+              builtCount++;
+              render();
+              await pushToJsonBinCloud();
+            }
+          }
+          showToast(`Auto-Build Complete! Added ${builtCount} ${bank.prefix} tests to folder.`);
+          render();
+        });
+      });
+
+      // Delete test
+      document.querySelectorAll('.delete-test-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const testId = btn.getAttribute('data-delete-test');
+          store.tests = store.tests.filter((t) => t.id !== testId);
+          persistStore();
+          render();
+          await pushToJsonBinCloud();
+          showToast('Test deleted.');
+        });
+      });
+
+      // AI Builder Events (Admin & Student with Own Key)
+      document.getElementById('saveStudentGeminiKeyBtn')?.addEventListener('click', () => {
+        const key = document.getElementById('studentGeminiKeyInput')?.value || '';
+        verifyAndDetectGeminiModels(key);
+      });
+      document.getElementById('deleteStudentGeminiKeyBtn')?.addEventListener('click', () => {
+        store.geminiApiKey = '';
+        store.geminiVerifiedStatus = '🗑️ Saved Gemini API Key deleted from browser.';
+        try { localStorage.removeItem(GEMINI_KEY_STORAGE); } catch (_) {}
+        showToast('Gemini API Key deleted from browser.');
+        render();
+      });
+      document.getElementById('studentGeminiModelSelect')?.addEventListener('change', (e) => {
+        store.geminiModel = e.target.value;
+        try { localStorage.setItem(GEMINI_MODEL_STORAGE, store.geminiModel); } catch (_) {}
+        render();
+      });
+      document.getElementById('studentRunSelectedModelBtn')?.addEventListener('click', () => {
+        testRunSelectedGeminiModel();
+      });
+      document.getElementById('studentTestAllModelsBtn')?.addEventListener('click', () => {
+        testAllGeminiModels();
+      });
+      document.getElementById('startInstantPracticeBtn')?.addEventListener('click', () => {
+        if (ui.aiGeneratedQs.length === 0) return;
+        const title = (document.getElementById('pubTitleInput')?.value || ui.aiTitle || 'AI Self-Practice Test').trim();
+        const dur = Number(document.getElementById('pubDurInput')?.value || ui.aiDuration || 15);
+        startExam(
+          {
+            id: `practice_${Date.now()}`,
+            title,
+            topic: ui.aiSourceTab === 'scert' ? ui.aiLesson : ui.aiCustomTopic || ui.aiPdfName,
+            examTarget: ui.aiExamTarget,
+            languageMode: ui.aiLang,
+            durationMinutes: dur,
+            questions: [...ui.aiGeneratedQs]
+          },
+          true
+        );
+      });
+      document.querySelectorAll('.ai-src-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.aiSourceTab = btn.getAttribute('data-ai-src');
+          render();
+        });
+      });
+      document.getElementById('aiClassSel')?.addEventListener('change', (e) => {
+        ui.aiClass = e.target.value;
+        ui.aiSubject = Object.keys(SCERT_DATA[ui.aiClass])[0];
+        ui.aiLesson = SCERT_DATA[ui.aiClass][ui.aiSubject][0];
+        render();
+      });
+      document.getElementById('aiSubSel')?.addEventListener('change', (e) => {
+        ui.aiSubject = e.target.value;
+        ui.aiLesson = SCERT_DATA[ui.aiClass][ui.aiSubject][0];
+        render();
+      });
+      document.getElementById('aiLessonSel')?.addEventListener('change', (e) => {
+        ui.aiLesson = e.target.value;
+      });
+      document.getElementById('aiTopicInput')?.addEventListener('input', (e) => {
+        ui.aiCustomTopic = e.target.value;
+      });
+      document.getElementById('aiFileUpload')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        ui.aiPdfName = file.name;
+        showToast(`Reading ${file.name}...`);
+        try {
+          if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+            if (!window.pdfjsLib) {
+              await new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+                script.onload = () => {
+                  window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+                    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                  resolve();
+                };
+                script.onerror = reject;
+                document.head.appendChild(script);
+              });
+            }
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            let fullText = '';
+            // Read ALL pages of the uploaded PDF
+            for (let i = 1; i <= pdf.numPages; i++) {
+              const page = await pdf.getPage(i);
+              const content = await page.getTextContent();
+              fullText += `\n--- Page ${i} ---\n` + content.items.map((item) => item.str).join(' ');
+            }
+            ui.aiPdfText = fullText.trim();
+            showToast(`PDF Loaded (All ${pdf.numPages} pages): ${file.name} (${ui.aiPdfText.length} chars)`);
+          } else {
+            ui.aiPdfText = await file.text();
+            showToast(`Loaded ${file.name} (${ui.aiPdfText.length} chars)`);
+          }
+        } catch (err) {
+          console.error(err);
+          ui.aiPdfText = '';
+          showToast('Could not read file. Try a text-based PDF or TXT file.', 'error');
+        }
+        render();
+      });
+      document.getElementById('aiExamTargetSel')?.addEventListener('change', (e) => {
+        ui.aiExamTarget = e.target.value;
+      });
+      document.getElementById('aiDifficultySel')?.addEventListener('change', (e) => {
+        ui.aiDifficulty = e.target.value;
+      });
+      document.querySelectorAll('.ai-lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ui.aiLang = btn.getAttribute('data-ai-lang') || 'bilingual';
+          render();
+        });
+      });
+      document.getElementById('aiCountInput')?.addEventListener('input', (e) => {
+        const val = Math.min(200, Math.max(1, Number(e.target.value) || 10));
+        ui.aiCount = val;
+        const btn = document.getElementById('generateAiBtn');
+        if (btn && !ui.aiGenerating) {
+          btn.textContent = `✨ Generate ${val} Questions with ${store.geminiModel}`;
+        }
+      });
+      document.getElementById('generateAiBtn')?.addEventListener('click', async () => {
+        if (!store.geminiApiKey || !store.geminiApiKey.trim()) {
+          showToast('Please enter and save your Gemini API Key first.', 'error');
+          return;
+        }
+        // Always read the latest count directly from the input box
+        const rawInputCount = Number(document.getElementById('aiCountInput')?.value);
+        if (!Number.isNaN(rawInputCount) && rawInputCount > 0) {
+          ui.aiCount = Math.min(200, Math.max(1, rawInputCount));
+        }
+        let sourceText = '';
+        if (ui.aiSourceTab === 'scert') {
+          sourceText = `SCERT ${ui.aiClass} ${ui.aiSubject} - ${ui.aiLesson}`;
+          if (!ui.aiTitle) ui.aiTitle = `${ui.aiClass} ${ui.aiSubject}: ${ui.aiLesson.split('(')[0].trim()}`;
+        } else if (ui.aiSourceTab === 'topic') {
+          const liveTopicVal = (document.getElementById('aiTopicInput')?.value || ui.aiCustomTopic || '').trim();
+          ui.aiCustomTopic = liveTopicVal;
+          sourceText = liveTopicVal;
+          if (!sourceText) { showToast('Enter a syllabus topic first.', 'error'); return; }
+          if (!ui.aiTitle) ui.aiTitle = `TNPSC Practice: ${sourceText.slice(0, 50)}`;
+        } else {
+          if (!ui.aiPdfText || !ui.aiPdfText.trim()) { showToast('Upload a notes file first.', 'error'); return; }
+          sourceText = ui.aiPdfText;
+          if (!ui.aiTitle) ui.aiTitle = `Notes Test: ${ui.aiPdfName}`;
+        }
+        const total = Math.min(200, Math.max(1, Number(ui.aiCount) || 10));
+        ui.aiGenerating = true;
+        ui.aiProgress = { current: 0, total };
+        ui.aiGeneratedQs = [];
+        render();
+        try {
+          // If an uploaded TXT/PDF already contains formatted questions & options, copy-paste them directly!
+          if (ui.aiSourceTab === 'pdf') {
+            const directExtracted = parseUploadedQuestionPaper(sourceText);
+            if (directExtracted.length >= 2) {
+              const chosen = directExtracted.slice(0, total);
+              ui.aiProgress = { current: 0, total: chosen.length };
+              const hasTamilOnly = chosen.some((q) => !q.questionEn || q.questionEn === q.questionTa);
+              if (hasTamilOnly && store.geminiApiKey) {
+                showToast(`Translating ${chosen.length} Tamil questions to English...`);
+                ui.aiGeneratedQs = await translateTamilQuestionsToEnglish(chosen);
+                showToast(`Copied & translated ${ui.aiGeneratedQs.length} bilingual questions! Click Download .TXT to save.`);
+              } else {
+                ui.aiGeneratedQs = chosen;
+                showToast(`Copied ${ui.aiGeneratedQs.length} questions directly from ${ui.aiPdfName}!`);
+              }
+              ui.aiDuration = Math.max(10, Math.ceil(ui.aiGeneratedQs.length * 0.9));
+              ui.aiGenerating = false;
+              render();
+              return;
+            }
+          }
+          // Sequential 10-question batches avoid 429 rate-limit errors & cover ALL pages of uploaded PDFs
+          const batchSize = 10;
+          let emptyAttempts = 0;
+          let lastErrorMsg = '';
+          let batchIdx = 0;
+          while (ui.aiGeneratedQs.length < total) {
+            const remaining = total - ui.aiGeneratedQs.length;
+            const countForBatch = Math.min(batchSize, remaining);
+            let batchSource = sourceText;
+            if (ui.aiSourceTab === 'pdf' && sourceText.length > 18000) {
+              const sliceSize = 18000;
+              const maxStart = Math.max(0, sourceText.length - sliceSize);
+              const startPos = (batchIdx * sliceSize) % Math.max(1, maxStart + 1);
+              batchSource = sourceText.slice(startPos, startPos + sliceSize);
+            }
+            batchIdx++;
+            let batch = [];
+            try {
+              batch = await callGeminiMCQBatch({
+                sourceText: batchSource,
+                languageMode: ui.aiLang,
+                count: countForBatch,
+                examLevel: ui.aiExamTarget,
+                difficulty: ui.aiDifficulty || 'moderate',
+                existingStems: ui.aiGeneratedQs.map((q) => (q.questionEn || q.questionTa || '').slice(0, 75))
+              });
+            } catch (err) {
+              lastErrorMsg = err?.message || String(err);
+              console.warn('Batch retry notice:', lastErrorMsg);
+            }
+            if (Array.isArray(batch) && batch.length > 0) {
+              const need = total - ui.aiGeneratedQs.length;
+              ui.aiGeneratedQs = [...ui.aiGeneratedQs, ...batch.slice(0, need)];
+              emptyAttempts = 0;
+            } else {
+              emptyAttempts++;
+              if (emptyAttempts >= 2) break;
+              await new Promise((r) => setTimeout(r, 1200));
+            }
+            ui.aiProgress = { current: ui.aiGeneratedQs.length, total };
+            render();
+          }
+          ui.aiDuration = Math.max(10, Math.ceil(ui.aiGeneratedQs.length * 0.9));
+          if (ui.aiGeneratedQs.length === 0) {
+            showToast(
+              lastErrorMsg
+                ? `AI Error: ${lastErrorMsg}`
+                : 'AI returned 0 questions. Try switching model to gemini-2.5-flash in Site & Gemini API.',
+              'error'
+            );
+          } else {
+            showToast(`Generated ${ui.aiGeneratedQs.length} of ${total} requested TNPSC questions!`);
+          }
+        } catch (err) {
+          showToast(`AI Error: ${err.message}`, 'error');
+        } finally {
+          ui.aiGenerating = false;
+          render();
+        }
+      });
+      document.getElementById('shuffleQuestionsBtn')?.addEventListener('click', () => {
+        for (let i = ui.aiGeneratedQs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ui.aiGeneratedQs[i], ui.aiGeneratedQs[j]] = [ui.aiGeneratedQs[j], ui.aiGeneratedQs[i]];
+        }
+        render();
+        showToast('Questions shuffled randomly!');
+      });
+      document.getElementById('remingleOptionsBtn')?.addEventListener('click', () => {
+        ui.aiGeneratedQs = ui.aiGeneratedQs.map((q, i) => shuffleQuestionOptions(q, i % 4));
+        render();
+        showToast('Re-mingled options across A, B, C, D!');
+      });
+      document.querySelectorAll('.del-gen-q-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-del-gen-q'));
+          ui.aiGeneratedQs.splice(idx, 1);
+          render();
+        });
+      });
+      const publishGenerated = async (status) => {
+        const title = (document.getElementById('pubTitleInput')?.value || ui.aiTitle || 'TNPSC AI Mock Test').trim();
+        const dur = Number(document.getElementById('pubDurInput')?.value || ui.aiDuration || 15);
+        const folderId = document.getElementById('pubFolderSel')?.value || store.folders[0]?.id;
+        const newTest = {
+          id: `test_${Date.now()}`,
+          title,
+          topic: ui.aiSourceTab === 'scert' ? ui.aiLesson : ui.aiCustomTopic || ui.aiPdfName,
+          examTarget: ui.aiExamTarget,
+          languageMode: ui.aiLang,
+          durationMinutes: dur,
+          status,
+          folderId,
+          questions: [...ui.aiGeneratedQs],
+          createdBy: ui.currentUser.fullName,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        store.tests.unshift(newTest);
+        ui.aiGeneratedQs = [];
+        persistStore();
+        navigateRoute({ activeTab: status === 'live' ? 'live-tests' : 'folders', selectedFolderId: folderId }, true);
+        await pushToJsonBinCloud();
+        showToast(status === 'live' ? 'Published LIVE to Exam Hall!' : 'Saved to Folder Library!');
+      };
+      document.getElementById('pubLiveBtn')?.addEventListener('click', () => publishGenerated('live'));
+      document.getElementById('pubFolderBtn')?.addEventListener('click', () => publishGenerated('folder'));
+
+      // Live Edit Modal Events
+      document.getElementById('closeEditModalBtn')?.addEventListener('click', () => {
+        ui.editingTestId = null;
+        render();
+      });
+      document.getElementById('addBlankEditQBtn')?.addEventListener('click', () => {
+        const test = store.tests.find((t) => t.id === ui.editingTestId);
+        if (!test) return;
+        test.questions.push({
+          id: `q_${Date.now()}`,
+          questionTa: 'புதிய கேள்வி',
+          questionEn: 'New Question',
+          optionsTa: ['A', 'B', 'C', 'D'],
+          optionsEn: ['A', 'B', 'C', 'D'],
+          correctIndex: 0,
+          explanationTa: '',
+          explanationEn: ''
+        });
+        render();
+      });
+      document.querySelectorAll('.remove-edit-q-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-remove-edit-q'));
+          const test = store.tests.find((t) => t.id === ui.editingTestId);
+          if (!test) return;
+          test.questions.splice(idx, 1);
+          render();
+        });
+      });
+      document.getElementById('saveEditedTestBtn')?.addEventListener('click', async () => {
+        const test = store.tests.find((t) => t.id === ui.editingTestId);
+        if (!test) return;
+        const newTitle = document.getElementById('editTestTitleInput')?.value?.trim();
+        const newFolder = document.getElementById('editTestFolderSel')?.value;
+        if (newTitle) test.title = newTitle;
+        if (newFolder) test.folderId = newFolder;
+        const blocks = document.querySelectorAll('#editQuestionsContainer [data-q-block]');
+        blocks.forEach((blk, idx) => {
+          if (!test.questions[idx]) return;
+          test.questions[idx].questionTa = blk.querySelector('.edit-q-ta')?.value || '';
+          test.questions[idx].questionEn = blk.querySelector('.edit-q-en')?.value || '';
+          const checked = blk.querySelector('.edit-q-correct:checked');
+          if (checked) test.questions[idx].correctIndex = Number(checked.value);
+          for (let o = 0; o < 4; o++) {
+            test.questions[idx].optionsTa[o] = blk.querySelector(`.edit-opt-ta-${o}`)?.value || '';
+            test.questions[idx].optionsEn[o] = blk.querySelector(`.edit-opt-en-${o}`)?.value || '';
+          }
+        });
+        test.updatedAt = Date.now();
+        ui.editingTestId = null;
+        persistStore();
+        render();
+        await pushToJsonBinCloud();
+        showToast('Changes saved & synced live!');
+      });
+
+      // Settings & Admin Gemini API Events
+      document.getElementById('verifyGeminiBtn')?.addEventListener('click', () => {
+        const key = document.getElementById('geminiKeyInput')?.value || '';
+        verifyAndDetectGeminiModels(key);
+      });
+      document.getElementById('deleteGeminiKeyBtn')?.addEventListener('click', async () => {
+        store.geminiApiKey = '';
+        store.geminiVerifiedStatus = '🗑️ Saved Gemini API Key deleted from browser & cloud.';
+        try { localStorage.removeItem(GEMINI_KEY_STORAGE); } catch (_) {}
+        if (ui.currentUser?.role === 'admin') {
+          delete store.settings.adminGeminiApiKey;
+          delete store.settings.adminGeminiModel;
+          await pushToJsonBinCloud();
+        }
+        showToast('Gemini API Key deleted.');
+        render();
+      });
+      document.getElementById('geminiModelSelect')?.addEventListener('change', async (e) => {
+        store.geminiModel = e.target.value;
+        try { localStorage.setItem(GEMINI_MODEL_STORAGE, store.geminiModel); } catch (_) {}
+        if (ui.currentUser?.role === 'admin') {
+          store.settings.adminGeminiModel = store.geminiModel;
+          await pushToJsonBinCloud();
+        }
+        persistStore();
+        render();
+      });
+      document.getElementById('runSelectedModelBtn')?.addEventListener('click', () => {
+        testRunSelectedGeminiModel();
+      });
+      document.getElementById('testAllModelsBtn')?.addEventListener('click', () => {
+        testAllGeminiModels();
+      });
+      document.getElementById('downloadPermHtmlBtn')?.addEventListener('click', () => {
+        downloadPermanentHtml();
+      });
+      document.getElementById('saveSettingsBtn')?.addEventListener('click', async () => {
+        store.settings.announcement = document.getElementById('announcementInput')?.value || '';
+        persistStore();
+        render();
+        await pushToJsonBinCloud();
+        showToast('Announcement banner updated!');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      ensureBaseHistoryGuard();
+      pullFromJsonBinCloud(false);
+      render();
+      // Live Firestore onSnapshot handles instant 1-second updates; keep gentle backup poll
+      setInterval(async () => {
+        if (!cloudLiveConnected && !ui.activeExamId && !ui.instantTest && !ui.editingTestId) {
+          const updated = await pullFromJsonBinCloud(false);
+          if (updated) render();
+        }
+      }, 10000);
+    });
+  </script>
+</body>
+</html>
